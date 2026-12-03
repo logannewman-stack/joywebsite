@@ -1,0 +1,45 @@
+import Image from "next/image";
+
+/** The opening: the page's one H1, the two calls to action, and the photograph bleeding right. */
+export function Hero() {
+  return (
+    <section className="ic-hero" id="industry">
+      <div className="ic-hero-copy">
+        <span className="dj-label ic-eyebrow reveal">04 / Industry Collaborations</span>
+        <h1 className="reveal delay1">Clinical strategy and education for dental manufacturers and technology companies.</h1>
+        <p className="ic-lead reveal delay2">
+          I help dental manufacturers and technology companies connect innovation with clinical practice through product strategy,
+          commercialization, provider education, and ongoing advisory relationships.
+        </p>
+        <div className="reveal delay3">
+          <div className="v14-hero-actions">
+            <a className="dj-btn dj-btn--dark" href="#contact">
+              Discuss a Collaboration <span className="dj-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a className="dj-link" href="#capabilities">
+              Explore capabilities <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div aria-label="Quick links" className="v14-quicklinks">
+            <a href="#companies">Industry experience</a>
+            <a href="#work-together">Ways to work together</a>
+          </div>
+        </div>
+      </div>
+      <div className="ic-hero-visual">
+        <Image
+          alt="Dr. Joy leading a business strategy discussion beside a presentation screen"
+          className="ic-hero-photo"
+          src="/media/industry/hero-dr-joy-strategy-discussion.jpg"
+          width={1025}
+          height={1535}
+          sizes="(max-width: 850px) 100vw, 44vw"
+          quality={90}
+          loading="eager"
+          fetchPriority="high"
+        />
+        <div aria-hidden="true" className="ic-hero-veil" />
+      </div>
+    </section>
+  );
+}

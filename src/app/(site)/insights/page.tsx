@@ -1,9 +1,28 @@
-export default function Page() {
+import type { Metadata } from "next";
+import { InsightsBehaviour } from "@/components/insights/InsightsBehaviour";
+import { InsightsHero } from "@/components/insights/InsightsHero";
+import { InsightsJournal } from "@/components/insights/InsightsJournal";
+import { InsightsNewsletter } from "@/components/insights/InsightsNewsletter";
+import { InsightsPodcasts } from "@/components/insights/InsightsPodcasts";
+import { InsightsPublished } from "@/components/insights/InsightsPublished";
+import "@/styles/pages/insights.css";
+
+export const metadata: Metadata = {
+  title: "Insights",
+  description:
+    "Original perspectives, published work, and professional conversations exploring clinical care, education, and the future of dental hygiene.",
+};
+
+/** Insights (Dr. Joy's approved "Insights V7"): blog, published work, podcasts, newsletter. */
+export default function InsightsPage() {
   return (
     <main className="pg-insights" id="pg-insights">
-      <div className="dj-wrap" style={{ paddingBlock: 120 }}>
-        <h1>insights</h1>
-      </div>
+      <InsightsHero />
+      <InsightsJournal />
+      <InsightsPublished />
+      <InsightsPodcasts />
+      <InsightsNewsletter />
+      <InsightsBehaviour />
     </main>
   );
 }

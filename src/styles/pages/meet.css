@@ -1,0 +1,1601 @@
+/*
+ * Meet Dr. Joy ("A Life in Motion", V4.15).
+ *
+ * Dr. Joy's approved compositions on the shared system: Inter and the shared
+ * type scale, the shared gutters, labels and buttons (tokens.css, base.css).
+ * The design's stacked refinements (V4 to V4.15) are written out here as the
+ * values that finally apply. Everything is scoped to .pg-meet.
+ */
+.pg-meet {
+  /* The design's darker gold, for small gold lettering on white. */
+  --meet-gold-ink: #79623c;
+  /* The soft gold of the portfolio frame. */
+  --meet-frame: #c8b58e;
+}
+
+/* ---------- Sections: rhythm, labels and the two-column section heads ---------- */
+.pg-meet .section {
+  padding-block: var(--space-7);
+}
+
+.pg-meet .dj-label {
+  display: flex;
+}
+
+.pg-meet .section .dj-label {
+  margin-bottom: var(--space-3);
+}
+
+.pg-meet .section-lead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: var(--space-4);
+}
+
+.pg-meet .section-lead p {
+  max-width: 565px;
+  color: var(--muted);
+}
+
+/* ---------- 01 Hero: the statement, the staircase portrait and its gold arch ---------- */
+.pg-meet .hero {
+  /* The arch reaches past the photograph's left edge. */
+  overflow: hidden;
+}
+
+.pg-meet .hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 4%;
+  min-height: 490px;
+  padding-block: var(--space-5) var(--space-1);
+}
+
+.pg-meet .hero h1 {
+  max-width: 720px;
+  margin-block: var(--space-4);
+}
+
+.pg-meet .hero-copy p {
+  max-width: 480px;
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+}
+
+.pg-meet .hero-copy .dj-btn {
+  margin-top: var(--space-3);
+}
+
+.pg-meet .hero-art {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.pg-meet .hero-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  max-height: 530px;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+/* The photograph fades into the page on its left. */
+.pg-meet .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.85) 4%, rgb(255 255 255 / 0) 25%);
+}
+
+.pg-meet .hero-gold-arch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  animation: meet-arch 1.8s cubic-bezier(0.25, 0.65, 0.25, 1) both;
+}
+
+.pg-meet .hero-gold-arch path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.3;
+  stroke-opacity: 0.95;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pg-meet .hero-tail {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+}
+
+.pg-meet .hero-tail a {
+  position: relative;
+  transition: color var(--dur-fast);
+}
+
+.pg-meet .hero-tail a:hover {
+  color: var(--ink);
+}
+
+/* ---------- 02 Four perspectives: the career note, the list and the ring ---------- */
+.pg-meet .connect {
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .career-note {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .career-note strong {
+  /* Two lines beside the paragraph, as designed: "Licensed in" / "1997." */
+  max-width: 6.5em;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-title);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.pg-meet .career-note p {
+  max-width: 800px;
+  color: var(--muted);
+}
+
+.pg-meet .perspective-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-6);
+}
+
+.pg-meet .pers-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .pers-btn {
+  display: grid;
+  grid-template-columns: 38px 1fr 26px;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 64px;
+  padding: 21px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background 0.45s,
+    color var(--dur-fast);
+}
+
+.pg-meet .pers-btn > span:first-child {
+  color: var(--meet-gold-ink);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+}
+
+.pg-meet .pers-btn strong {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-strong);
+  letter-spacing: var(--ls-h3);
+}
+
+.pg-meet .pers-btn .arrow {
+  color: #999;
+  font-size: 21px;
+  text-align: right;
+}
+
+.pg-meet .pers-btn[aria-pressed="true"] {
+  background: #f1f1f1;
+  box-shadow: inset 3px 0 var(--gold);
+  color: var(--ink);
+}
+
+.pg-meet .pers-btn[aria-pressed="true"] .arrow {
+  color: var(--meet-gold-ink);
+}
+
+.pg-meet .pers-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 310px;
+  padding: 22px 32px;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+  background: linear-gradient(130deg, #fff, #f7f7f7);
+}
+
+.pg-meet .visual-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--meet-gold-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+}
+
+/* The ring: four arcs, four nodes, the logo at the centre. Sizes inside are the drawing's own units. */
+.pg-meet .orbit-art {
+  display: block;
+  width: 100%;
+  height: clamp(205px, 19vw, 248px);
+  margin: 6px 0 10px;
+  overflow: visible;
+}
+
+.pg-meet .orbit-ring path {
+  fill: none;
+  stroke: #d1d1d1;
+  stroke-width: 1.3;
+  transition:
+    stroke 0.35s,
+    stroke-width 0.35s;
+}
+
+.pg-meet .orbit-ring path.active {
+  stroke: var(--gold);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: meet-draw 1.05s ease forwards;
+}
+
+.pg-meet .orbit-node circle {
+  fill: #fff;
+  stroke: #cfcfcf;
+  stroke-width: 1.25;
+  transition:
+    fill 0.45s,
+    stroke 0.45s,
+    stroke-width 0.45s,
+    filter 0.45s;
+}
+
+.pg-meet .orbit-node circle.active {
+  fill: url("#orbit-glow");
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 5px #7773);
+}
+
+.pg-meet .orbit-node text {
+  fill: #68645c;
+  font-size: 11.5px;
+  font-weight: 560;
+  transition: fill 0.3s;
+}
+
+.pg-meet .orbit-node circle.active + text {
+  fill: var(--ink);
+  font-weight: 720;
+}
+
+.pg-meet .orbit-center {
+  fill: #fff;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+
+.pg-meet .pers-detail {
+  animation: meet-rise 0.4s both;
+}
+
+.pg-meet .pers-detail h3 {
+  margin-bottom: var(--space-1);
+}
+
+.pg-meet .pers-detail p {
+  max-width: 533px;
+  /* Room for two lines, so the panel keeps its height as the text changes. */
+  min-height: calc(2em * var(--lh-body));
+  color: var(--muted);
+}
+
+.pg-meet .pers-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+/* "Replay the four perspectives" and its "Pause": text controls on a gold rule. */
+.pg-meet .small-link {
+  position: relative;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  line-height: 1.2;
+  transition: color var(--dur-fast);
+}
+
+.pg-meet .small-link:hover {
+  color: var(--ink);
+}
+
+.pg-meet .small-link[hidden] {
+  display: none;
+}
+
+/* A finger-sized target around the small text controls. */
+.pg-meet .small-link::after,
+.pg-meet .hero-tail a::after,
+.pg-meet .venture h3 a::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}
+
+/* Without scripts the other three perspectives are written out under the diagram. */
+.pg-meet .pers-noscript {
+  max-width: 800px;
+  margin-top: var(--space-4);
+  color: var(--muted);
+}
+
+.pg-meet .study-quote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.5vw, 34px);
+  margin-top: 40px;
+  font-size: var(--fs-h3);
+  font-weight: 550;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pg-meet .study-quote::before,
+.pg-meet .study-quote::after {
+  content: "";
+  flex: 1 1 60px;
+  max-width: 110px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.pg-meet .quote-words {
+  max-width: 800px;
+  text-wrap: balance;
+}
+
+.pg-meet .quote-words span {
+  color: var(--muted);
+}
+
+/* ---------- 03 Beyond the operatory: the large quotation on marble ---------- */
+.pg-meet .beyond {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--line);
+  background: #faf9f7;
+}
+
+.pg-meet .beyond::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/media/shared/marble.jpg") center / cover;
+  opacity: 0.78;
+}
+
+.pg-meet .beyond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff45;
+}
+
+.pg-meet .beyond-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.pg-meet .beyond-copy {
+  padding-block: var(--space-4);
+}
+
+.pg-meet .beyond-copy h2 {
+  margin-bottom: var(--space-4);
+}
+
+/* The opening quotation mark is Inter's, kept at the design's size as an ornament. */
+.pg-meet .quote-mark {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--meet-gold-ink);
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 0.6;
+  letter-spacing: 0;
+}
+
+/* The pull quote keeps its own scale: it is the centre of this section. */
+.pg-meet .beyond blockquote {
+  max-width: 720px;
+  font-size: clamp(18px, 1.84vw, 25px);
+  font-weight: 540;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.pg-meet .seated {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 260px;
+}
+
+.pg-meet .seated img {
+  width: 100%;
+}
+
+.pg-meet .portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 9px -9px -9px 9px;
+  z-index: -1;
+  border: 1px solid var(--gold);
+}
+
+/* ---------- 04 Education, leadership, and service: the three-category portfolio ---------- */
+.pg-meet .folio-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: var(--space-6);
+  align-items: end;
+  margin-bottom: var(--space-5);
+}
+
+.pg-meet .folio-intro p {
+  max-width: 352px;
+  color: var(--muted);
+}
+
+.pg-meet .ep-portfolio {
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--meet-frame);
+  background: var(--paper);
+}
+
+.pg-meet .ep-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 34px);
+}
+
+.pg-meet .ep-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 6px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: clamp(14px, 1.45vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.pg-meet .ep-tab svg {
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  color: var(--gold);
+}
+
+.pg-meet .ep-tab[aria-selected="true"] {
+  border-bottom: 2px solid var(--gold);
+  color: var(--ink);
+}
+
+.pg-meet .ep-tab:hover {
+  border-bottom-color: var(--gold);
+  color: var(--ink);
+}
+
+.pg-meet .ep-content {
+  margin-top: var(--space-4);
+}
+
+/* One panel at a time once scripts run; without them all three are shown in turn. */
+html.js .pg-meet .ep-panel:not(.is-current) {
+  display: none;
+}
+
+html:not(.js) .pg-meet .ep-panel + .ep-panel {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .ep-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px clamp(24px, 4vw, 56px);
+}
+
+.pg-meet .ep-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 86px;
+  padding: 14px 6px 14px 23px;
+}
+
+/* The small gold diamond beside each credential, centred on its first line. */
+.pg-meet .ep-card::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: calc(14px + 0.775em - 4px);
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+.pg-meet .ep-card strong {
+  font-weight: var(--fw-strong);
+  line-height: 1.55;
+  text-decoration: underline 1px var(--gold);
+  text-underline-offset: 5px;
+}
+
+.pg-meet .ep-card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.pg-meet .ep-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  min-height: 72px;
+}
+
+.pg-meet .ep-hint {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  letter-spacing: 0.035em;
+  text-align: center;
+}
+
+/* A newly opened panel's cards rise in one after another. */
+.pg-meet .ep-panel.ep-enter .ep-card {
+  animation: meet-rise 0.48s cubic-bezier(0.22, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--ep-i, 0) * 75ms);
+}
+
+.pg-meet .ep-card:nth-child(2) {
+  --ep-i: 1;
+}
+
+.pg-meet .ep-card:nth-child(3) {
+  --ep-i: 2;
+}
+
+.pg-meet .ep-card:nth-child(4) {
+  --ep-i: 3;
+}
+
+.pg-meet .ep-card:nth-child(5) {
+  --ep-i: 4;
+}
+
+/* ---------- The pivot quote: a black band that fades out at both ends ---------- */
+.pg-meet .pivot {
+  position: relative;
+  background: var(--paper);
+  color: #fff;
+}
+
+.pg-meet .pivot-stage {
+  background: var(--ink);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+/* Set a little inside the content column, clear of the band's faded ends. */
+.pg-meet .pivot-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 35px);
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), 7vw);
+}
+
+.pg-meet .pivot-portrait {
+  position: relative;
+  height: clamp(180px, 19vw, 230px);
+  overflow: hidden;
+}
+
+.pg-meet .pivot-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 43%;
+}
+
+/* The photograph melts into the black on all four sides. */
+.pg-meet .pivot-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--ink) 0%, transparent 20%, transparent 70%, var(--ink) 100%),
+    linear-gradient(180deg, var(--ink) 0%, transparent 14%, transparent 87%, var(--ink) 100%);
+}
+
+.pg-meet .pivot-copy {
+  min-width: 0;
+  padding-block: var(--space-4);
+}
+
+/* The quotation keeps its own scale (a pull quote, not a section heading). */
+.pg-meet .pivot h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: clamp(17px, 1.65vw, 24px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.pg-meet .pivot-quote-mark {
+  align-self: flex-start;
+  margin-top: 3px;
+  font-size: 42px;
+  line-height: 0.8;
+}
+
+/* Gold in the design; grey here, because gold never sits on black. */
+.pg-meet .pivot-quote-line {
+  flex: 1 0 30px;
+  max-width: 65px;
+  height: 1px;
+  background: #999;
+}
+
+/* ---------- 05 What I've built: the five ventures ---------- */
+.pg-meet .built,
+.pg-meet .ventures {
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .venture {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 100px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pg-meet .venture-role {
+  color: var(--meet-gold-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Logo, a short gold connector, then the name. */
+.pg-meet .venture-brand {
+  display: grid;
+  grid-template-columns: 104px minmax(25px, 58px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Instrumental has no logo here: its name sits centred in the row. */
+.pg-meet .venture-brand-instrumental {
+  display: flex;
+  justify-content: center;
+  min-height: 54px;
+  text-align: center;
+}
+
+.pg-meet .venture-logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 54px;
+}
+
+.pg-meet .venture-logo img {
+  width: 100%;
+  max-width: 104px;
+  max-height: 54px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* The P3 mark is white artwork, shown in black. */
+.pg-meet .venture-logo .p3 {
+  width: 49px;
+  max-width: 49px;
+  filter: invert(1);
+}
+
+.pg-meet .venture-connector {
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.pg-meet .venture h3 a {
+  position: relative;
+}
+
+.pg-meet .venture h3 a:hover {
+  text-decoration: underline 1px var(--gold);
+  text-underline-offset: 5px;
+}
+
+.pg-meet .venture p {
+  color: var(--muted);
+}
+
+/* ---------- 06 What guides my work: the Bowie Boys & Girls Club story ---------- */
+.pg-meet .community {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .community-heading {
+  margin-bottom: var(--space-4);
+}
+
+.pg-meet .community-heading h2 {
+  margin-bottom: var(--space-1);
+}
+
+.pg-meet .community-heading p {
+  color: var(--muted);
+}
+
+.pg-meet .story-shell {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  min-height: 470px;
+  border-block: 1px solid var(--ink);
+}
+
+/* The chapter list and its controls. */
+.pg-meet .story-side {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 24px 18px 0;
+}
+
+.pg-meet .story-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  color: #555;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+
+.pg-meet .story-kicker span {
+  color: #888;
+}
+
+.pg-meet .story-steps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.pg-meet .story-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  flex: 1;
+  padding: 17px 9px 17px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    background var(--dur-fast),
+    padding var(--dur-fast);
+}
+
+.pg-meet .story-step > span:first-child {
+  padding-top: 3px;
+  color: #777;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+}
+
+.pg-meet .story-step strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.pg-meet .story-step small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.pg-meet .story-step[aria-pressed="true"] {
+  padding-left: 13px;
+  background: #f5f5f5;
+  box-shadow: inset 3px 0 var(--gold);
+}
+
+.pg-meet .story-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .story-controls button {
+  min-height: 36px;
+  padding: 9px 11px;
+  border: 1px solid #ccc;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--fs-btn);
+  line-height: 1.2;
+}
+
+.pg-meet .story-controls button:first-child {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.pg-meet .story-controls span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+}
+
+/* The panel: the field, the track with its marker, and the chapter's words. */
+.pg-meet .story-visual {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 470px;
+  padding: 45px 35px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  background: var(--paper);
+}
+
+.pg-meet .story-visual-label,
+.pg-meet .story-visual-bottom {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #555;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+.pg-meet .story-visual-label {
+  top: 22px;
+}
+
+.pg-meet .story-visual-bottom {
+  bottom: 20px;
+}
+
+.pg-meet .field-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.pg-meet .field-lines :is(rect, path, circle):not(.story-track, .story-dot) {
+  stroke: var(--line);
+}
+
+/* A quarter of the track is drawn for each chapter reached. */
+.pg-meet .story-track {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 75;
+  transition: stroke-dashoffset 0.85s ease;
+}
+
+.pg-meet .story-visual[data-phase="1"] .story-track {
+  stroke-dashoffset: 50;
+}
+
+.pg-meet .story-visual[data-phase="2"] .story-track {
+  stroke-dashoffset: 25;
+}
+
+.pg-meet .story-visual[data-phase="3"] .story-track {
+  stroke-dashoffset: 0;
+}
+
+.pg-meet .story-words {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 24px 12px;
+  background: radial-gradient(ellipse, #fff 35%, #ffffffd9 65%, transparent 78%);
+  text-align: center;
+}
+
+.pg-meet .story-words.change {
+  animation: meet-story-in 0.65s cubic-bezier(0.18, 0.9, 0.22, 1) both;
+}
+
+.pg-meet .story-overline {
+  display: block;
+  color: #555;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: var(--ls-label);
+}
+
+/*
+ * The chapter's headline is the panel's display lettering. It keeps the
+ * design's scale chapter by chapter, held to the size of the page's H1; only
+ * the years (chapter four) are larger, as display numerals.
+ */
+.pg-meet .story-main {
+  margin-block: var(--space-3);
+  font-size: min(clamp(32px, 3.8vw, 53px), var(--fs-h1));
+  font-weight: var(--fw-display);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.pg-meet .story-visual[data-phase="1"] .story-main {
+  font-size: clamp(25px, 3vw, 42px);
+}
+
+.pg-meet .story-visual[data-phase="2"] .story-main {
+  font-size: min(clamp(37px, 5vw, 65px), var(--fs-h1));
+}
+
+.pg-meet .story-visual[data-phase="3"] .story-main {
+  font-size: clamp(65px, 10vw, 128px);
+  letter-spacing: -0.09em;
+}
+
+.pg-meet .story-main sup {
+  color: var(--gold-deep);
+  font-size: 0.43em;
+  letter-spacing: 0;
+  vertical-align: super;
+}
+
+.pg-meet .story-words p {
+  max-width: 341px;
+  margin-inline: auto;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* The meter along the panel's foot: a quarter per chapter. */
+.pg-meet .story-meter {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: #e5e5e5;
+}
+
+.pg-meet .story-meter i {
+  display: block;
+  width: 25%;
+  height: 100%;
+  background: var(--gold-deep);
+  transition: width 0.5s;
+}
+
+.pg-meet .story-visual[data-phase="1"] .story-meter i {
+  width: 50%;
+}
+
+.pg-meet .story-visual[data-phase="2"] .story-meter i {
+  width: 75%;
+}
+
+.pg-meet .story-visual[data-phase="3"] .story-meter i {
+  width: 100%;
+}
+
+.pg-meet .community-coda {
+  display: grid;
+  grid-template-columns: 58px 1.2fr 0.8fr;
+  gap: var(--space-4);
+  align-items: center;
+  padding-top: var(--space-4);
+}
+
+.pg-meet .coda-mark {
+  width: 54px;
+  color: var(--gold-deep);
+}
+
+.pg-meet .coda-mark svg {
+  display: block;
+  width: 100%;
+}
+
+.pg-meet .community-coda p {
+  color: var(--muted);
+}
+
+.pg-meet .community-coda .coda-strong {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- 07 Closing: the last lines and the ways onward ---------- */
+.pg-meet .closing {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .closing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.pg-meet .closing h2 {
+  margin: 12px 0 var(--space-3);
+}
+
+.pg-meet .closing p {
+  max-width: 470px;
+  color: var(--muted);
+}
+
+.pg-meet .closing-links {
+  border-top: 1px solid var(--line);
+}
+
+.pg-meet .closing-links a:not(.dj-btn) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 3px;
+  border-bottom: 1px solid var(--line);
+  font-weight: var(--fw-strong);
+  line-height: 1.2;
+  transition: padding-left 0.2s;
+}
+
+.pg-meet .closing-links a:not(.dj-btn):hover {
+  padding-left: 10px;
+}
+
+.pg-meet .closing-links a:not(.dj-btn) span {
+  color: var(--meet-gold-ink);
+}
+
+.pg-meet .closing-links .dj-btn {
+  margin-top: 20px;
+}
+
+/* ---------- Motion ---------- */
+@keyframes meet-arch {
+  from {
+    clip-path: inset(-20% -20% 100% -20%);
+  }
+
+  to {
+    clip-path: inset(-20% -20% -20% -20%);
+  }
+}
+
+@keyframes meet-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes meet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meet-story-in {
+  from {
+    opacity: 0.12;
+    transform: translateY(24px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Narrower screens ---------- */
+/* Below this the heading's two set lines no longer fit their column: let it wrap by itself. */
+@media (max-width: 1240px) {
+  .pg-meet .hero h1 br {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* Ventures: a shorter connector, so the longest name keeps to one line for longer. */
+  .pg-meet .venture-brand {
+    grid-template-columns: 104px minmax(20px, 40px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  /* The four-perspectives closing line steps down a size and stays on one line. */
+  .pg-meet .study-quote {
+    font-size: var(--fs-lead);
+  }
+
+  /* Ventures: the role beside the name, the description under the name. */
+  .pg-meet .venture {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+
+  .pg-meet .venture-brand {
+    grid-template-columns: 104px minmax(25px, 58px) minmax(0, 1fr);
+  }
+
+  .pg-meet .venture-role {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pg-meet .venture-brand,
+  .pg-meet .venture p {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 860px) {
+  .pg-meet .hero-grid {
+    min-height: 0;
+  }
+
+  .pg-meet .hero-art img {
+    min-height: 370px;
+    max-height: 470px;
+  }
+
+  .pg-meet .perspective-grid {
+    gap: var(--space-4);
+  }
+
+  .pg-meet .story-shell {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pg-meet .story-side {
+    padding-right: var(--space-3);
+  }
+
+  .pg-meet .story-step {
+    padding-block: 13px;
+  }
+
+  .pg-meet .story-visual {
+    padding: 35px 16px;
+  }
+
+  /* The corner labels tighten; the chapter label stays whole and the other may take two lines. */
+  .pg-meet .story-visual-label,
+  .pg-meet .story-visual-bottom {
+    left: 16px;
+    right: 16px;
+    letter-spacing: 0.06em;
+  }
+
+  .pg-meet .story-visual-label span:first-child {
+    text-wrap: balance;
+  }
+
+  .pg-meet .story-visual-label span:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .pg-meet .story-words {
+    padding-inline: 0;
+  }
+
+  .pg-meet .story-main {
+    font-size: 34px;
+  }
+
+  .pg-meet .community-coda {
+    grid-template-columns: 45px 1fr;
+  }
+
+  .pg-meet .community-coda .coda-strong {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .pg-meet .pivot-inner {
+    grid-template-columns: minmax(105px, 36%) minmax(0, 1fr);
+  }
+
+  .pg-meet .pivot-portrait {
+    height: clamp(146px, 39vw, 190px);
+  }
+
+  .pg-meet .pivot-copy {
+    padding: 20px 4px 20px 0;
+  }
+
+  /* Story: the panel first, the chapter list and its controls under it. */
+  .pg-meet .story-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-meet .story-side {
+    padding-right: 0;
+  }
+
+  .pg-meet .story-controls button {
+    min-height: 44px;
+  }
+
+  .pg-meet .story-visual {
+    grid-row: 1;
+    min-height: 360px;
+  }
+
+  .pg-meet .story-visual[data-phase="3"] .story-main {
+    font-size: 92px;
+  }
+}
+
+@media (max-width: 650px) {
+  .pg-meet .orbit-art {
+    height: 205px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pg-meet .section {
+    padding-block: var(--space-6);
+  }
+
+  /* Every two-column composition stacks. */
+  .pg-meet .hero-grid,
+  .pg-meet .section-lead,
+  .pg-meet .perspective-grid,
+  .pg-meet .beyond-grid,
+  .pg-meet .folio-intro,
+  .pg-meet .closing-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  /* Hero: the portrait under the words, without the fade or the fixed heights. */
+  .pg-meet .hero-grid {
+    gap: var(--space-2);
+    padding-block: var(--space-5) 0;
+  }
+
+  .pg-meet .hero-art {
+    justify-self: center;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .pg-meet .hero-art img {
+    height: 390px;
+    min-height: 0;
+    max-height: none;
+    object-position: 50% 80%;
+  }
+
+  .pg-meet .hero-art::after {
+    background: none;
+  }
+
+  .pg-meet .hero-tail {
+    flex-wrap: wrap;
+    letter-spacing: 0.1em;
+  }
+
+  .pg-meet .career-note {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .pg-meet .career-note strong {
+    max-width: none;
+  }
+
+  .pg-meet .pers-btn {
+    flex: auto;
+    min-height: 60px;
+    padding: 16px 10px;
+  }
+
+  .pg-meet .pers-visual {
+    padding: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pg-meet .study-quote {
+    gap: 12px;
+    margin-top: var(--space-5);
+  }
+
+  .pg-meet .study-quote::before,
+  .pg-meet .study-quote::after {
+    flex: 1 0 20px;
+    max-width: 32px;
+  }
+
+  .pg-meet .seated {
+    max-width: 205px;
+  }
+
+  /* Portfolio: tighter frame, smaller tabs, one credential per row. */
+  .pg-meet .folio-intro {
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .pg-meet .ep-portfolio {
+    padding: 14px;
+  }
+
+  .pg-meet .ep-tabs {
+    gap: 7px;
+  }
+
+  .pg-meet .ep-tab {
+    gap: 8px;
+    padding: 10px 2px 13px;
+    font-size: 12px;
+  }
+
+  .pg-meet .ep-tab svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pg-meet .ep-content {
+    margin-top: var(--space-3);
+  }
+
+  .pg-meet .ep-cards {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .pg-meet .ep-card,
+  .pg-meet .ep-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    min-height: 0;
+    padding: 12px 2px 12px 20px;
+  }
+
+  .pg-meet .ep-card::before {
+    left: 3px;
+    top: calc(12px + 0.775em - 3.5px);
+    width: 5px;
+    height: 5px;
+  }
+
+  /* Pivot: the band runs almost edge to edge; the rule drops under the quotation. */
+  .pg-meet .pivot-stage {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  }
+
+  .pg-meet .pivot-inner {
+    gap: var(--space-1);
+    padding-inline: 12px;
+  }
+
+  .pg-meet .pivot h2 {
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: clamp(14px, 3.7vw, 18px);
+    line-height: 1.45;
+  }
+
+  .pg-meet .pivot-quote-mark {
+    margin: 0;
+    font-size: 26px;
+  }
+
+  .pg-meet .pivot h2 > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pg-meet .pivot-quote-line {
+    flex-basis: 100%;
+    max-width: 36px;
+    margin-left: 19px;
+  }
+
+  /* Ventures: role, name, description in one column. */
+  .pg-meet .venture {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pg-meet .venture-role,
+  .pg-meet .venture-brand,
+  .pg-meet .venture p {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .pg-meet .venture-brand {
+    grid-template-columns: 84px 30px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .pg-meet .venture-logo {
+    height: 48px;
+  }
+
+  .pg-meet .venture-logo img {
+    max-width: 84px;
+    max-height: 48px;
+  }
+
+  /* Story: the corner labels sit closer to the panel's edge. */
+  .pg-meet .story-visual-label,
+  .pg-meet .story-visual-bottom {
+    left: 12px;
+    right: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .pg-meet .community-coda {
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+  }
+
+  .pg-meet .community-coda .coda-strong {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Reduced motion: everything in place, nothing moving ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pg-meet .hero-gold-arch,
+  .pg-meet .pers-detail,
+  .pg-meet .orbit-ring path.active,
+  .pg-meet .ep-panel.ep-enter .ep-card,
+  .pg-meet .story-words.change {
+    animation: none;
+  }
+
+  .pg-meet .orbit-ring path.active {
+    stroke-dashoffset: 0;
+  }
+
+  .pg-meet .hero-tail a,
+  .pg-meet .pers-btn,
+  .pg-meet .orbit-ring path,
+  .pg-meet .orbit-node circle,
+  .pg-meet .orbit-node text,
+  .pg-meet .small-link,
+  .pg-meet .ep-tab,
+  .pg-meet .story-step,
+  .pg-meet .story-track,
+  .pg-meet .story-meter i,
+  .pg-meet .closing-links a:not(.dj-btn) {
+    transition: none;
+  }
+}
