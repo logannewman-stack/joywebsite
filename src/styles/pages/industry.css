@@ -2053,6 +2053,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
 .pg-industry .ic-next a {
   display: inline-flex;
   align-items: center;
+  /* a flex row drops the space before the arrow; this puts it back */
+  gap: 0.25em;
   min-height: 44px;
   font-size: min(var(--fs-h2), 32px);
   font-weight: var(--fw-display);
