@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@import "./styles/motion.css";
+@import "./styles/chrome.css";
+@import "./styles/home.css";
+@import "./styles/meet.css";
+@import "./styles/speaking.css";
+@import "./styles/education.css";
+@import "./styles/industry.css";
+@import "./styles/insights.css";
+
+/* ==========================================================================
+   Dr. Joy RDH: design tokens
+   Black and white. The photographs bring the colour and the warmth.
+   - Greys are neutral: text, thin divider lines, soft fills. No cream, no gold.
+   - Pale pink (blush) is the one accent, used rarely: a marker behind a
+     phrase that matters. Never a page colour, never the colour of type.
+   Two type families beside the script logo: Archivo for headings (bold, a
+   little wide), DM Sans for everything else.
+   ========================================================================== */
+@theme {
+  --color-ink: #0b0b0b;
+  --color-ink-soft: #1a1a1a;
+  --color-paper: #ffffff;
+  --color-mist: #f4f4f4; /* soft neutral fill: form fields, photo frames while loading */
+  --color-blush: #f0d3ce; /* pale pink: the marker behind a phrase */
+  --color-charcoal: #393839; /* logo charcoal */
+  --color-stone: #5e5e5e; /* secondary text on white, 6.6:1 */
+  --color-ash: #a8a8a8; /* secondary text on black, 8.2:1 */
+  --color-line: rgb(11 11 11 / 0.14); /* thin divider on white */
+  --color-line-dark: rgb(255 255 255 / 0.2); /* thin divider on black */
+
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Proportions. One content width and one type scale for every page, so the
+   pages read as one hand.
+
+   --wrap is the page column: 76rem with its side padding, which leaves about
+   a tenth of a desktop screen clear on each side. Use `max-w-(--wrap)`.
+
+   Type: four heading sizes and two text sizes. A heading takes `display` and
+   one of t-hero / t-h1 / t-h2 / t-h3; running text takes t-lead or t-body.
+   Nothing on the site is set larger than t-hero.
+   -------------------------------------------------------------------------- */
+:root {
+  --wrap: 76rem;
+}
+@utility t-hero {
+  /* A page's opening line: 64px on a desktop, 36px on a phone. */
+  font-size: clamp(2.25rem, 4.7vw, 4rem);
+  line-height: 1.04;
+}
+@utility t-h1 {
+  /* A section heading: 48px on a desktop. */
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  line-height: 1.06;
+}
+@utility t-h2 {
+  /* A heading inside a section, a pull line: 34px on a desktop. */
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.12;
+}
+@utility t-h3 {
+  /* An item's title in a list or a card: 22px on a desktop. */
+  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+  line-height: 1.2;
+}
+@utility t-lead {
+  /* The first paragraph under a heading. */
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+}
+@utility t-body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Motion: one tempo for the whole site. Use these instead of ad-hoc
+   durations, e.g. `duration-(--duration-hover)`. */
+:root {
+  --duration-hover: 180ms; /* button and link color, press */
+  --duration-ui: 320ms; /* underlines, small shifts, header and panels */
+  --duration-text: 600ms; /* text fade-and-lift */
+  --duration-image: 800ms; /* photo uncover, headline line rise */
+  --header-height: 4.75rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+html {
+  /* Above the 1440px design width the whole site scales with the screen, so a
+     large monitor shows the same composition, bigger, instead of a narrow
+     column. All layout sizes are in rem for this reason (px is only for
+     hairlines and media queries). The height term keeps very wide, short
+     windows from over-scaling; the cap is a 2560px-wide layout. Up to 1440px
+     nothing changes, and the visitor's own font size still applies. */
+  font-size: clamp(100%, min(1.1111vw, 2.16vh), 177.78%);
+  /* No CSS smooth scrolling: it made Back and Forward replay a scroll through the
+     whole page. In-page links scroll smoothly from a small script instead (engine.ts). */
+  /* The site is designed light. Keeps form controls and scrollbars light in dark mode. */
+  color-scheme: light;
+  /* Opening the menu or inquiry panel locks scrolling without shifting the page sideways. */
+  scrollbar-gutter: stable;
+  /* The page canvas: it shows in a classic scrollbar's gutter and past the page's edges. */
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Over black (the header's tone, or the first-visit curtain) the canvas is black too. */
+html.intro,
+html[data-tone="dark"] {
+  background: var(--color-ink);
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: var(--color-blush);
+  color: var(--color-ink);
+}
+
+/* In the base layer so components can choose a ring color with utilities. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Buttons read as clickable, like links (Tailwind's reset gives them the arrow). */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* Paragraphs avoid one-word last lines (a text-balance utility can still override it). */
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Anchors (#topics, #events, #work...) and keyboard focus both land below the
+     fixed header: scroll padding covers anchor jumps and focus scrolling alike
+     (WCAG 2.2, focus not obscured). */
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1.25rem);
+  }
+
+  /* Form fields are soft filled shapes; each field's own focus ring shows where the visitor is. */
+}
+
+/* Windows contrast themes (forced colours): the page takes the visitor's own
+   colours, and the script wordmark follows them, wherever it is used: black on
+   a light theme, white on a dark one. Left as artwork it vanished (cream on a
+   white canvas, charcoal on a black one). The header and footer are not opted
+   out of the theme: their own colours over the visitor's canvas would hide
+   the navigation instead. */
+@media (forced-colors: active) {
+  img[src*="/brand/"] {
+    filter: brightness(0);
+  }
+  @media (prefers-color-scheme: dark) {
+    img[src*="/brand/"] {
+      filter: brightness(0) invert(1);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Divider lines. Where one white section follows another, a thin grey line
+   the width of the page column sets them apart. It is drawn as a background
+   on the second section, so no markup is needed and nothing is laid out for
+   it. A section that should run on from the one above takes `no-rule`.
+   Black sections need no line: the change of colour is the edge.
+
+   Where the browser can tie an animation to the scroll, the line draws itself
+   from the left as its section comes up the screen, so one section leads into
+   the next. Elsewhere, with reduced motion and in print it is simply there.
+   -------------------------------------------------------------------------- */
+:root {
+  --rule-inset: 1.25rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --rule-inset: 2.5rem;
+  }
+}
+/* How much of the line is drawn, from its left end. A registered property, so it can be animated. */
+@property --rule-p {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+:is(.bg-paper, .next-page) + :is(.bg-paper, .next-page):not(.no-rule) {
+  background-image: linear-gradient(to right, var(--color-line) var(--rule-p, 100%), transparent var(--rule-p, 100%));
+  background-size: calc(min(100%, var(--wrap)) - 2 * var(--rule-inset)) 1px;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+@keyframes rule-in {
+  from {
+    --rule-p: 0%;
+  }
+}
+/* In browsers without scroll-tied animations the timeline below is not
+   understood, the animation has no length, and the line is simply drawn. */
+@media screen {
+  html.motion :is(.bg-paper, .next-page) + :is(.bg-paper, .next-page):not(.no-rule) {
+    animation: rule-in linear both;
+    animation-timeline: view();
+    /* It draws while the section's top edge travels up the lower third of the screen. */
+    animation-range: entry 4% entry 40%;
+  }
+}
+
+/* Headings: Archivo, bold and a little wide. Sizes and line heights come from
+   the type scale above (t-hero, t-h1, t-h2, t-h3). These rules sit in the
+   components layer so that the scale's utilities, which set a line height of
+   their own, take precedence over the default here. */
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    text-wrap: balance;
+    /* Long words wrap instead of pushing the page sideways at 20rem or with
+       increased text spacing (WCAG 1.4.12). Only applies when a word cannot fit. */
+    overflow-wrap: anywhere;
+  }
+  /* Emphasis in a heading is never italic and never a second typeface: it is
+     either plain, or the pale pink marker (.hl-light, motion.css). */
+  .display em,
+  .display i {
+    font-style: normal;
+  }
+}
+
+/* Small capital label. Wide enough apart to read as a label, no wider. */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Long-form reading */
+.prose-joy p + p {
+  margin-top: 1.1em;
+}
+
+/* Fine grain so black panels don't look flat. White surfaces stay clean. */
+.grain {
+  position: relative;
+}
+.grain.grain-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  /* Neutral grey noise (the colour is taken out in the filter), laid on with
+     ordinary blending. A blend mode here would make the browser composite
+     each black section as a group on every scroll frame; on near-black the
+     result is the same without it. */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Underline that draws in on hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-ui) var(--ease-expo);
+}
+.link-draw:hover,
+.link-draw:focus-visible,
+.group:hover .link-draw,
+.group:focus-visible .link-draw {
+  background-size: 100% 1px;
+}
+
+/* ==========================================================================
+   Reveals (src/components/ui/Reveal.tsx)
+   Content is visible in the server HTML. It is hidden only when <html> has
+   the `js` class, and the inline observer adds [data-in] on entry.
+   ========================================================================== */
+html.js [data-reveal=""] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 0.75rem), 0);
+  transition:
+    opacity var(--duration-text) var(--ease-expo) var(--reveal-delay, 0s),
+    transform var(--duration-text) var(--ease-expo) var(--reveal-delay, 0s);
+}
+html.js [data-reveal=""]:focus-within,
+html.js [data-reveal=""][data-in] {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="now"] {
+  animation: reveal-rise var(--duration-text) var(--ease-expo) var(--reveal-delay, 0s) both;
+}
+.line-rise {
+  animation: line-rise var(--duration-image) var(--ease-expo) var(--line-delay, 0s) both;
+}
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 0.75rem), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes line-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/*
+ * Photos uncover from the bottom edge. A mask (not clip-path) does the
+ * uncovering, so lazy-loaded photos still load ahead of the scroll, and the
+ * uncover waits for [data-loaded] (set by the inline script once the photo has
+ * loaded, or at once when it has a blur preview), so it never shows an empty
+ * frame. In the components layer: a mask-image utility on the same element
+ * wins over the uncover instead of breaking it.
+ */
+@property --reveal-mask {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@keyframes reveal-uncover {
+  from {
+    --reveal-mask: 0%;
+  }
+  to {
+    --reveal-mask: 100%;
+  }
+}
+@layer components {
+  html.js [data-reveal-image] {
+    --reveal-mask: 0%;
+    mask-image: linear-gradient(to top, #000 var(--reveal-mask), transparent var(--reveal-mask));
+  }
+  html.js [data-reveal-image=""][data-in][data-loaded] {
+    --reveal-mask: 100%;
+    transition: --reveal-mask var(--duration-image) var(--ease-expo) var(--reveal-delay, 0s);
+  }
+  html.js [data-reveal-image="now"][data-loaded] {
+    animation: reveal-uncover var(--duration-image) var(--ease-expo) var(--reveal-delay, 0s) both;
+  }
+  /* A photo with a blur preview (Photo.tsx) fades in over it once loaded ([data-shown]). */
+  html.js [data-blur] > img {
+    transition: opacity var(--duration-ui) ease-out;
+  }
+  /* Never the opening photo (fetchpriority="high"): it paints the moment it decodes. */
+  html.js [data-blur]:not([data-shown]) > img:not([fetchpriority="high"]) {
+    opacity: 0;
+  }
+  @media print {
+    html.js [data-reveal-image] {
+      mask-image: none;
+    }
+    html.js [data-blur]:not([data-shown]) > img {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js [data-reveal-image] {
+      mask-image: none;
+      animation: none;
+    }
+  }
+}
+
+@media print {
+  [data-reveal],
+  .line-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  /* Scroll-linked effects (motion inline styles) print in their final state. */
+  [style*="opacity"] {
+    opacity: 1 !important;
+  }
+  [style*="transform"] {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal=""] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  [data-reveal="now"],
+  .line-rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

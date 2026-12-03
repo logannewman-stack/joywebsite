@@ -1,0 +1,458 @@
+/* ==========================================================================
+   Motion system (src/components/motion/*)
+
+   The scroll engine (engine.ts) only writes CSS variables and attributes.
+   Everything here reads them. All of it is scoped to <html class="motion">
+   (JavaScript on, reduced motion off) or to attributes only the engine sets,
+   so without it every page is its plain, fully visible layout.
+
+   Tailwind variants for one-off styling:
+     motion:   only when the page is animated          (html.motion)
+     pinned:   only while an ancestor scene is pinned  ([data-pinned])
+     seen:     once an ancestor [data-inview] has been seen ([data-in])
+     step-on:  inside the current step of a scene ([data-active])
+   A hidden starting state must sit under motion: (e.g. motion:opacity-0
+   motion:seen:opacity-100), or it would stay hidden without JavaScript.
+   ========================================================================== */
+@custom-variant motion (html.motion &);
+@custom-variant pinned ([data-pinned] &);
+@custom-variant seen ([data-in] &);
+@custom-variant step-on ([data-active] &);
+
+:root {
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-scene: 700ms; /* a scene step changing */
+}
+
+/* --------------------------------------------------------------------------
+   Scene: a tall section whose stage pins while the visitor scrolls through
+   it. --p runs 0 to 1. Unpinned (small screens, no JavaScript, reduced
+   motion) it is an ordinary section and every step is visible in order.
+   -------------------------------------------------------------------------- */
+[data-scene][data-pinned] {
+  position: relative;
+  height: calc(var(--scene-length, 3) * 100svh);
+}
+
+/* --po and --vo: a scene's progress and an element's passage across the screen,
+   for elements marked data-own (engine.ts). Registered as not inherited, so
+   the browser restyles only the element they are written on, not everything
+   inside it. Where @property is not supported they are ordinary variables and
+   everything still works; it only costs what --p and --v cost. */
+@property --po {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --vo {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+[data-scene][data-pinned] > [data-scene-pin] {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* Steps share one grid cell; the engine marks the current one.
+   The stage is named in each selector (inside :where(), which adds no weight)
+   so the rules reach only the steps and track of the scene that is pinned
+   itself: Home's story sits inside another scene (the held opening), and when
+   the story is not pinned (see "Fit" in engine.ts) the opening still is. */
+[data-scene][data-pinned] > :where([data-scene-pin]) [data-scene-steps] {
+  display: grid;
+}
+[data-scene][data-pinned] > :where([data-scene-pin]) [data-scene-step] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, var(--step-shift, 1.75rem), 0);
+  transition:
+    opacity var(--duration-scene) var(--ease-soft),
+    transform var(--duration-scene) var(--ease-expo);
+  pointer-events: none;
+}
+[data-scene][data-pinned] > :where([data-scene-pin]) [data-scene-step][data-past] {
+  transform: translate3d(0, calc(var(--step-shift, 1.75rem) * -1), 0);
+}
+[data-scene][data-pinned] > :where([data-scene-pin]) [data-scene-step][data-active],
+[data-scene][data-pinned]:not([data-step]) > :where([data-scene-pin]) [data-scene-step="0"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* A horizontal track: slides its full width past the stage as --p runs. */
+[data-scene][data-pinned] > :where([data-scene-pin]) [data-scene-track] {
+  display: flex;
+  width: max-content;
+  transform: translate3d(calc(var(--p, 0) * (100vw - 100%)), 0, 0);
+  will-change: transform;
+}
+
+/* Progress line: grows with the scene (or with the page: .progress-page). */
+.scene-line {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+.progress-page {
+  transform-origin: left center;
+  transform: scaleX(var(--page-p, 0));
+}
+
+/* --------------------------------------------------------------------------
+   Parallax: the content drifts a little slower than the page.
+   -------------------------------------------------------------------------- */
+.parallax {
+  position: relative;
+  overflow: clip;
+}
+.parallax-inner {
+  position: absolute;
+  inset: 0;
+}
+html.motion .parallax-inner {
+  transform: translate3d(0, calc((0.5 - var(--v, 0.5)) * var(--parallax, 8%)), 0) scale(var(--parallax-scale, 1.12));
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Words and lines
+   -------------------------------------------------------------------------- */
+/* WordRise / LineRise: each word or line slides up from behind its own edge. */
+.wr {
+  display: inline-block;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  /* Clip only the bottom edge, so nothing that overhangs the sides or the top is cut. */
+  clip-path: inset(-0.3em -0.3em 0 -0.3em);
+}
+.wr-block {
+  display: block;
+}
+.wr-in {
+  display: inline-block;
+}
+.wr-block > .wr-in {
+  display: block;
+}
+html.motion [data-inview] .wr-in {
+  transform: translate3d(0, 115%, 0);
+  transition: transform var(--duration-image) var(--ease-expo) calc(var(--rise-delay, 0s) + var(--i, 0) * var(--rise-stagger, 40ms));
+}
+html.motion [data-inview][data-in] .wr-in {
+  transform: none;
+}
+/* Above the fold: plays on load instead of on scroll. */
+html.motion [data-rise-now] .wr-in {
+  animation: line-rise var(--duration-image) var(--ease-expo) calc(var(--rise-delay, 0s) + var(--i, 0) * var(--rise-stagger, 40ms)) both;
+}
+
+/* --------------------------------------------------------------------------
+   A portrait on its foot (the cut-out portraits that open Meet Dr. Joy and
+   Industry Collaborations): as the page moves on she comes a little closer,
+   growing from her foot so she never leaves the edge she stands on. The same
+   move as on Home's held opening. --vo is 0.5 while the section fills the
+   screen at the top of the page, and 1 when it has left.
+   -------------------------------------------------------------------------- */
+html.motion .foot-grow[data-view] {
+  transform: scale(calc(1 + clamp(0, (var(--vo, 0) - 0.5) * 2, 1) * 0.05));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   The room behind a quote (Quote.tsx): the photograph under a dark quote is
+   dimmed so the words stay first. With motion the room is a little lighter as
+   the section arrives and its light goes down while the words light up, like
+   the house lights before a talk. Without motion it is simply dim.
+   -------------------------------------------------------------------------- */
+html.motion .quote-dim[data-view] {
+  opacity: calc(0.78 + clamp(0, (var(--v, 1) - 0.1) / 0.3, 1) * 0.22);
+}
+
+/* WordLight: words brighten one after another as --t runs 0 to 1. */
+.word-light {
+  --t: calc((var(--drive, 1) - var(--from, 0.2)) / (var(--to, 0.55) - var(--from, 0.2)));
+}
+.wl-view {
+  --drive: var(--v, 1);
+}
+.wl-scene {
+  --drive: var(--p, 1);
+}
+html.motion .word-light > span {
+  opacity: clamp(var(--dim, 0.3), calc((var(--t) * (var(--n) + var(--lead, 5)) - var(--i)) / var(--lead, 5)), 1);
+}
+
+/* The highlight: the pale pink marker behind a phrase. It is the site's one
+   accent, used on white sections for a phrase that matters and nowhere else.
+   It sits behind the lower half of the letters, from the middle of the
+   lower-case letters to just under the baseline: --hl-h is its height and
+   --hl-y where it sits in the line. */
+:root {
+  --hl-h: 0.4em;
+  --hl-y: 76%;
+}
+.hl-light {
+  background-image: linear-gradient(var(--color-blush), var(--color-blush));
+  background-repeat: no-repeat;
+  background-position: 0 var(--hl-y);
+  background-size: 100% var(--hl-h);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+html.motion [data-inview] .hl-light {
+  background-size: 0% var(--hl-h);
+  transition: background-size var(--duration-image) var(--ease-expo) calc(var(--rise-delay, 0s) + 0.35s);
+}
+html.motion [data-inview][data-in] .hl-light {
+  background-size: 100% var(--hl-h);
+}
+
+/* --------------------------------------------------------------------------
+   Entrances for anything inside an [data-inview] element (InView component)
+   -------------------------------------------------------------------------- */
+html.motion [data-inview] .rise,
+html.motion [data-inview].rise {
+  opacity: 0;
+  transform: translate3d(0, var(--rise-y, 1.125rem), 0);
+  transition:
+    opacity var(--duration-text) var(--ease-soft) var(--d, 0s),
+    transform var(--duration-image) var(--ease-expo) var(--d, 0s);
+}
+html.motion [data-inview][data-in] .rise,
+html.motion [data-inview][data-in].rise {
+  opacity: 1;
+  transform: none;
+}
+/* Children enter one after another: put .stagger on the [data-inview] element or inside it. */
+html.motion [data-inview] .stagger > *,
+html.motion [data-inview].stagger > * {
+  opacity: 0;
+  transform: translate3d(0, var(--rise-y, 1.125rem), 0);
+  transition:
+    opacity var(--duration-text) var(--ease-soft) calc(var(--d, 0s) + var(--si, 0) * var(--stagger, 70ms)),
+    transform var(--duration-image) var(--ease-expo) calc(var(--d, 0s) + var(--si, 0) * var(--stagger, 70ms));
+}
+html.motion [data-inview][data-in] .stagger > *,
+html.motion [data-inview][data-in].stagger > * {
+  opacity: 1;
+  transform: none;
+}
+.stagger > :nth-child(2) { --si: 1; }
+.stagger > :nth-child(3) { --si: 2; }
+.stagger > :nth-child(4) { --si: 3; }
+.stagger > :nth-child(5) { --si: 4; }
+.stagger > :nth-child(6) { --si: 5; }
+.stagger > :nth-child(7) { --si: 6; }
+.stagger > :nth-child(8) { --si: 7; }
+.stagger > :nth-child(9) { --si: 8; }
+.stagger > :nth-child(10) { --si: 9; }
+.stagger > :nth-child(11) { --si: 10; }
+.stagger > :nth-child(n + 12) { --si: 11; }
+
+/* Back and Forward: the returning page is simply there (no entrances replayed). */
+html.restoring [data-inview] .rise,
+html.restoring [data-inview].rise,
+html.restoring [data-inview] .stagger > *,
+html.restoring [data-inview].stagger > *,
+html.restoring [data-inview] .wr-in,
+html.restoring [data-inview] .rule-draw,
+html.restoring [data-inview] .wipe,
+html.restoring [data-inview] .settle,
+html.restoring [data-inview] .hl-light,
+html.restoring [data-reveal],
+html.restoring [data-reveal-image],
+html.restoring [data-scene-step] {
+  transition: none !important;
+}
+/* A section reached from an in-page link takes focus without a ring of its own. */
+:where(section, div, h1, h2, h3, ol, ul)[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Keyboard focus never waits for an entrance: a focused control shows at once, ring included. */
+html.motion [data-inview] .rise:focus-within,
+html.motion [data-inview].rise:focus-within,
+html.motion [data-inview] .stagger > *:focus-within,
+html.motion [data-inview].stagger > *:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* A hairline that draws itself from the left. */
+html.motion [data-inview] .rule-draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.1s var(--ease-expo) var(--d, 0s);
+}
+html.motion [data-inview][data-in] .rule-draw {
+  transform: none;
+}
+/* Wipes in from the left, like handwriting (the script wordmark). */
+html.motion [data-inview] .wipe {
+  clip-path: inset(-10% 100% -10% 0);
+  transition: clip-path 1.4s var(--ease-soft) var(--d, 0.1s);
+}
+html.motion [data-inview][data-in] .wipe {
+  clip-path: inset(-10% -2% -10% 0);
+}
+/* A photo that settles from slightly large. Put it on the element inside the frame. */
+html.motion [data-inview] .settle {
+  transform: scale(1.08);
+  transition: transform 1.6s var(--ease-expo) var(--d, 0s);
+}
+html.motion [data-inview][data-in] .settle {
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Marquee: a line of type that travels. By default it moves only as the
+   visitor scrolls (data-view drives --v). With .marquee-auto it drifts on
+   its own and must include a MarqueePause control.
+   -------------------------------------------------------------------------- */
+.marquee {
+  overflow: clip;
+}
+.marquee-track {
+  display: flex;
+  flex-wrap: wrap;
+}
+.marquee-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.marquee-group[aria-hidden="true"] {
+  display: none;
+}
+html.motion .marquee-track {
+  flex-wrap: nowrap;
+  width: max-content;
+  /* Travels left from flush with the left edge (or, reversed, back toward it), so no gap ever opens. */
+  transform: translate3d(calc(var(--v, 0) * var(--marquee-travel, -30%)), 0, 0);
+  will-change: transform;
+}
+html.motion .marquee-reverse .marquee-track {
+  transform: translate3d(calc((1 - var(--v, 0)) * var(--marquee-travel, -30%)), 0, 0);
+}
+html.motion .marquee-group {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+html.motion .marquee-group[aria-hidden="true"] {
+  display: flex;
+}
+html.motion .marquee-auto .marquee-track {
+  transform: none;
+  animation: marquee var(--marquee-duration, 48s) linear infinite;
+  animation-direction: var(--marquee-anim-dir, normal);
+}
+html.motion .marquee-auto:hover .marquee-track,
+html.motion .marquee-auto:focus-within .marquee-track,
+html.motion .marquee-auto:has(.marquee-pause input:checked) .marquee-track {
+  animation-play-state: paused;
+}
+html:not(.motion) .marquee-pause {
+  display: none;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Magnetic: leans a few pixels toward a fine pointer.
+   -------------------------------------------------------------------------- */
+.magnetic {
+  display: inline-block;
+}
+html.motion .magnetic {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 0.6s var(--ease-expo);
+}
+
+/* --------------------------------------------------------------------------
+   Printing (engine.ts, "Print"): paper gets the plain layout. For the print
+   the engine takes html.motion and every data-pinned away, and html.printing
+   is set from just before the print until a few seconds after it.
+   -------------------------------------------------------------------------- */
+/* The screen behind the print dialog keeps its length, so the page has not
+   moved when the dialog closes. */
+@media screen {
+  html.printing {
+    min-height: var(--print-hold, 0);
+    overflow-anchor: none;
+  }
+}
+/* Entrances that play on load are at their end: on paper, and when the page
+   comes back (they do not play a second time). */
+html.printing *,
+html.printing *::before,
+html.printing *::after {
+  animation-delay: -30s !important;
+}
+/* And it comes back at once (html.restoring is set for the first second). */
+html.printing.restoring *,
+html.printing.restoring *::before,
+html.printing.restoring *::after {
+  transition: none !important;
+}
+
+/* Where the engine could not step in (no beforeprint and no print media
+   query), a pinned scene still prints unpinned. */
+@media print {
+  [data-scene][data-pinned] {
+    height: auto !important;
+  }
+  [data-scene][data-pinned] > [data-scene-pin] {
+    position: static !important;
+    height: auto !important;
+  }
+  /* Steps print one under another, not stacked in one cell. */
+  [data-scene][data-pinned] [data-scene-steps] {
+    display: block !important;
+  }
+  [data-scene][data-pinned] [data-scene-track] {
+    display: block !important;
+    width: auto !important;
+    transform: none !important;
+  }
+  [data-scene-step],
+  .wr-in,
+  .rise,
+  .stagger > *,
+  .word-light > span,
+  .rule-draw,
+  .settle,
+  .parallax-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .wipe {
+    clip-path: none !important;
+  }
+  .hl-light {
+    background-size: 100% var(--hl-h) !important;
+  }
+  /* A marquee prints as a wrapped line, once. */
+  .marquee-track {
+    transform: none !important;
+    animation: none !important;
+    flex-wrap: wrap !important;
+    width: auto !important;
+  }
+  .marquee-group {
+    flex-wrap: wrap !important;
+    flex-shrink: 1 !important;
+  }
+  .marquee-group[aria-hidden="true"],
+  .marquee-pause {
+    display: none !important;
+  }
+}
