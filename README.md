@@ -90,7 +90,7 @@ All wording comes from Dr. Joy's approved designs. Do not change copy, photograp
 
 Nothing on the site sends data to a server.
 
-- **Newsletter** (footer and Insights): the email service (GoHighLevel) and sending schedule are not confirmed. The form does not subscribe anyone and says so, offering an email to Dr. Joy's address instead.
+- **Newsletter**: the email service (GoHighLevel) and sending schedule are not confirmed. The footer form does not subscribe anyone and says so, offering an email to Dr. Joy's address instead. The Insights signup is shown switched off, with the design's note that it opens when the email platform is ready.
 - **Inquiries**: the designs use email links (`mailto:`). Replace them with forms when the lead flow is agreed.
 
 ## Before launch
