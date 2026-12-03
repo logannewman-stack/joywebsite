@@ -78,7 +78,7 @@ export function Photo({
           className={cutout ? "object-contain object-bottom" : "object-cover object-[var(--focus-sm)] md:object-[var(--focus)]"}
         />
         {slot.stock && notes && (
-          <span className="label absolute top-3 left-3 bg-paper/90 px-2 py-1 !text-[0.625rem] text-ink">
+          <span className="label absolute top-3 left-3 bg-paper/90 px-2 py-1 !text-[0.6875rem] text-ink">
             Stock placeholder
           </span>
         )}
@@ -114,7 +114,7 @@ export function Photo({
       {notes && showDirection && (
         <div className={`absolute inset-x-0 bottom-0 p-4 md:p-5 ${isCutout ? "" : fg}`}>
           <div className={isCutout ? "max-w-[36ch] bg-paper/95 px-3.5 py-3 text-ink" : ""}>
-            <p className="label !text-[0.59375rem]">Photo to come · {treatmentLabel[slot.treatment]}</p>
+            <p className="label !text-[0.6875rem]">Photo to come · {treatmentLabel[slot.treatment]}</p>
             <p className="mt-1.5 max-w-[34ch] text-[0.9375rem] leading-snug">{slot.direction}</p>
           </div>
         </div>

@@ -76,7 +76,7 @@ export function AttendeeVoice() {
                     {heading}
                   </Label>
                   {pending && notes && (
-                    <p className="label rounded-full border border-ink/25 px-2 py-0.5 !text-[0.5625rem] whitespace-nowrap text-stone">Permission to republish pending</p>
+                    <p className="label rounded-full border border-ink/25 px-2 py-0.5 !text-[0.6875rem] whitespace-nowrap text-stone">Permission to republish pending</p>
                   )}
                 </div>
               )}

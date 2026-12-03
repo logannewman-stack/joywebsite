@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { links, nav, notes, site } from "@/content/site";
 import { insights } from "@/content/insights";
@@ -18,16 +19,16 @@ const work = [
   { type: "clinical_launch", label: "Clinical launch strategy" },
 ] as const;
 
-const row = "inline-flex min-h-11 items-center text-[0.96875rem] text-white/90 transition-colors duration-[var(--duration-hover,180ms)] hover:text-white";
+const row = "inline-flex min-h-11 items-center md:min-h-[1.8125rem] text-[0.96875rem] text-white/90 transition-colors duration-[var(--duration-hover,180ms)] hover:text-white";
 const ring = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 /*
- * The finale. With motion on, the footer sits still under the page and is
- * uncovered as the page's last section scrolls away, like a curtain lifting
- * (position: sticky; styles/chrome.css). From 1280px it is one full screen:
- * the columns on top, the script wordmark signed large underneath, sized to
- * the height that is left. The wordmark writes itself in once it is in the
- * open, and a magnetic button leads back to the top.
+ * The finale: Dr. Joy's approved Signature Finale (December 3). With motion
+ * on, the footer sits still under the page and is uncovered as the page's
+ * last section scrolls away, like a curtain lifting (position: sticky;
+ * styles/chrome.css). Its columns come in one after another, the script
+ * wordmark writes itself in once it is in the open while a sweep of white
+ * light crosses it, and a magnetic button leads back to the top.
  *
  * Because a sticky footer is "on screen" even while the page covers it, three
  * things are handled outside it: the header's dark marking is a stand-in in
@@ -38,15 +39,20 @@ const ring = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 
  * script); above that it is an ordinary block below the fold.
  * Without motion it is an ordinary footer at the end of the page.
  */
+// The order of the approved Signature Finale footer (Dr. Joy, December 3).
+const pageOrder = ["/", "/speaking", "/hands-on-education", "/industry-collaborations", "/insights", "/meet-dr-joy"];
+
 export function Footer() {
   const consulting = instrumentalLink();
+  const all = [{ label: "Home", href: "/" }, ...nav];
+  const pages = pageOrder.map((href) => all.find((item) => item.href === href)).filter((item) => item !== undefined);
   return (
     <footer className="site-footer grain grain-light bg-ink text-white" suppressHydrationWarning>
-      <div className="foot-inner mx-auto flex max-w-(--wrap) flex-col px-5 pt-20 pb-8 md:px-10 md:pt-24 xl:min-h-svh xl:pt-[min(7rem,11svh)] xl:pb-[min(2.5rem,4svh)]">
-        {/* From 1280px the bottom padding is the least space above the signature's rule (part of --foot-cols in chrome.css). */}
-        <div className="flex flex-col gap-16 xl:flex-row xl:gap-24 xl:pb-[2.125rem]">
+      {/* Compact, as in the approved Signature Finale: the columns, the signature with the way back up, then the copyright line. */}
+      <div className="foot-inner mx-auto flex max-w-(--wrap) flex-col px-5 pt-16 pb-7 md:px-10 md:pt-[3.625rem]">
+        <div className="flex flex-col gap-16 xl:flex-row xl:gap-24">
           <FooterNewsletter>
-            <section aria-labelledby="footer-newsletter" className="@container xl:w-[44%] xl:shrink-0">
+            <section aria-labelledby="footer-newsletter" className="foot-col @container xl:w-[44%] xl:shrink-0">
               <div className="grid grid-cols-1 gap-8 @2xl:grid-cols-2 @2xl:gap-x-12">
                 <div>
                   <p className="label text-ash">{insights.newsletter.heading}</p>
@@ -57,7 +63,7 @@ export function Footer() {
                 <div className="@2xl:self-end">
                   <p className="max-w-[28rem] text-[1.0625rem] leading-relaxed !text-balance text-ash">{insights.newsletter.text}</p>
                   <div className="mt-8 max-w-md">
-                    <NewsletterForm tone="dark" cta={insights.newsletter.cta} />
+                    <NewsletterForm tone="dark" cta={insights.newsletter.cta} placeholder="Your email address" />
                   </div>
                 </div>
               </div>
@@ -67,12 +73,12 @@ export function Footer() {
           {/* Fills the row on its own when the newsletter is left out (Insights). */}
           <div className="@container min-w-0 flex-1">
             <div className="grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2">
-              <nav aria-labelledby="footer-pages">
+              <nav aria-labelledby="footer-pages" className="foot-col" style={{ "--foot-d": "0.17s" } as CSSProperties}>
                 <h2 id="footer-pages" className="label text-ash">
                   Pages
                 </h2>
                 <ul className="mt-4 @3xl:columns-2 @3xl:gap-10">
-                  {[{ label: "Home", href: "/" }, ...nav].map((item) => (
+                  {pages.map((item) => (
                     <li key={item.href} className="break-inside-avoid">
                       <Link href={item.href} className={`${row} ${ring}`}>
                         <span className="link-draw pb-0.5">{item.label}</span>
@@ -82,7 +88,7 @@ export function Footer() {
                 </ul>
               </nav>
 
-              <section aria-labelledby="footer-work">
+              <section aria-labelledby="footer-work" className="foot-col" style={{ "--foot-d": "0.34s" } as CSSProperties}>
                 <h2 id="footer-work" className="label text-ash">
                   Work together
                 </h2>
@@ -132,35 +138,35 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Signed off with the script wordmark, as large as the screen allows. */}
-        <div className="foot-sign relative mt-20 pt-10 md:mt-24 md:pt-12 xl:mt-auto xl:pt-[min(3rem,5svh)]" suppressHydrationWarning>
+        {/* Signed off with the script wordmark: it writes itself in and a sweep of white light crosses it (the approved finale). */}
+        <div className="foot-sign relative mt-12 md:mt-8" suppressHydrationWarning>
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between md:gap-12">
             <Link href="/" aria-label={`${site.name}, home`} className={`foot-mark-link block min-w-0 self-start md:self-end ${ring}`}>
-              <Wordmark tone="dark" loading="lazy" className="foot-mark !h-auto w-full max-w-none" />
+              <span className="foot-mark-box">
+                <Wordmark tone="dark" loading="lazy" className="foot-mark !h-auto w-full max-w-none" />
+                <span className="foot-light" aria-hidden="true" />
+              </span>
             </Link>
-            {/* A set width from tablet up, so the wordmark beside it never resizes when the web fonts arrive. */}
-            <div className="flex shrink-0 flex-row-reverse items-end justify-between gap-8 md:w-[15rem] md:flex-col md:items-end md:justify-end md:gap-[min(2.5rem,4svh)]">
-              {/* Back to the start of the page: the skip link's target, so keyboard focus moves up with the view. */}
-              <a href="#main" data-to-top className={`group inline-flex items-center gap-4 rounded-full ${ring}`}>
-                <span className="label hidden text-ash transition-colors duration-(--duration-hover) group-hover:text-white sm:inline">Back to top</span>
-                <span className="sr-only sm:hidden">Back to top</span>
-                <Magnetic strength={0.35}>
-                  <span className="press inline-flex size-14 items-center justify-center rounded-full border border-white/35 group-hover:border-white group-hover:bg-white group-hover:text-ink group-focus-visible:border-white group-focus-visible:bg-white group-focus-visible:text-ink md:size-16">
-                    <SwapArrow direction="up" className="size-5" />
-                  </span>
-                </Magnetic>
-              </a>
-              <div className="flex flex-col gap-x-6 gap-y-1 text-[0.8125rem] text-ash md:flex-row md:flex-wrap md:items-center md:justify-end md:text-right">
-                <span className="md:whitespace-nowrap">
-                  © <Year /> {site.name}. All rights reserved.
+            {/* Back to the start of the page: the skip link's target, so keyboard focus moves up with the view. */}
+            <a href="#main" data-to-top className={`group inline-flex shrink-0 items-center gap-4 self-end rounded-full md:mb-2 ${ring}`}>
+              <span className="label hidden text-ash transition-colors duration-(--duration-hover) group-hover:text-white sm:inline">Back to top</span>
+              <span className="sr-only sm:hidden">Back to top</span>
+              <Magnetic strength={0.35}>
+                <span className="press inline-flex size-14 items-center justify-center rounded-full border border-white/35 group-hover:border-white group-hover:bg-white group-hover:text-ink group-focus-visible:border-white group-focus-visible:bg-white group-focus-visible:text-ink md:size-16">
+                  <SwapArrow direction="up" className="size-5" />
                 </span>
-                {links.privacy && (
-                  <a href={links.privacy} className={`inline-flex min-h-11 items-center ${ring}`}>
-                    <span className="link-draw">Privacy Policy</span>
-                  </a>
-                )}
-              </div>
-            </div>
+              </Magnetic>
+            </a>
+          </div>
+          <div className="mt-8 flex flex-col gap-x-6 gap-y-1 border-t border-white/15 pt-5 text-[0.8125rem] text-ash md:mt-6 md:flex-row md:flex-wrap md:items-center md:justify-end md:text-right">
+            <span className="md:whitespace-nowrap">
+              © <Year /> {site.name}. All rights reserved.
+            </span>
+            {links.privacy && (
+              <a href={links.privacy} className={`inline-flex min-h-11 items-center ${ring}`}>
+                <span className="link-draw">Privacy Policy</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

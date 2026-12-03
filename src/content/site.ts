@@ -71,7 +71,9 @@ export const notes = site.showPlaceholders && site.reviewNotes;
 
 /** Every outbound destination in one place. Empty string = not yet supplied. */
 export const links = {
-  instrumental: "", // TODO: companion consulting site URL (required at launch)
+  // Instrumental's page in this project, until Dr. Joy confirms its own domain (her guide: do not
+  // invent a domain). Then set the full https:// address here.
+  instrumental: "/instrumental",
   speakerResources: "", // TODO: speaker packet, bios, headshots, course PDFs
   speakerReel: "", // optional YouTube/Vimeo URL
   privacy: "", // TODO: privacy policy URL (required at launch while forms offer the text-message opt-in)

@@ -303,9 +303,8 @@ html.motion .hero-light {
   /* Set as a heading, never larger than a section heading. */
   .persp[data-pinned] .persp-say {
     font-family: var(--font-display);
-    font-size: clamp(1.625rem, min(2.9vw, 5.6svh), 2.625rem);
+    font-size: clamp(1.625rem, min(2.8vw, 5.6svh), 2.5rem);
     font-weight: 700;
-    font-stretch: 112%;
     line-height: 1.12;
     letter-spacing: -0.02em;
     text-wrap: balance;

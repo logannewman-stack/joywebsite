@@ -301,8 +301,8 @@ html.motion .site-footer:has(:focus-visible) .foot-inner {
   opacity: 1;
 }
 
-/* The script wordmark, signed large. From 1280px the footer is one screen
-   tall and the wordmark takes the height that is left. */
+/* The script wordmark, signed at the size of the approved Signature Finale
+   (about 650px on a desktop), the full column width on a phone. */
 .foot-mark-link {
   width: 100%;
 }
@@ -312,40 +312,75 @@ html.motion .site-footer:has(:focus-visible) .foot-inner {
     width: auto;
   }
 }
+.foot-mark-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+@media (min-width: 48rem) {
+  .foot-mark-box {
+    width: min(100%, 40.625rem);
+  }
+}
 .foot-mark {
   display: block;
   width: 100%;
   max-width: none;
   height: auto;
 }
-@media (min-width: 80rem) {
-  /* Height left on the screen: 100svh less the footer's own paddings (the same
-     min() values as its classes) and 24.25rem for the columns and the space
-     under them (their bottom padding, 2.125rem, is the least it can be).
-     The artwork is 3.07:1. On a short, wide screen that would leave a small
-     signature, so it keeps at least 58% of the content width (--foot-min, as
-     a height) and the footer runs a little past one screen instead. */
-  .foot-mark {
-    --foot-cols: 24.25rem;
-    --foot-min: calc((min(100vw, var(--wrap)) - 5rem) * 0.58 / 3.07);
-    width: min(
-      100%,
-      calc(clamp(var(--foot-min), 100svh - min(7rem, 11svh) - min(3rem, 5svh) - min(2.5rem, 4svh) - var(--foot-cols), 21rem) * 3.07)
-    );
+/* The sweep of white light across the signature as it is written (the
+   approved finale). Motion only; it leaves nothing behind. */
+.foot-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.16) 48%,
+    rgb(255 255 255 / 0.43) 50%,
+    rgb(255 255 255 / 0.13) 52%,
+    transparent 60%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
+}
+html.motion .foot-sign[data-foot-in] .foot-light {
+  animation: foot-sweep 1.7s var(--ease-soft) 0.1s both;
+}
+@keyframes foot-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%);
   }
-  /* Without the newsletter (Insights) the link lists sit in two columns and take
-     less height. The footer still fills the screen, so the page above never
-     shows as a cropped strip over it; the height that is left is shared evenly
-     above and below the lists, so no one empty band opens. */
-  .site-footer:not(:has(#footer-newsletter)) .foot-mark {
-    --foot-cols: 14.75rem;
+  15% {
+    opacity: 1;
   }
-  .site-footer:not(:has(#footer-newsletter)) .foot-inner > :first-child {
-    margin-block: auto;
+  85% {
+    opacity: 1;
   }
-  .site-footer:not(:has(#footer-newsletter)) .foot-sign {
-    margin-top: 0;
+  100% {
+    opacity: 0;
+    transform: translateX(110%);
   }
+}
+/* The columns come in one after another as the footer is uncovered
+   ([data-foot-cols], set by the chrome script; the approved finale's
+   staggered entrance). Without motion or scripts they simply stand. */
+html.motion .site-footer:not([data-foot-cols]) .foot-col {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+}
+html.motion .site-footer[data-foot-cols] .foot-col {
+  transition:
+    opacity 0.78s var(--ease-expo) var(--foot-d, 0s),
+    transform 0.78s var(--ease-expo) var(--foot-d, 0s);
+}
+html.motion .site-footer:has(:focus-visible) .foot-col {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 /* It writes itself in, left to right, once it is in the open ([data-foot-in]
    is set by the chrome script), and the rule above it draws. */

@@ -9,7 +9,7 @@ import { FieldError } from "./fields";
 import { useInlineValidation } from "./validation";
 
 /** Single-field signup for the From Dr. Joy newsletter. Light enough for the footer of every page. */
-export function NewsletterForm({ tone = "light", cta = "Subscribe" }: { tone?: "light" | "dark"; cta?: string }) {
+export function NewsletterForm({ tone = "light", cta = "Subscribe", placeholder }: { tone?: "light" | "dark"; cta?: string; placeholder?: string }) {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [attempt, setAttempt] = useState(0);
@@ -79,9 +79,10 @@ export function NewsletterForm({ tone = "light", cta = "Subscribe" }: { tone?: "
             name="email"
             required
             autoComplete="email"
+            placeholder={placeholder}
             {...emailInputProps}
             // w-full keeps the field from widening narrow layouts (a percentage width gives it no minimum).
-            className={`w-full min-w-0 flex-1 bg-transparent py-3 text-[1.0625rem] outline-none ${dark ? "text-white" : "text-ink"}`}
+            className={`w-full min-w-0 flex-1 bg-transparent py-3 text-[1.0625rem] outline-none ${dark ? "text-white placeholder:text-white/45" : "text-ink placeholder:text-stone"}`}
           />
           <button
             type="submit"

@@ -108,7 +108,7 @@ export function Quote({
             <h2 className={`label ${dark ? "text-ash" : "text-stone"}`}>{heading}</h2>
             {permission !== "granted" && notes && (
               <p
-                className={`label rounded-full border px-2 py-0.5 !text-[0.5625rem] whitespace-nowrap ${dark ? "border-white/25 text-white/60" : "border-ink/25 text-stone"}`}
+                className={`label rounded-full border px-2 py-0.5 !text-[0.6875rem] whitespace-nowrap ${dark ? "border-white/25 text-white/60" : "border-ink/25 text-stone"}`}
               >
                 Permission to republish pending
               </p>

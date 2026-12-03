@@ -235,7 +235,7 @@ export function ReviewSlot({ children, tone = "light", className = "" }: { child
         tone === "dark" ? "border-white/25 text-white/60" : "border-ink/25 text-stone"
       } ${className}`}
     >
-      <p className="label !text-[0.625rem] leading-relaxed text-balance">{children}</p>
+      <p className="label !text-[0.6875rem] leading-relaxed text-balance">{children}</p>
     </div>
   );
 }

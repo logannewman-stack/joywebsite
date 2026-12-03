@@ -44,6 +44,8 @@
  *                                     registered as not inherited (chrome.css),
  *                                     so the footer's contents are not restyled
  *                                     on every scroll frame.
+ *   .site-footer[data-foot-cols]      set once the footer is a quarter uncovered:
+ *                                     its columns come in, one after another
  *   .foot-sign[data-foot-in]          set once the footer's wordmark is in
  *                                     the open, so it can write itself in.
  *
@@ -204,6 +206,7 @@ function update(){
     }
   }
   if(foot.__p!==p){foot.__p=p;(inner||foot).style.setProperty('--foot-p',p.toFixed(3))}
+  if((p>0.25||dist<2)&&!foot.hasAttribute('data-foot-cols'))foot.setAttribute('data-foot-cols','');
 }
 measure();
 if(ro)ro.observe(document.body);
@@ -217,6 +220,7 @@ document.addEventListener('focusin',function(e){
   if(!foot||!t||!t.matches||!foot.contains(t)||!d.classList.contains('motion'))return;
   try{if(!t.matches(':focus-visible'))return}catch(_){}
   if(!foot.__n){foot.__n=true;foot.setAttribute('data-near','')}
+  foot.setAttribute('data-foot-cols','');
   var main=document.getElementById('main');if(!main)return;
   var mb=main.getBoundingClientRect().bottom,r=t.getBoundingClientRect();
   // Uncover the focused item's group (the newsletter with its heading and label, a column of links with its title), not the item alone, as long as the group fits on the screen.

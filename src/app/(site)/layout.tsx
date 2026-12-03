@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter } from "next/font/google";
 import { launchBlockers, site } from "@/content/site";
 import { optIns } from "@/content/integrations";
 import { InquiryProvider } from "@/components/inquiry/InquiryProvider";
@@ -14,7 +13,7 @@ import { ANCHOR_BODY_SCRIPT, MOTION_BODY_SCRIPT, MOTION_HEAD_SCRIPT } from "@/co
 import { StructuredData } from "@/components/ui/StructuredData";
 import { insights } from "@/content/insights";
 import { isShown } from "@/components/insights/records";
-import "./globals.css";
+import "../globals.css";
 
 // Launch build (site.showPlaceholders false): stop here, with a list, if anything required is missing.
 // Insights must not launch empty ("No empty blog"): at least one confirmed record or original article.
@@ -25,23 +24,14 @@ if (blockers.length) {
   throw new Error(`Not ready to launch (site.showPlaceholders is false):\n- ${blockers.join("\n- ")}`);
 }
 
-// Two families for the whole site, beside the script logo.
-// Headings: Archivo, bold and a little wide. Headings use exactly one cut of it (weight 700, width
-// 112%), so the site carries that one cut as its own small file (22 KB, Latin and extended Latin)
-// instead of the full variable font (90 KB). How the file was made: src/app/fonts/README.md.
-const archivo = localFont({
-  src: "./fonts/archivo-bold-wide.woff2",
-  variable: "--font-archivo",
-  weight: "700",
-  display: "swap",
-  declarations: [{ prop: "font-stretch", value: "112%" }],
-});
-
-// Body text, navigation, labels and buttons: DM Sans. Upright only: the site sets nothing in italic.
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+// Inter for the whole site, beside the script logo and the signature (Dr. Joy's guide,
+// December 3: "Use Inter consistently across all six pages"). The optical-size axis gives large
+// headings the display cut and small text the text cut.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   axes: ["opsz"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -62,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_HEAD_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CHROME_HEAD_SCRIPT }} />

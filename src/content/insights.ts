@@ -155,7 +155,7 @@ export const insights = {
   newsletter: {
     heading: "Stay Connected",
     name: "From Dr. Joy",
-    text: "A monthly email with clinical perspectives, upcoming education, and news from my work.",
+    text: "Clinical perspectives, upcoming education, and news from my work.",
     cta: "Subscribe",
   },
 };

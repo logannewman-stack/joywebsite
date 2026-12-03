@@ -11,8 +11,8 @@ type Redirect = { source: string; destination: string; permanent: boolean };
 function oldSiteRedirects(): Redirect[] {
   const to = (destination: string, sources: string[]) => sources.map((source) => ({ source, destination, permanent: true }));
   const consulting = (source: string): Redirect =>
-    // Consulting moved to Instrumental. Until its URL is set (review mode only; launch requires it), go to Home temporarily.
-    links.instrumental ? { source, destination: links.instrumental, permanent: true } : { source, destination: "/", permanent: false };
+    // Consulting moved to Instrumental. Temporary while it is served from this project (/instrumental), permanent once its own domain is set.
+    links.instrumental ? { source, destination: links.instrumental, permanent: !links.instrumental.startsWith("/") } : { source, destination: "/", permanent: false };
   return [
     ...to("/meet-dr-joy", ["/about"]),
     // Topic and presentation pages, and the speaking catalog.
