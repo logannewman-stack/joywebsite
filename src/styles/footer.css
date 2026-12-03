@@ -1,0 +1,448 @@
+/*
+ * The one footer for all six pages: the Signature Finale, approved December 3.
+ *
+ * As the footer comes into view a white curtain lifts off the black, the three
+ * columns settle in one after another, and the signature writes itself in
+ * under a passing light. It plays once per page. Without scripts, with reduced
+ * motion, or once a keyboard is inside it, everything is simply there.
+ */
+.signature-finale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 52px 0 20px;
+  background: #111;
+  color: #fff;
+}
+
+.signature-finale .sf-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+}
+
+.signature-finale .sf-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.84fr 1.05fr;
+  gap: clamp(26px, 4.4vw, 68px);
+  align-items: start;
+}
+
+.signature-finale .sf-label {
+  display: block;
+  margin: 0 0 17px;
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+.signature-finale h2 {
+  margin: 0 0 15px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.signature-finale p {
+  max-width: 365px;
+  margin: 0;
+  color: #bbb;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.signature-finale .sf-form {
+  max-width: 410px;
+  margin-top: 22px;
+}
+
+.signature-finale .sf-form label {
+  display: block;
+  margin: 0 0 8px;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.signature-finale .sf-field {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 4px;
+  border: 1px solid #363636;
+  border-radius: 100px;
+  background: #242424;
+}
+
+.signature-finale .sf-field:focus-within {
+  border-color: #8a8a8a;
+}
+
+.signature-finale input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 13px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.signature-finale input:focus-visible {
+  outline: none;
+}
+
+.signature-finale input::placeholder {
+  color: #aaa;
+}
+
+.signature-finale .sf-field button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 100px;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background var(--dur-fast);
+}
+
+.signature-finale .sf-field button:hover {
+  background: #dedede;
+}
+
+.signature-finale .sf-status {
+  max-width: none;
+  min-height: 17px;
+  margin-top: 7px;
+  color: #ccc;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.signature-finale .sf-status a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.signature-finale .sf-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.signature-finale .sf-links .sf-label {
+  margin-bottom: 6px;
+}
+
+.signature-finale .sf-links a {
+  color: #e1e1e1;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.signature-finale .sf-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.signature-finale .sf-links .sf-email {
+  margin-top: 12px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #777;
+}
+
+.signature-finale .sf-links .sf-email:hover {
+  text-decoration: none;
+  border-bottom-color: #fff;
+}
+
+.signature-finale .sf-finale {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 23px;
+}
+
+.signature-finale .sf-logo {
+  position: relative;
+  flex: none;
+  width: min(56%, 650px);
+  overflow: hidden;
+}
+
+/* The approved signature artwork, shown white: scaled only, never redrawn. */
+.signature-finale .sf-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.signature-finale .sf-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.16) 48%,
+    rgba(255, 255, 255, 0.43) 50%,
+    rgba(255, 255, 255, 0.13) 52%,
+    transparent 60%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
+}
+
+.signature-finale .sf-up {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 13px;
+  color: #b5b5b5;
+  white-space: nowrap;
+}
+
+.signature-finale .sf-up-text {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+
+.signature-finale .sf-up-circle {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 23px;
+  line-height: 1;
+  transition:
+    transform 0.18s ease,
+    background 0.2s,
+    color 0.2s;
+}
+
+.signature-finale .sf-up:hover .sf-up-circle,
+.signature-finale .sf-up:focus-visible .sf-up-circle {
+  background: #fff;
+  color: #111;
+}
+
+.signature-finale .sf-bottom {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #343434;
+  color: #a7a7a7;
+  font-size: 11px;
+}
+
+/* The curtain. */
+.signature-finale::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #fff;
+  pointer-events: none;
+  transform: translateY(-101%);
+}
+
+.signature-finale.sf-ready:not(.sf-played)::before {
+  transform: translateY(0);
+}
+
+.signature-finale.sf-ready:not(.sf-played) .sf-column,
+.signature-finale.sf-ready:not(.sf-played) .sf-logo img {
+  opacity: 0;
+}
+
+.signature-finale.sf-played::before {
+  animation: sf-curtain 0.95s var(--ease-in-out) both;
+}
+
+.signature-finale.sf-played .sf-column {
+  animation: sf-settle 0.78s var(--ease-out) both;
+  animation-delay: 0.39s;
+}
+
+.signature-finale.sf-played .sf-column:nth-child(2) {
+  animation-delay: 0.56s;
+}
+
+.signature-finale.sf-played .sf-column:nth-child(3) {
+  animation-delay: 0.73s;
+}
+
+.signature-finale.sf-played .sf-logo img {
+  animation: sf-signature 1.35s 0.85s var(--ease-draw) both;
+}
+
+.signature-finale.sf-played .sf-light {
+  animation: sf-sweep 1.35s 0.85s var(--ease-draw) both;
+}
+
+@keyframes sf-curtain {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes sf-settle {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sf-signature {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sf-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+/* A keyboard inside the footer never waits for the show. */
+.signature-finale:focus-within::before {
+  animation: none;
+  transform: translateY(-101%);
+}
+
+.signature-finale:focus-within .sf-column,
+.signature-finale:focus-within .sf-logo img {
+  animation: none !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform: none !important;
+}
+
+.signature-finale:focus-within .sf-light {
+  animation: none !important;
+  opacity: 0;
+}
+
+@media (max-width: 800px) {
+  .signature-finale {
+    padding: 42px 0 20px;
+  }
+
+  .signature-finale .sf-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+
+  .signature-finale .sf-news {
+    grid-column: 1 / -1;
+  }
+
+  .signature-finale .sf-logo {
+    width: 72%;
+  }
+
+  .signature-finale .sf-up-text {
+    display: none;
+  }
+
+  .signature-finale .sf-up {
+    padding-bottom: 4px;
+  }
+
+  .signature-finale .sf-finale {
+    margin-top: 25px;
+  }
+
+  .signature-finale .sf-bottom {
+    font-size: 10px;
+  }
+
+  .signature-finale h2 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 420px) {
+  .signature-finale .sf-links a {
+    font-size: 12px;
+  }
+
+  .signature-finale .sf-links .sf-email {
+    overflow-wrap: anywhere;
+  }
+
+  .signature-finale .sf-up-circle {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-finale::before {
+    animation: none !important;
+    transform: translateY(-101%) !important;
+  }
+
+  .signature-finale .sf-column,
+  .signature-finale .sf-logo img {
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .signature-finale .sf-light {
+    display: none;
+  }
+
+  .signature-finale .sf-up-circle {
+    transition: none;
+  }
+}
