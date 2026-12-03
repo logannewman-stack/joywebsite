@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { site } from "@/content/site";
+import { HashHistory } from "@/components/site/HashHistory";
 
 // One family for the whole Dr. Joy RDH site: Inter, with its optical-size axis so large
 // headings draw with the display cut and small text with the text cut.
@@ -35,7 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <HashHistory />
+      </body>
     </html>
   );
 }
