@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { drJoyHome } from "./content";
+import { drJoy } from "./content";
 
 /** Founder: Dr. Joy Void-Holmes, with links back to the Dr. Joy RDH site. */
 export function Founder() {
@@ -27,10 +27,10 @@ export function Founder() {
           </p>
           <p>Instrumental is where that clinical depth meets the business realities facing practice owners and DSO leaders.</p>
           <div className="founder-links">
-            <Link className="plain-link" href={drJoyHome}>
+            <Link className="plain-link" href={drJoy.meet}>
               Meet Dr. Joy <span aria-hidden="true">↗</span>
             </Link>
-            <Link className="plain-link" href={drJoyHome}>
+            <Link className="plain-link" href={drJoy.industry}>
               Industry partners: Dr. Joy, RDH <span aria-hidden="true">↗</span>
             </Link>
           </div>

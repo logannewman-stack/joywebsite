@@ -80,8 +80,9 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
       ];
       const subject = `Speaking inquiry: ${field("interest") || "Event"}`;
       const body = lines.map(([name, value]) => `${name}: ${value || "Not specified"}`).join("\r\n");
+      const draft = mailto(subject) + "&body=" + encodeURIComponent(body);
       setText(message, "Your email application will open to review the draft. No message has been sent.");
-      window.location.href = `${mailto(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = draft;
     });
     scope.add(() => setText(message, ""));
   }

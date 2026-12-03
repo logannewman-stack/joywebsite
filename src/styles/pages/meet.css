@@ -241,11 +241,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-2);
   color: var(--meet-gold-ink);
   font-size: var(--fs-label);
   font-weight: var(--fw-label);
   line-height: 1.4;
   letter-spacing: 0.14em;
+}
+
+.pg-meet #pers-index {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* The ring: four arcs, four nodes, the logo at the centre. Sizes inside are the drawing's own units. */
@@ -367,6 +373,11 @@
   max-width: 800px;
   margin-top: var(--space-4);
   color: var(--muted);
+}
+
+/* Without scripts the play and replay controls could do nothing, so they stay out of the way. */
+html:not(.js) .pg-meet :is(.pers-actions, .story-controls button) {
+  display: none;
 }
 
 .pg-meet .study-quote {
@@ -649,13 +660,16 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
   mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
-/* Set a little inside the content column, clear of the band's faded ends. */
+/*
+ * The band's own measure (1320px, inset clear of the faded ends), as designed:
+ * it keeps the portrait beside a two-line quotation.
+ */
 .pg-meet .pivot-inner {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(16px, 2.4vw, 35px);
-  max-width: var(--maxw);
+  max-width: 1320px;
   margin-inline: auto;
   padding-inline: max(var(--gutter), 7vw);
 }
@@ -1037,6 +1051,8 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
   font-weight: var(--fw-display);
   line-height: 1.05;
   letter-spacing: -0.055em;
+  /* The question (chapter two) wraps evenly instead of leaving "it?" alone. */
+  text-wrap: balance;
 }
 
 .pg-meet .story-visual[data-phase="1"] .story-main {
@@ -1124,6 +1140,7 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 /* ---------- 07 Closing: the last lines and the ways onward ---------- */
@@ -1483,6 +1500,10 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
     grid-column: auto;
     min-height: 0;
     padding: 12px 2px 12px 20px;
+  }
+
+  .pg-meet .ep-card strong {
+    font-size: var(--fs-small);
   }
 
   .pg-meet .ep-card::before {

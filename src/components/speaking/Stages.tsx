@@ -39,7 +39,7 @@ export function Stages() {
           </button>
         </div>
         <div aria-label="Meeting planner testimonial" className="stage-endorsement motion-reveal" role="group">
-          <div className="stage-endorsement-label">A WORD FROM A MEETING PLANNER</div>
+          <div className="dj-label dj-label--plain stage-endorsement-label">A WORD FROM A MEETING PLANNER</div>
           <div className="stage-endorsement-main">
             <span aria-hidden="true" className="stage-endorsement-symbol">
               “

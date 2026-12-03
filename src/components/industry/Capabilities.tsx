@@ -1,5 +1,10 @@
+import Link from "next/link";
 import { LineArt } from "./LineArt";
 
+/**
+ * "Five ways I support innovation": the stepper (five nodes that jump to their rows, through
+ * next/link like every in-page link here) and the five capability rows.
+ */
 export function Capabilities() {
   return (
     <section className="ic-capabilities" id="capabilities">
@@ -25,41 +30,41 @@ export function Capabilities() {
             <span aria-hidden="true" className="ic-story-rail">
               <span className="ic-story-rail-fill" />
             </span>
-            <a className="ic-story-node is-active" href="#expertise-1">
+            <Link className="ic-story-node is-active" href="#expertise-1">
               <span aria-hidden="true" className="ic-story-dot" />
               <span className="ic-story-num">01</span>
               <LineArt name="develop" />
               <strong>Develop</strong>
               <small>Clinical requirements</small>
-            </a>
-            <a className="ic-story-node" href="#expertise-2">
+            </Link>
+            <Link className="ic-story-node" href="#expertise-2">
               <span aria-hidden="true" className="ic-story-dot" />
               <span className="ic-story-num">02</span>
               <LineArt name="position" />
               <strong>Position</strong>
               <small>Market relevance</small>
-            </a>
-            <a className="ic-story-node" href="#expertise-3">
+            </Link>
+            <Link className="ic-story-node" href="#expertise-3">
               <span aria-hidden="true" className="ic-story-dot" />
               <span className="ic-story-num">03</span>
               <LineArt name="introduce" />
               <strong>Introduce</strong>
               <small>Launch support</small>
-            </a>
-            <a className="ic-story-node" href="#expertise-4">
+            </Link>
+            <Link className="ic-story-node" href="#expertise-4">
               <span aria-hidden="true" className="ic-story-dot" />
               <span className="ic-story-num">04</span>
               <LineArt name="educate" />
               <strong>Educate</strong>
               <small>Clinical protocols</small>
-            </a>
-            <a className="ic-story-node" href="#expertise-5">
+            </Link>
+            <Link className="ic-story-node" href="#expertise-5">
               <span aria-hidden="true" className="ic-story-dot" />
               <span className="ic-story-num">05</span>
               <LineArt name="engage" />
               <strong>Engage</strong>
               <small>Professional networks</small>
-            </a>
+            </Link>
           </div>
           <div className="ic-story-bottom">
             <span aria-live="polite" className="ic-story-status">

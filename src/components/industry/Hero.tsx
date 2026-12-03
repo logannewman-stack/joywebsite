@@ -1,6 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 
-/** The opening: the page's one H1, the two calls to action, and the photograph bleeding right. */
+/**
+ * The opening: the page's one H1, the two calls to action, and the photograph bleeding right.
+ * The in-page links go through next/link: a plain "#" link adds a history entry the router does
+ * not know, and Back to it from another page would leave that page on screen.
+ */
 export function Hero() {
   return (
     <section className="ic-hero" id="industry">
@@ -13,16 +18,16 @@ export function Hero() {
         </p>
         <div className="reveal delay3">
           <div className="v14-hero-actions">
-            <a className="dj-btn dj-btn--dark" href="#contact">
+            <Link className="dj-btn dj-btn--dark" href="#contact">
               Discuss a Collaboration <span className="dj-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a className="dj-link" href="#capabilities">
+            </Link>
+            <Link className="dj-link" href="#capabilities">
               Explore capabilities <span aria-hidden="true">↓</span>
-            </a>
+            </Link>
           </div>
           <div aria-label="Quick links" className="v14-quicklinks">
-            <a href="#companies">Industry experience</a>
-            <a href="#work-together">Ways to work together</a>
+            <Link href="#companies">Industry experience</Link>
+            <Link href="#work-together">Ways to work together</Link>
           </div>
         </div>
       </div>

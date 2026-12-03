@@ -10,7 +10,7 @@ export function CustomProgram() {
   return (
     <section className="speaker-interlude custom-program" id="custom-program">
       <div className="custom-inner motion-reveal">
-        <div className="interlude-kicker">EVERY AUDIENCE IS DIFFERENT.</div>
+        <div className="dj-label dj-label--plain interlude-kicker">EVERY AUDIENCE IS DIFFERENT.</div>
         <h2>Your program should be, too.</h2>
         <svg aria-hidden="true" className="v3-wave" preserveAspectRatio="none" viewBox="0 0 1200 108">
           <g className="wave-base">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { booking } from "./content";
 
 /**
@@ -23,6 +23,10 @@ export function InstrumentalHeader() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // Next keeps this page in the document, hidden, after the visitor moves on (React Activity).
+  // Close the panel as it hides, so it is not still open when they come back.
+  useLayoutEffect(() => () => setOpen(false), []);
 
   // Choosing any link closes the panel.
   const closeOnLink = (e: MouseEvent<HTMLElement>) => {

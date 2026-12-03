@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   title: { absolute: "Instrumental | The Business Within the Business" },
   description,
   openGraph: { siteName: "Instrumental", type: "website", locale: "en_US", url: "./" },
+  // Without this the page would inherit Dr. Joy RDH's share image. Instrumental has no share
+  // image yet, so its card is the plain text one until the client supplies one.
+  twitter: { card: "summary" },
 };
 
 /** Instrumental: The Business Within the Business (approved design V6.2, objection-led FAQ). */

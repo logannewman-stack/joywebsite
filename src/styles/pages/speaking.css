@@ -491,10 +491,6 @@
   min-height: 65px;
 }
 
-.pg-speaking .impact-caption span {
-  font-weight: 500;
-}
-
 .pg-speaking .impact-caption strong {
   font-size: var(--fs-h3);
   font-weight: var(--fw-title);
@@ -515,13 +511,10 @@
   border-top: 1px solid var(--line);
 }
 
+/* The testimonial labels are the shared label without its rule, as designed. */
 .pg-speaking :is(.glenn-endorsement-label, .stage-endorsement-label) {
+  display: flex;
   margin-bottom: var(--space-3);
-  color: #555;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-label);
-  line-height: 1.4;
-  letter-spacing: 0.19em;
 }
 
 .pg-speaking .glenn-endorsement-grid {
@@ -814,8 +807,6 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
 }
 
 .pg-speaking .feature-count {
@@ -918,6 +909,12 @@
 
   .pg-speaking .course-feature {
     padding: 20px;
+  }
+
+  /* Tighter tracking keeps the panel's heading on one line in the narrow two-column panel. */
+  .pg-speaking .course-feature .feature-top {
+    gap: 6px;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -1175,7 +1172,6 @@
 .pg-speaking .program-number {
   display: block;
   margin-bottom: var(--space-3);
-  font-weight: 650;
 }
 
 /* Dr. Joy's P3 mark (white artwork, shown black). */
@@ -1290,7 +1286,7 @@
   letter-spacing: -0.025em;
 }
 
-.pg-speaking :is(.interlude-credit, .interlude-kicker) {
+.pg-speaking .interlude-credit {
   font-size: var(--fs-label);
   font-weight: 650;
   line-height: 1.4;
@@ -1318,12 +1314,14 @@
   position: relative;
 }
 
-.pg-speaking :is(.custom-program .interlude-kicker, .custom-program h2, .custom-phrases) {
+.pg-speaking :is(.custom-program .interlude-kicker, .custom-phrases) {
   padding-inline: var(--space-4);
 }
 
+/* A narrower inset than the kicker's keeps the line whole on a 390px phone, as designed. */
 .pg-speaking .custom-program h2 {
   margin-top: 13px;
+  padding-inline: var(--space-3);
 }
 
 /* Nine lines cross the full width; a lighter stroke travels along each (see Motion). */
@@ -1772,36 +1770,36 @@ html:has(.pg-speaking .modal[open]) {
   }
 
   /* Hero: the words rise one after another, the light opens, the photograph slides in. */
-  .pg-speaking .hero-text > * {
+  html.js .pg-speaking .hero-text > * {
     animation: speaking-enter 0.85s var(--ease-out) both;
   }
 
-  .pg-speaking .hero-text h1 {
+  html.js .pg-speaking .hero-text h1 {
     animation-delay: 0.14s;
   }
 
-  .pg-speaking .hero-text p {
+  html.js .pg-speaking .hero-text p {
     animation-delay: 0.28s;
   }
 
-  .pg-speaking .hero-text p + p {
+  html.js .pg-speaking .hero-text p + p {
     animation-delay: 0.4s;
   }
 
-  .pg-speaking .hero-text .hero-actions {
+  html.js .pg-speaking .hero-text .hero-actions {
     animation-delay: 0.54s;
   }
 
-  .pg-speaking .hero .dj-label::before {
+  html.js .pg-speaking .hero .dj-label::before {
     transform-origin: left;
     animation: speaking-line-in var(--dur-slow) 0.4s both;
   }
 
-  .pg-speaking .hero::before {
+  html.js .pg-speaking .hero::before {
     animation: speaking-stage-light 2.5s ease-out both;
   }
 
-  .pg-speaking .hero-photo {
+  html.js .pg-speaking .hero-photo {
     animation: speaking-photo-in 1.5s 0.1s both;
   }
 
@@ -1820,14 +1818,14 @@ html:has(.pg-speaking .modal[open]) {
   }
 
   /* Courses: the chosen drawing draws itself, stroke after stroke, and its words rise. */
-  .pg-speaking .art-draw {
+  html.js .pg-speaking .art-draw {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: speaking-draw var(--dur-slow) ease-out forwards;
     animation-delay: var(--delay, 0s);
   }
 
-  .pg-speaking .feature-content.flash {
+  html.js .pg-speaking .feature-content.flash {
     animation: speaking-enter 0.55s both;
   }
 
@@ -1995,7 +1993,7 @@ html:has(.pg-speaking .modal[open]) {
       opacity: 0.85;
     }
 
-    .pg-speaking .hero-photo {
+    html.js .pg-speaking .hero-photo {
       animation-name: speaking-photo-in-phone;
     }
   }

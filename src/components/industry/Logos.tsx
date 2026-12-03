@@ -4,9 +4,9 @@ import { LOGO_ROWS, type Logo } from "./logos";
 const LOGO_FOLDER = "/media/industry/logos/";
 
 /**
- * One company mark. The PNGs go through the image optimizer at the size of the logo box
- * (144px, 118px on phones); the SVG is served as it is, which is what the image docs ask for.
- * They load eagerly: a logo that is still loading when its ribbon brings it on screen would pop in.
+ * One company mark, drawn into the design's logo box (144 x 45, 118 x 38 on phones). The PNGs go
+ * through the image optimizer at that size; the SVG is served as it is, as the image docs advise.
+ * They load eagerly: a logo still loading when its ribbon brings it on screen would pop in.
  */
 function LogoImage({ logo, decorative = false }: { logo: Logo; decorative?: boolean }) {
   const vector = logo.file.endsWith(".svg");
@@ -17,7 +17,6 @@ function LogoImage({ logo, decorative = false }: { logo: Logo; decorative?: bool
       width={logo.width}
       height={logo.height}
       sizes={vector ? undefined : "(max-width: 600px) 118px, 144px"}
-      quality={90}
       unoptimized={vector}
       loading="eager"
     />
@@ -25,11 +24,11 @@ function LogoImage({ logo, decorative = false }: { logo: Logo; decorative?: bool
 }
 
 /**
- * "Companies I have worked with": three ribbons of eleven logos that loop without a seam.
- * A loop needs each ribbon's logos twice, so the second set is rendered here, hidden from
- * assistive technology and with empty alt text: every company is announced once.
- * Each ribbon can take keyboard focus, which stops the motion and shows its logos in colour;
- * the button under the ribbons pauses and resumes them for everyone.
+ * "Companies I have worked with": three ribbons of eleven logos that loop without a seam, the
+ * middle one in reverse. A loop needs each ribbon's logos twice, so the second set is rendered
+ * here, hidden from assistive technology and with empty alt text: each company is announced once.
+ * A ribbon takes keyboard focus, which holds the motion and shows its logos in colour; the button
+ * under the ribbons pauses and resumes them.
  */
 export function Logos() {
   return (

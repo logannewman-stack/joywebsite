@@ -113,7 +113,7 @@ export function Outcomes() {
           </div>
         </div>
         <div aria-label="Speaker testimonial from Dr. Glenn Vo" className="glenn-endorsement motion-reveal" role="group">
-          <div className="glenn-endorsement-label">A WORD FROM A DENTAL INDUSTRY LEADER</div>
+          <div className="dj-label dj-label--plain glenn-endorsement-label">A WORD FROM A DENTAL INDUSTRY LEADER</div>
           <div className="glenn-endorsement-grid">
             <div aria-hidden="true" className="glenn-endorsement-mark">
               “

@@ -9,6 +9,7 @@
  *
  * Order: document, tokens and base, shared pieces, then the page from top to bottom,
  * then motion preferences, the no-JavaScript fallbacks, touch targets and print.
+ * (Header and footer sit with the page: the header first, the footer after the last section.)
  * Each section lists its base rules first and its breakpoints after them, widest first
  * (1050, 1000, 900, 850, 580, 560, 390).
  *
@@ -17,25 +18,32 @@
  */
 
 /* ==== Document ====
-   The only rules outside .ins. The page sits directly in <body>; anchors stop below the
-   73px sticky header. The html rules apply only while an Instrumental page is on screen. */
+   The only rules outside .ins, and they apply only while an Instrumental page is on screen:
+   the wrapper sits directly in <body>, and anchors stop below the 73px sticky header.
+   After a visitor moves on to a Dr. Joy page, Next keeps this page in the document, hidden
+   with an inline display: none (React Activity); the :not() makes these rules stand down
+   then, so Dr. Joy pages keep their own anchor offset. */
 
-body {
+body:has(> .ins:not([style*="display: none"])) {
   margin: 0;
 }
 
-html:has(.ins) {
+html:has(> body > .ins:not([style*="display: none"])) {
   scroll-padding-top: 84px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.ins) {
+  html:has(> body > .ins:not([style*="display: none"])) {
     scroll-behavior: smooth;
   }
 }
 
 /* Browsers without :has() get the same offset from the targets themselves. */
-@supports not selector(html:has(.ins)) {
+@supports not selector(html:has(> body > .ins:not([style*="display: none"]))) {
+  body {
+    margin: 0;
+  }
+
   .ins [id] {
     scroll-margin-top: 84px;
   }
@@ -3372,6 +3380,51 @@ html:not(.js) .ins .engagement-panel[hidden] {
   html:not(.js) .ins .nav-links {
     flex-wrap: wrap;
     gap: 14px 18px;
+  }
+}
+
+/* ==== Touch targets ====
+   On touch screens, small links and controls answer taps across at least 44 by 44 pixels.
+   An invisible layer centred on each one does it, so nothing on screen moves or changes.
+   Links inside sentences (the FAQ answers and endnote) are left as they are. */
+
+@media (pointer: coarse) {
+  .ins :is(
+      .wordmark,
+      .nav-toggle,
+      .nav-links a,
+      .plain-link,
+      .explore-p3-links > a,
+      .engagement-compare > a,
+      .engagement-buttons .btn,
+      .model-secondary summary,
+      .faq-shortcuts a,
+      .faq-side-action a,
+      .footer-links a
+    ) {
+    position: relative;
+  }
+
+  .ins :is(
+      .wordmark,
+      .nav-toggle,
+      .nav-links a,
+      .plain-link,
+      .explore-p3-links > a,
+      .engagement-compare > a,
+      .engagement-buttons .btn,
+      .model-secondary summary,
+      .faq-shortcuts a,
+      .faq-side-action a,
+      .footer-links a
+    )::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
   }
 }
 

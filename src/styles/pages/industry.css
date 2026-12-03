@@ -325,6 +325,8 @@
 
 .pg-industry .ic-intro h2 {
   max-width: 500px;
+  /* Ordinary wrapping, as designed: the first sentence keeps its line wherever it fits. */
+  text-wrap: pretty;
 }
 
 .pg-industry .ic-intro h2 span {
@@ -343,10 +345,6 @@
 .pg-industry .ic-intro p {
   max-width: 570px;
   color: var(--ic-copy);
-}
-
-.pg-industry .ic-intro p + p {
-  margin-top: var(--space-2);
 }
 
 @media (max-width: 900px) {
@@ -557,28 +555,35 @@ html:not(.js) .pg-industry .v18-logo-controls {
     animation-delay: -9s;
   }
 
-  .pg-industry .v18-logo-marquee:hover .v18-logo-track,
-  .pg-industry .v18-logo-marquee.is-paused .v18-logo-track {
-    animation-play-state: paused;
-  }
-
-  .pg-industry .v18-logo-marquee:has(:focus-visible) .v18-logo-track {
+  /* Held while the pointer is over the ribbons, while one of them has focus, or by the button. */
+  .pg-industry .v18-logo-marquee:is(:hover, :focus-within, .is-paused) .v18-logo-track {
     animation-play-state: paused;
   }
 }
 
-/* Reduced motion: no ribbons. All 33 logos stand still in one wrapped grid, each shown once. */
+/*
+ * Reduced motion (the design's own rules): no ribbons. Each ribbon's eleven logos stand still,
+ * wrapped and centred on the content column; the loop's second set and the button are not shown,
+ * so all 33 logos appear once.
+ */
 @media (prefers-reduced-motion: reduce) {
-  .pg-industry .v18-logo-marquee {
-    display: flex;
+  .pg-industry .v18-logo-row {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .pg-industry .v18-logo-track {
+    width: 100%;
+  }
+
+  .pg-industry .v18-logo-group {
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px 22px;
+    width: 100%;
+    min-width: 0;
     padding-inline: var(--gutter);
-  }
-
-  .pg-industry :is(.v18-logo-row, .v18-logo-track, .v18-logo-group) {
-    display: contents;
   }
 
   .pg-industry .v18-logo-group[aria-hidden="true"],
@@ -2046,6 +2051,9 @@ html:not(.js) .pg-industry .v18-logo-controls {
 }
 
 .pg-industry .ic-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: min(var(--fs-h2), 32px);
   font-weight: var(--fw-display);
   line-height: var(--lh-h2);

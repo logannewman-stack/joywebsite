@@ -122,5 +122,9 @@ export function initPerspectives(root: HTMLElement, scope: Scope) {
   scope.on(document, "visibilitychange", () => {
     if (document.hidden) stop();
   });
-  scope.add(stop);
+  // Leave the diagram as the page rendered it (the page can be shown again without reloading).
+  scope.add(() => {
+    stop();
+    select(0);
+  });
 }

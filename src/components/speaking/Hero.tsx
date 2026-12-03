@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 /** The black opening band: the headline and two ways in, with Dr. Joy on stage at the right. */
 export function Hero() {
@@ -20,9 +21,10 @@ export function Hero() {
           </p>
           <p>My presentations connect evidence with clinical experience and give attendees something to use the next clinic day.</p>
           <div className="hero-actions">
-            <a className="dj-btn dj-btn--dark dj-btn--on-dark" href="#courses">
+            {/* Through the router, so Back still works after the visitor moves on to another page. */}
+            <Link className="dj-btn dj-btn--dark dj-btn--on-dark" href="#courses">
               View speaking topics <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
             <button aria-haspopup="dialog" className="dj-btn dj-btn--light dj-btn--on-dark" data-open-inquiry="Speaking inquiry" type="button">
               Submit a speaking inquiry <span aria-hidden="true">↗</span>
             </button>

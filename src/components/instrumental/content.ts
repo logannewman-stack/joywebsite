@@ -11,7 +11,16 @@
 export const booking = "https://calendly.com/drjoyrdh/meet-with-dr-joy";
 
 /**
- * The design links back to https://drjoyrdh.com/ (the Dr. Joy RDH home page).
- * While Instrumental is served from this project, that is the route "/".
+ * Links back to Dr. Joy RDH. The design points all three at https://drjoyrdh.com/;
+ * while Instrumental is served from this project they are the site's own routes,
+ * each the page its label names. If Instrumental moves to its own domain, make
+ * these absolute https://www.drjoyrdh.com/… addresses.
  */
-export const drJoyHome = "/";
+export const drJoy = {
+  /** Footer: "Dr. Joy, RDH". */
+  home: "/",
+  /** Founder: "Meet Dr. Joy". */
+  meet: "/meet-dr-joy",
+  /** Founder: "Industry partners: Dr. Joy, RDH". */
+  industry: "/industry-collaborations",
+} as const;
