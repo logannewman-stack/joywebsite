@@ -17,6 +17,7 @@ function LogoImage({ logo, decorative = false }: { logo: Logo; decorative?: bool
       width={logo.width}
       height={logo.height}
       sizes={vector ? undefined : "(max-width: 600px) 118px, 144px"}
+      quality={90}
       unoptimized={vector}
       loading="eager"
     />

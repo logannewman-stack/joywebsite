@@ -359,7 +359,7 @@
 .pg-meet .venture h3 a::after {
   content: "";
   position: absolute;
-  inset: -12px 0;
+  inset: -16px 0;
 }
 
 /* Without scripts the other three perspectives are written out under the diagram. */
@@ -441,13 +441,13 @@
   margin-bottom: var(--space-4);
 }
 
-/* The opening quotation mark is Inter's, kept at the design's size as an ornament. */
+/* The opening quotation mark is Inter's: as large as the page's H1 allows, and heavy, to keep its presence. */
 .pg-meet .quote-mark {
   display: block;
   margin-bottom: 12px;
   color: var(--meet-gold-ink);
-  font-size: 60px;
-  font-weight: 500;
+  font-size: var(--fs-h1);
+  font-weight: 700;
   line-height: 0.6;
   letter-spacing: 0;
 }
@@ -1506,7 +1506,7 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
   .pg-meet .pivot h2 {
     flex-wrap: wrap;
     gap: 5px;
-    font-size: clamp(14px, 3.7vw, 18px);
+    font-size: clamp(15px, 3.9vw, 18px);
     line-height: 1.45;
   }
 
