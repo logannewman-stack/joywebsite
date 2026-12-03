@@ -5,7 +5,7 @@
  */
 export function Formats() {
   return (
-    <section className="formats" id="formats">
+    <section className="formats" id="speaking-formats">
       <div className="container">
         <div className="formats-head motion-reveal">
           <div>

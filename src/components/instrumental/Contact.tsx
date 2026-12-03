@@ -3,7 +3,7 @@ import { booking } from "./content";
 /** The closing call to action on black. */
 export function Contact() {
   return (
-    <section className="cta" id="contact">
+    <section className="cta" id="ins-contact">
       <div className="shell">
         <div className="tag">The next conversation</div>
         <h2>What could your hygiene department become with the right alignment?</h2>

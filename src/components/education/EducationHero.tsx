@@ -46,10 +46,10 @@ function RibbonSet({ copy }: { copy?: boolean }) {
  */
 export function EducationHero() {
   return (
-    <section aria-labelledby="hero-title" className="hero">
+    <section aria-labelledby="education-hero-title" className="hero">
       <div className="hero-copy">
         <span className="dj-label">The P3 Hands-On Experience · Est. 2022</span>
-        <h1 id="hero-title">
+        <h1 id="education-hero-title">
           <span className="v16-lead">The difference is</span>
           <span className="v16-emphasis">
             in the <span>doing.</span>

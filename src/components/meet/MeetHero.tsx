@@ -3,12 +3,12 @@ import Image from "next/image";
 /** 01 / Meet Dr. Joy: the opening statement beside the staircase portrait and its gold arch. */
 export function MeetHero() {
   return (
-    <section aria-labelledby="hero-title" className="hero">
+    <section aria-labelledby="meet-hero-title" className="hero">
       <div className="dj-wrap">
         <div className="hero-grid">
           <div className="hero-copy">
             <span className="dj-label">01 / Meet Dr. Joy</span>
-            <h1 id="hero-title">
+            <h1 id="meet-hero-title">
               My career has never{" "}
               <br />
               followed a single lane.

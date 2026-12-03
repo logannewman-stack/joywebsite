@@ -4,7 +4,7 @@ import { links } from "@/content/site";
 /** 07 / Continue the conversation: the closing lines and the ways onward. */
 export function MeetContact() {
   return (
-    <section className="section closing" id="contact">
+    <section className="section closing" id="meet-contact">
       <div className="dj-wrap closing-grid">
         <div>
           <span className="dj-label">07 / Continue the conversation</span>

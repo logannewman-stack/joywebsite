@@ -18,7 +18,7 @@ export function Hero() {
         </p>
         <div className="reveal delay3">
           <div className="v14-hero-actions">
-            <Link className="dj-btn dj-btn--dark" href="#contact">
+            <Link className="dj-btn dj-btn--dark" href="#industry-contact">
               Discuss a Collaboration <span className="dj-arrow" aria-hidden="true">↗</span>
             </Link>
             <Link className="dj-link" href="#capabilities">

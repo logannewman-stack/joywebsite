@@ -3,11 +3,11 @@ import Image from "next/image";
 /** Opening: the promise, the two ways in, and the animated P3 mark with its three components. */
 export function Hero() {
   return (
-    <section className="hero" id="home" aria-labelledby="hero-title">
+    <section className="hero" id="home" aria-labelledby="ins-hero-title">
       <div className="shell hero-grid">
         <div className="hero-copy">
           <div className="tag">Dental hygiene clinical and business advisory</div>
-          <h1 className="serif" id="hero-title">
+          <h1 className="serif" id="ins-hero-title">
             Build the business <em>within</em> the business.
           </h1>
           <p className="lead">

@@ -3,7 +3,7 @@ import { mailto } from "@/content/site";
 /** The closing call: "What are you building next?" and the inquiry email. */
 export function Contact() {
   return (
-    <section className="ic-contact" id="contact">
+    <section className="ic-contact" id="industry-contact">
       <div className="dj-wrap ic-contact-inner">
         <span className="dj-label ic-eyebrow reveal">04 / Start a conversation</span>
         <h2 className="reveal">What are you building next?</h2>

@@ -1,7 +1,7 @@
 /** "The real question": why hygiene still underperforms, in three rows. */
 export function Problem() {
   return (
-    <section className="problem" id="why">
+    <section className="problem" id="ins-why">
       <div className="shell problem-grid">
         <div data-reveal="">
           <div className="tag">The real question</div>
