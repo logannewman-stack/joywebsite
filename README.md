@@ -219,7 +219,7 @@ Set `education.events.featured` (in `src/content/education.ts`) to the next even
 
 ### Settings and launch steps
 
-- [ ] `links.instrumental` set (required)
+- [ ] `links.instrumental` set (required). Until the consulting website has its own domain it is `/instrumental`, a "Not available yet" holding page (`src/app/(site)/instrumental`); once the domain is live, set it to that address and delete the holding page.
 - [ ] `site.fullName`: Dr. Joy confirms whether search engines may show her full name; optional `links.profiles` and `links.terms`
 - [ ] Optional: `links.speakerReel` (YouTube or Vimeo) plays in the Speaking room band
 - [ ] `npm run photos:blur` after the last photo change
