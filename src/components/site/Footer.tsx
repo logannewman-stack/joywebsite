@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { links, mailto, pages, site } from "@/content/site";
 import logo from "@/assets/dr-joy-rdh-logo.png";
+import { InquiryButton } from "@/components/inquiry/InquiryProvider";
 import { FooterFinale } from "./FooterFinale";
 import { Newsletter } from "./Newsletter";
 
 /**
  * The one footer for all six pages: the Signature Finale (approved December 3).
  * The composition, wording and signature artwork are Dr. Joy's; FooterFinale
- * plays the reveal and Newsletter answers the form honestly until the email
- * service is connected.
+ * plays the reveal; Newsletter sends to GoHighLevel and says plainly when it
+ * isn't connected; the Work Together links open their forms in the inquiry panel.
  */
 export function Footer() {
   // Home first, then the order the approved footer lists them in.
@@ -36,11 +37,20 @@ export function Footer() {
           </nav>
           <nav className="sf-column sf-links" aria-label="Work together">
             <strong className="sf-label">WORK TOGETHER</strong>
-            <a href={mailto("Speaking inquiry")}>Speaking inquiry</a>
-            <a href={mailto("P3 conference inquiry")}>P3 for your conference</a>
+            {/* Each opens its form in the inquiry panel; without scripts, an email with the subject. */}
+            <InquiryButton variant="plain" topic="speaking" href={mailto("Speaking inquiry")}>
+              Speaking inquiry
+            </InquiryButton>
+            <InquiryButton variant="plain" topic="p3_conference" href={mailto("P3 conference inquiry")}>
+              P3 for your conference
+            </InquiryButton>
             <Link href="/hands-on-education">Attend a P3 event</Link>
-            <a href={mailto("Industry partnership")}>Industry partnership</a>
-            <a href={mailto("Clinical launch strategy")}>Clinical launch strategy</a>
+            <InquiryButton variant="plain" topic="partnership" href={mailto("Industry partnership")}>
+              Industry partnership
+            </InquiryButton>
+            <InquiryButton variant="plain" topic="clinical_launch" href={mailto("Clinical launch strategy")}>
+              Clinical launch strategy
+            </InquiryButton>
             <a href={links.instrumental}>
               Consulting at Instrumental <span aria-hidden="true">↗</span>
             </a>

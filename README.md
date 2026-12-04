@@ -42,9 +42,12 @@ Dr. Joy's implementation guide sets the rule: the design of each page is approve
 | Base rules and shared pieces (content column, labels, buttons, links) | `src/styles/base.css` |
 | The one header (from Home V9) | `src/components/site/Header.tsx`, `src/styles/header.css` |
 | The one footer, the Signature Finale (from Home V9) | `src/components/site/Footer.tsx`, `FooterFinale.tsx`, `Newsletter.tsx`, `src/styles/footer.css` |
-| The frame around every page (skip link, header, page, footer) | `src/components/site/SiteShell.tsx`, `src/app/(site)/layout.tsx` |
+| The frame around every page (skip link, header, page, footer, inquiry panel) | `src/components/site/SiteShell.tsx`, `src/app/(site)/layout.tsx` |
+| The opening: the signature written on a black curtain that lifts into the page (as on the live site) | `src/components/chrome/`, `src/styles/curtain.css`, the head script in `src/app/layout.tsx` |
+| Inquiry panel, forms and the newsletter signup | `src/components/inquiry/`, `src/styles/inquiry.css` |
+| Form endpoint (forwards to GoHighLevel) and the form types and tags | `src/app/api/inquiry/route.ts`, `src/content/integrations.ts` |
 | Site name, address, email, navigation, outbound links | `src/content/site.ts` |
-| Page scripting helper (listeners, observers and timers that clean up) | `src/lib/behaviour.ts` |
+| Page scripting helper (listeners, observers and timers that clean up; waits for the opening) | `src/lib/behaviour.ts` |
 | Logo artwork (as supplied in the approved design) | `src/assets/dr-joy-rdh-logo.png` |
 | Marble background used on several pages | `public/media/shared/marble.jpg` |
 
@@ -65,18 +68,15 @@ Every page's styles sit under its own class (`.pg-home`, `.pg-speaking`, and so 
 
 Entrance animations only hide content when scripts are running (`html.js`), so every page is readable without JavaScript, and everything is visible and still when a visitor asks for reduced motion.
 
+**The opening.** Every full page load (first visit or reload, not Back/Forward, not moving between pages) opens on the signature: written stroke by stroke on black, a line drawn under it, then the curtain lifts and the header settles (about three seconds; any click, tap, key or scroll skips it). It is the live site's opening, unchanged. It sits over the page, so the page lays out and loads underneath; each page's entrances wait for the lift (`useBehaviour` starts as it lifts; CSS animations in `#content` are held). No curtain with reduced motion or without JavaScript. For tooling, `sessionStorage["dj-intro-off"] = "1"` switches it off.
+
+**Large monitors.** At 1440 the content column is 1,290px wide, as in Home V9. From 1500px the column keeps growing, and from 1760px the whole page scales up in steps (`zoom` 1.1 at 1760 to 2 at 3200, `src/styles/base.css`), so a 1920 or 2560 screen is filled the way a laptop is. Viewport units do not shrink with zoom: write a full-screen height as `var(--screen)` (or `var(--screen-d)`), not `100svh`.
+
+**Inquiries from a page.** `import { InquiryButton } from "@/components/inquiry"`, then `<InquiryButton topic="speaking">Submit a Speaking Inquiry <span aria-hidden="true">↗</span></InquiryButton>`. Topics: `speaking`, `p3_conference`, `p3_interest`, `partnership`, `clinical_launch`, `consulting` (leaves for Instrumental), `general` or none (the topic picker). `variant`: `dark` (default), `light`, `on-dark`, `on-dark-outline`, `link`, or `plain` with the page's own `className`. `program` preselects a Speaking program; `href` makes it a link (a mailto) that opens the panel once scripts run.
+
 **Instrumental**
 
-Instrumental is a separate brand with its own header, footer, palette and type. It does not use the shared system above.
-
-| What | Where |
-| --- | --- |
-| Route and frame | `src/app/instrumental/layout.tsx`, `page.tsx` |
-| Sections, header, footer, calculator | `src/components/instrumental/` |
-| Styles (under `.ins`) | `src/styles/instrumental.css` |
-| Media and the three PDF briefs | `public/media/instrumental/` |
-
-The site's Consulting links point to `links.instrumental` in `src/content/site.ts`. It is `/instrumental` today; change that one value when Instrumental's own address is confirmed.
+Instrumental (practice and DSO consulting) is a separate brand and its own website. Until it is live, `/instrumental` here is a short holding page (`src/app/(site)/instrumental/page.tsx`). The site's Consulting links point to `links.instrumental` in `src/content/site.ts`; change that one value when Instrumental's address is confirmed.
 
 ## Copy
 
@@ -86,19 +86,22 @@ All wording comes from Dr. Joy's approved designs. Do not change copy, photograp
 
 `site.review` in `src/content/site.ts` is `true` while the site is in review: every page asks search engines not to index it. Set it to `false` at launch.
 
-## Not connected yet
+## Forms (GoHighLevel)
 
-Nothing on the site sends data to a server.
+Every form posts to `/api/inquiry`, which forwards the entry to a GoHighLevel inbound webhook with a tag per form type (`src/content/integrations.ts`). Set in Vercel:
 
-- **Newsletter**: the email service (GoHighLevel) and sending schedule are not confirmed. The footer form does not subscribe anyone and says so, offering an email to Dr. Joy's address instead. The Insights signup is shown switched off, with the design's note that it opens when the email platform is ready.
-- **Inquiries**: the designs use email links (`mailto:`). Replace them with forms when the lead flow is agreed.
+- `GHL_WEBHOOK_URL`: the webhook for every inquiry (speaking, P3 for a conference, the P3 interest list, partnership, clinical launch, general);
+- `GHL_WEBHOOK_URL_<TYPE>` (optional): a separate webhook for one type, e.g. `GHL_WEBHOOK_URL_SPEAKING`;
+- `GHL_WEBHOOK_URL_NEWSLETTER`: the From Dr. Joy signup. It never uses the shared webhook: set it only once the email service and sending schedule are approved (Dr. Joy's guide).
+
+Until a webhook is set, a form says plainly that it isn't connected and nothing was sent, and offers info@DrJoyRDH.com (prefilled with what was typed). Nothing claims success unless GoHighLevel accepted the entry. The P3 interest list's opt-in wording is a draft to review before launch (`optIns` in `integrations.ts`).
 
 ## Before launch
 
 From Dr. Joy's guide, still to supply or confirm:
 
 - Instrumental's final address
-- GoHighLevel newsletter and inquiry flow
+- GoHighLevel webhooks (`GHL_WEBHOOK_URL`, and `GHL_WEBHOOK_URL_NEWSLETTER` once the newsletter is approved), then a test entry from each form
 - Speaker reel video and meeting-planner resources
 - Permission for company logos and testimonials
 - Links for publications and podcast episodes that have none yet

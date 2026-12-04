@@ -18,7 +18,8 @@
 .signature-finale .sf-wrap {
   position: relative;
   z-index: 1;
-  max-width: 1320px;
+  /* Home V9: the footer column is a little narrower than the page's (1,170 against 1,290 at 1440). */
+  max-width: calc(var(--maxw) - 180px);
 }
 
 .signature-finale .sf-grid {
@@ -445,4 +446,33 @@
   .signature-finale .sf-up-circle {
     transition: none;
   }
+}
+
+/* The newsletter's answers: a field's message under the field, a message when nothing could be
+   sent (with the email address), and the thank-you once subscribed. */
+.signature-finale .sf-form .inq-error {
+  padding-left: 18px;
+}
+
+.signature-finale .sf-status .inq-alert {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.signature-finale .sf-done {
+  max-width: 410px;
+  margin-top: 22px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.signature-finale .sf-field button[aria-disabled="true"] {
+  cursor: progress;
+  background: #dedede;
+}
+
+/* The Work Together links open the inquiry panel (they are links to email without scripts). */
+.signature-finale .sf-links .inq-trigger {
+  text-align: left;
 }

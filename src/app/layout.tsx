@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { site } from "@/content/site";
 import { HashHistory } from "@/components/site/HashHistory";
+import { Curtain } from "@/components/chrome/Curtain";
+import { CHROME_HEAD_SCRIPT } from "@/components/chrome/script";
+import "@/styles/curtain.css";
 
 // One family for the whole Dr. Joy RDH site: Inter, with its optical-size axis so large
 // headings draw with the display cut and small text with the text cut.
@@ -24,9 +27,8 @@ export const metadata: Metadata = {
   ...(site.review ? { robots: { index: false, follow: false } } : {}),
 };
 
-// Marks the document as scripted before anything paints, so entrances can start hidden
-// without a flash, and pages stay fully readable when scripts never run.
-const JS_FLAG = "document.documentElement.classList.add('js')";
+// No themeColor in the viewport export: the theme-color tag is created and kept up to date by the
+// opening's scripts (black under the curtain, then the header's white).
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   // data-scroll-behavior: in-page links glide (base.css), while moving between pages still
@@ -34,9 +36,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+        {/* Before anything paints: marks the document as scripted (html.js), so entrances can start
+            hidden without a flash and pages stay readable when scripts never run, and decides
+            whether this load opens with the signature curtain (html.intro). */}
+        <script dangerouslySetInnerHTML={{ __html: CHROME_HEAD_SCRIPT }} />
       </head>
       <body>
+        {/* The opening: the signature, written, then the curtain lifts (live site's opening). */}
+        <Curtain />
         {children}
         <HashHistory />
       </body>

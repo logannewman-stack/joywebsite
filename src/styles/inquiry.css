@@ -1,0 +1,783 @@
+/*
+ * The inquiry panel and the forms (components/inquiry), in the Dr. Joy RDH
+ * design system: Inter, ink on white, thin grey lines, square buttons
+ * (.dj-btn) and small-capitals labels (.dj-label).
+ *
+ * The panel slides in from the right over a dimmed page; each view's content
+ * then settles in block by block. Reduced motion: everything is instant.
+ */
+
+/* Triggers: a <button> or link that opens the panel. Low weight, so the
+   variant's or the page's own classes win. */
+:where(button.inq-trigger) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(button.inq-trigger.dj-btn) {
+  border: 1px solid var(--ink);
+  padding: 15px 22px;
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-btn);
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+:where(button.inq-trigger.dj-btn--on-dark) {
+  border-color: #fff;
+}
+
+.inq-icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+@keyframes inq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.inq-spin {
+  animation: inq-spin 0.9s linear infinite;
+}
+
+/* -------------------------------------------------------------------------
+   The panel
+   ------------------------------------------------------------------------- */
+.inq-root {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+
+.inq-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(17 17 17 / 0.55);
+  transition: opacity 320ms ease;
+}
+
+.inq-backdrop.is-closing {
+  opacity: 0;
+}
+
+@starting-style {
+  .inq-backdrop {
+    opacity: 0;
+  }
+}
+
+.inq-sheet {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 80px rgb(17 17 17 / 0.18);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.inq-sheet.is-closing {
+  transform: translateX(100%);
+  transition: transform 320ms cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+@starting-style {
+  .inq-sheet {
+    transform: translateX(100%);
+  }
+}
+
+.inq-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  padding-inline: clamp(24px, 6vw, 48px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.inq-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-left: -4px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: var(--fw-strong);
+  transition: color var(--dur-fast);
+}
+
+.inq-back:hover {
+  color: var(--ink);
+}
+
+.inq-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 20px;
+  transition:
+    border-color var(--dur-fast),
+    transform var(--dur-fast);
+}
+
+.inq-close:hover {
+  border-color: var(--ink);
+}
+
+.inq-close:active {
+  transform: scale(0.95);
+}
+
+.inq-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(36px, 6vw, 52px) clamp(24px, 6vw, 48px) 64px;
+  scrollbar-width: thin;
+}
+
+.inq-title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  outline: none;
+}
+
+.inq-lead {
+  max-width: 440px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.inq-lead a,
+.inq-alert-text a {
+  font-weight: var(--fw-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.inq-view {
+  margin-top: 40px;
+}
+
+.inq-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 28px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.inq-badge--small {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+}
+
+/* The topic picker: numbered rows divided by thin lines. */
+.inq-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inq-picker legend {
+  margin-bottom: 14px;
+  padding: 0;
+}
+
+.inq-picker ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.inq-picker li {
+  border-bottom: 1px solid var(--line);
+}
+
+.inq-picker button {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  transition: background-color var(--dur-fast);
+}
+
+.inq-picker button:hover,
+.inq-picker button:focus-visible {
+  background: #f6f6f6;
+}
+
+.dj .inq-picker button:focus-visible {
+  outline-offset: 0;
+}
+
+.inq-num {
+  flex: none;
+  width: 24px;
+  color: #666;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.inq-topic {
+  flex: 1;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-title);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.inq-arrow {
+  flex: none;
+  margin-right: 4px;
+  transition: transform var(--dur-fast);
+}
+
+.inq-picker button:hover .inq-arrow {
+  transform: translateX(4px);
+}
+
+/* -------------------------------------------------------------------------
+   Forms
+   ------------------------------------------------------------------------- */
+.inq-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.inq-pair {
+  display: grid;
+  gap: 26px;
+}
+
+@media (min-width: 560px) {
+  .inq-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+}
+
+.inq-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inq-field > label,
+.inq-field > legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+
+.inq-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: var(--fw-strong);
+  line-height: 1.35;
+}
+
+.inq-note {
+  flex: none;
+  color: #6b6b6b;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* A soft filled field; focus rings it in ink. */
+.inq-control {
+  display: block;
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fafafa;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  outline: none;
+  transition:
+    border-color var(--dur-fast),
+    background-color var(--dur-fast),
+    box-shadow var(--dur-fast);
+}
+
+.inq-control::placeholder {
+  color: #8a8a8a;
+}
+
+.inq-control:hover {
+  border-color: #c4c4c4;
+}
+
+.inq-control:focus,
+.inq-control[aria-invalid="true"] {
+  border-color: var(--ink);
+  background: #fff;
+  box-shadow: inset 0 0 0 0.5px var(--ink);
+}
+
+.inq-textarea {
+  min-height: 112px;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.inq-select {
+  position: relative;
+  display: block;
+}
+
+.inq-select select {
+  appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+.inq-select select:has(option[value=""]:checked) {
+  color: #6b6b6b;
+}
+
+.inq-select option {
+  color: var(--ink);
+}
+
+.inq-chevron {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  font-size: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Choice chips (partnership interests). */
+.inq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.inq-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.inq-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.inq-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #c9c9c9;
+  border-radius: 100px;
+  font-size: 14px;
+  user-select: none;
+  transition:
+    border-color var(--dur-fast),
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+
+.inq-chip:hover span {
+  border-color: var(--ink);
+}
+
+.inq-chip input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.inq-chip input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .inq-chip input:checked + span {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.inq-consents {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.inq-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #333;
+  font-size: 14.5px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.inq-consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.inq-small {
+  color: #6b6b6b;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.inq-submit[aria-disabled="true"] {
+  cursor: progress;
+  background: #383838;
+}
+
+@media (max-width: 559px) {
+  .inq-submit {
+    width: 100%;
+  }
+}
+
+/* A field's own message, under it: ink on white, white on black. */
+.inq-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: var(--fw-strong);
+  line-height: 1.4;
+}
+
+.inq-error[hidden] {
+  display: none;
+}
+
+.inq-error--dark {
+  color: #fff;
+}
+
+.inq-error-icon {
+  margin-top: 1px;
+  font-size: 14px;
+}
+
+/* A form that could not send: what happened, and the email address. */
+.inq-alert {
+  display: flex;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #cfcfcf;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.inq-alert--dark {
+  border-color: #4a4a4a;
+  background: #1b1b1b;
+  color: #fff;
+}
+
+.inq-alert-icon {
+  margin-top: 3px;
+  font-size: 18px;
+}
+
+.inq-alert-title {
+  font-weight: var(--fw-strong);
+}
+
+.dj .inq-alert p {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.dj .inq-alert .inq-alert-text {
+  margin-top: 4px;
+  color: #444;
+}
+
+.dj .inq-alert--dark .inq-alert-text {
+  color: #ccc;
+}
+
+.inq-alert:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.inq-alert--dark:focus-visible {
+  outline-color: #fff;
+}
+
+.inq-done {
+  padding: 24px 0;
+  outline: none;
+}
+
+.inq-done-title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+/* Hidden field that only bots fill in. */
+.inq-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------
+   The ready-made newsletter signup (NewsletterForm)
+   ------------------------------------------------------------------------- */
+.inq-news {
+  position: relative;
+  max-width: 440px;
+}
+
+.inq-news > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.inq-news-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: #fafafa;
+  transition: border-color var(--dur-fast);
+}
+
+.inq-news-field:focus-within {
+  border-color: var(--ink);
+}
+
+.inq-news-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.inq-news-field button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: var(--fw-strong);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast);
+}
+
+.inq-news-field button:hover {
+  background: #383838;
+}
+
+.inq-news--dark > label {
+  color: #bbb;
+}
+
+.inq-news--dark .inq-news-field {
+  border-color: #363636;
+  background: #242424;
+}
+
+.inq-news--dark .inq-news-field:focus-within {
+  border-color: #8a8a8a;
+}
+
+.inq-news--dark .inq-news-field button {
+  background: #fff;
+  color: var(--ink);
+}
+
+.inq-news--dark .inq-news-field button:hover {
+  background: #dedede;
+}
+
+.inq-news .inq-alert {
+  margin-top: 14px;
+}
+
+.inq-news-done {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  outline: none;
+}
+
+/* -------------------------------------------------------------------------
+   Settling: a view's blocks come in one after another.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .inq-settle > *,
+  .inq-settle-list > * {
+    animation: inq-settle 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .inq-settle > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .inq-settle > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .inq-settle > :nth-child(n + 4) {
+    animation-delay: 0.16s;
+  }
+
+  .inq-settle-list > :nth-child(1) {
+    animation-delay: 0.16s;
+  }
+
+  .inq-settle-list > :nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .inq-settle-list > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .inq-settle-list > :nth-child(4) {
+    animation-delay: 0.28s;
+  }
+
+  .inq-settle-list > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+
+  .inq-settle-list > :nth-child(6) {
+    animation-delay: 0.36s;
+  }
+
+  .inq-settle-list > :nth-child(n + 7) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes inq-settle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inq-backdrop,
+  .inq-sheet,
+  .inq-sheet.is-closing {
+    transition: none;
+  }
+
+  .inq-spin {
+    animation: none;
+  }
+}
+
+/* A view's heading and the thank-you take focus so they are read out; they are not controls, so no ring. */
+.dj .inq-title:focus-visible,
+.dj .inq-done:focus-visible,
+.dj .inq-news-done:focus-visible,
+.dj .sf-done:focus-visible {
+  outline: none;
+}

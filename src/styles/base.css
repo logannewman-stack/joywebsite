@@ -11,6 +11,63 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/*
+ * Large monitors: above a laptop's width the whole page scales up in steps, so
+ * a 1920 or 2560 screen is filled the way a laptop is (about 1,600 layout
+ * pixels across) instead of the page sitting small in the middle. The same
+ * steps as the consulting and JELL-Ed sites. --zoom follows html's zoom, for
+ * full-screen heights (var(--screen) in tokens.css). Written on :root, the
+ * same weight as the tokens, so the later rule wins.
+ */
+@media (min-width: 1760px) {
+  :root {
+    zoom: 1.1;
+    --zoom: 1.1;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    zoom: 1.2;
+    --zoom: 1.2;
+  }
+}
+
+@media (min-width: 2100px) {
+  :root {
+    zoom: 1.3;
+    --zoom: 1.3;
+  }
+}
+
+@media (min-width: 2300px) {
+  :root {
+    zoom: 1.42;
+    --zoom: 1.42;
+  }
+}
+
+@media (min-width: 2500px) {
+  :root {
+    zoom: 1.55;
+    --zoom: 1.55;
+  }
+}
+
+@media (min-width: 2800px) {
+  :root {
+    zoom: 1.75;
+    --zoom: 1.75;
+  }
+}
+
+@media (min-width: 3200px) {
+  :root {
+    zoom: 2;
+    --zoom: 2;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { INTRO_LIFT_EVENT } from "@/components/chrome/events";
 
 /**
  * Page behaviour: the small scripts that drive each page's interactions
@@ -129,15 +130,44 @@ export function createScope(): Scope & { dispose(): void } {
 export type Init = (root: HTMLElement, scope: Scope) => void;
 
 /**
+ * Runs `fn` once the opening curtain has begun to lift, or at once when there
+ * is no curtain (moving between pages, reduced motion, Back/Forward, or the
+ * curtain is already up and away). Returns a function that cancels the wait.
+ */
+export function afterIntro(fn: () => void): () => void {
+  if (!document.documentElement.classList.contains("intro-hold")) {
+    fn();
+    return () => {};
+  }
+  let waiting = true;
+  const run = () => {
+    if (!waiting) return;
+    waiting = false;
+    document.removeEventListener(INTRO_LIFT_EVENT, run);
+    fn();
+  };
+  document.addEventListener(INTRO_LIFT_EVENT, run);
+  return () => {
+    waiting = false;
+    document.removeEventListener(INTRO_LIFT_EVENT, run);
+  };
+}
+
+/**
  * Runs a page's behaviour on its root element (by id) once the page is on
- * screen, and undoes it when the page goes away.
+ * screen, and undoes it when the page goes away. On a full page load the
+ * opening curtain is up first: the behaviour starts as it lifts, so the
+ * page's entrances play in the open rather than unseen under the curtain.
  */
 export function useBehaviour(rootId: string, init: Init) {
   useEffect(() => {
     const root = document.getElementById(rootId);
     if (!root) return;
     const scope = createScope();
-    init(root, scope);
-    return () => scope.dispose();
+    const cancel = afterIntro(() => init(root, scope));
+    return () => {
+      cancel();
+      scope.dispose();
+    };
   }, [rootId, init]);
 }

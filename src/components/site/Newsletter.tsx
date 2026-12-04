@@ -1,48 +1,49 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { mailto, site } from "@/content/site";
+import { useId } from "react";
+import { emailInputProps, FormAlert, Honeypot } from "@/components/inquiry/feedback";
+import { FieldError } from "@/components/inquiry/fields";
+import { IconSpinner } from "@/components/inquiry/icons";
+import { NEWSLETTER_NOT_OPEN, SUBSCRIBED_MESSAGE, useNewsletterSignup } from "@/components/inquiry/NewsletterForm";
 
 /**
- * The footer's newsletter field, as designed.
- *
- * The email service (GoHighLevel) and the sending schedule are not confirmed
- * yet, so nothing is subscribed and nothing claims to be. Submitting says so
- * and offers the one route that does work today: an email to Dr. Joy's
- * address. When the service is connected, post the address there and show its
- * real answer, success or failure.
+ * The footer's newsletter field, as designed (Signature Finale), now sending
+ * for real: the address goes to GoHighLevel through /api/inquiry, tagged
+ * newsletter-from-dr-joy. It reports what actually happened: subscribed once
+ * GoHighLevel accepted it; until the signup is opened (its own webhook,
+ * GHL_WEBHOOK_URL_NEWSLETTER, set once the email service and sending schedule
+ * are approved), that signup isn't open yet and nothing was sent, with the
+ * email address as the way in.
  */
 export function Newsletter() {
   const id = useId();
-  const [asked, setAsked] = useState("");
+  const { status, sending, mailto, alertRef, doneRef, formRef, onSubmit } = useNewsletterSignup();
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const email = new FormData(event.currentTarget).get("email");
-    setAsked(typeof email === "string" ? email.trim() : "");
-  };
-
-  const subject = "Add me to From Dr. Joy";
-  const body = asked ? `Please add ${asked} to From Dr. Joy.` : "";
-  const href = body ? `${mailto(subject)}&body=${encodeURIComponent(body)}` : mailto(subject);
+  if (status === "ok") {
+    return (
+      <p ref={doneRef} tabIndex={-1} role="status" className="sf-done">
+        {SUBSCRIBED_MESSAGE}
+      </p>
+    );
+  }
 
   return (
-    <form className="sf-form" aria-label="Newsletter" onSubmit={onSubmit}>
+    <form ref={formRef} className="sf-form" aria-label="Newsletter" onSubmit={onSubmit}>
+      <Honeypot />
       <label htmlFor={id}>Email address</label>
-      <div className="sf-field">
-        <input id={id} name="email" type="email" autoComplete="email" placeholder="Your email address" required />
-        <button type="submit">
-          Subscribe <span aria-hidden="true">→</span>
-        </button>
+      <div data-field="email" data-label="Email">
+        <div className="sf-field">
+          <input id={id} name="email" type="email" autoComplete="email" placeholder="Your email address" required {...emailInputProps} />
+          <button type="submit" aria-disabled={sending || undefined}>
+            {sending ? <IconSpinner /> : null}
+            {sending ? "Sending" : "Subscribe"} {!sending && <span aria-hidden="true">→</span>}
+          </button>
+        </div>
+        <FieldError tone="dark" />
       </div>
-      <p className="sf-status" role="status" aria-live="polite">
-        {asked ? (
-          <>
-            Newsletter signup isn’t open yet, so nothing was sent. To be added when it starts, email{" "}
-            <a href={href}>{site.email}</a>.
-          </>
-        ) : null}
-      </p>
+      <div className="sf-status">
+        <FormAlert ref={alertRef} status={status} mailto={mailto} tone="dark" notConnected={NEWSLETTER_NOT_OPEN} />
+      </div>
     </form>
   );
 }

@@ -5,13 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { links, nav } from "@/content/site";
+import { InquiryButton } from "@/components/inquiry/InquiryProvider";
 import logo from "@/assets/dr-joy-rdh-logo.png";
 
 /**
  * The one header for all six pages (Home V9, as approved): the script logo,
  * the five page links, Consulting (which leaves for Instrumental) and the
  * black "Start a Conversation" pill. On small screens the links fold into a
- * panel under the bar.
+ * panel under the bar. "Start a Conversation" opens the inquiry panel.
  */
 export function Header() {
   const pathname = usePathname();
@@ -66,9 +67,10 @@ export function Header() {
           <a href={links.instrumental} onClick={close}>
             Consulting <span aria-hidden="true">↗</span>
           </a>
-          <Link className="dj-pill" href={links.contact} onClick={close}>
+          {/* Opens the inquiry panel; without scripts it leads to Home's closing section. */}
+          <InquiryButton variant="plain" className="dj-pill" href={links.contact} onClick={close}>
             Start a Conversation <span aria-hidden="true">↗</span>
-          </Link>
+          </InquiryButton>
         </nav>
         <button
           ref={toggleRef}

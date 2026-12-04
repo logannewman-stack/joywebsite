@@ -52,10 +52,19 @@
   --fw-label: 700; /* small capitals labels */
   --fw-btn: 700;
 
-  /* Layout: Home's gutters and one maximum content width. */
+  /* Layout: Home's gutters and one maximum content width (1,290px of content
+     at 1440, as in Home V9). Wider screens: see "Large monitors" below. */
   --gutter: clamp(24px, 5.2vw, 90px);
   --maxw: 1500px;
   --header-h: 82px;
+
+  /* The page's zoom on large monitors (base.css sets it with html's zoom).
+     Viewport units do not shrink with zoom, so a full-screen height is
+     written var(--screen) (or var(--screen-d) for the dynamic height), not
+     100svh: it is the visible screen at every zoom. */
+  --zoom: 1;
+  --screen: calc(100svh / var(--zoom));
+  --screen-d: calc(100dvh / var(--zoom));
 
   /* Spacing steps. */
   --space-1: 8px;
@@ -81,5 +90,17 @@
 @media (max-width: 720px) {
   :root {
     --header-h: 72px;
+  }
+}
+
+/* Large monitors: past a laptop's width the content column keeps growing with
+   the screen, and from 1760px the whole page scales up (base.css), so it fills
+   the screen. The zoom keeps the page between about 1,600 and 1,830 layout
+   pixels wide; this maximum is above that, so the column (and anything a page
+   anchors to its edge, like Home's hero portrait) always reaches the gutters
+   instead of leaving a strip at the side. */
+@media (min-width: 1500px) {
+  :root {
+    --maxw: 1840px;
   }
 }
