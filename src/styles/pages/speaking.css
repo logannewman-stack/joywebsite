@@ -1633,7 +1633,7 @@ html:has(.pg-speaking .modal[open]) {
 .pg-speaking .modal-content {
   position: relative;
   width: min(680px, 100%);
-  max-height: calc(100dvh - 36px);
+  max-height: calc(var(--screen-d) - 36px);
   padding: 36px 37px 33px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -2110,4 +2110,13 @@ html:not(.js) .pg-speaking .format-motion-rule {
   to {
     stroke-dashoffset: 0;
   }
+}
+
+/* The availability form's honeypot: off screen, out of the tab order, ignored by real visitors. */
+.pg-speaking .sp-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }

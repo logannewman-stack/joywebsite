@@ -1,6 +1,7 @@
+import { InquiryButton } from "@/components/inquiry";
 import { mailto } from "@/content/site";
 
-/** The closing call: "What are you building next?" and the inquiry email. */
+/** The closing call: "What are you building next?", opening the inquiry panel (partnership or launch). */
 export function Contact() {
   return (
     <section className="ic-contact" id="industry-contact">
@@ -18,9 +19,13 @@ export function Contact() {
           <span>Decision timeline</span>
         </div>
         <div className="reveal delay2">
-          <a className="dj-btn dj-btn--dark" href={mailto("Industry Collaboration Inquiry")}>
+          <InquiryButton
+            choices={["partnership", "clinical_launch", "general"]}
+            href={mailto("Industry Collaboration Inquiry")}
+            intro="Developing a product, preparing for launch, or trying to improve clinical uptake? Tell me about the challenge."
+          >
             Discuss a Collaboration <span className="dj-arrow" aria-hidden="true">↗</span>
-          </a>
+          </InquiryButton>
         </div>
       </div>
     </section>

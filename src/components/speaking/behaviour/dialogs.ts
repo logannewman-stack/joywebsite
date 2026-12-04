@@ -40,8 +40,10 @@ function wire(scope: Scope, dialog: HTMLDialogElement) {
  *
  * "Check Availability" opens from every [data-open-inquiry] button with that
  * button's program chosen (or, when the program is not in the list, written
- * into the notes). Submitting stores and sends nothing: it opens the visitor's
- * email application with the details in a draft to Dr. Joy's address, and says so.
+ * into the notes). Submitting posts it to /api/inquiry as a speaking inquiry,
+ * which forwards it to GoHighLevel. When no webhook is set yet (503), or the
+ * send fails, it says plainly that nothing was sent and opens an email draft
+ * to Dr. Joy's address with the details instead.
  *
  * The reel dialog opens from the play button and holds the placeholder until
  * the video is supplied.
@@ -66,8 +68,11 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
       open();
     });
 
-    scope.on(form, "submit", (event: SubmitEvent) => {
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    let sending = false;
+    scope.on(form, "submit", async (event: SubmitEvent) => {
       event.preventDefault();
+      if (sending) return;
       const data = new FormData(form);
       const field = (name: string) => String(data.get(name) ?? "").trim();
       const lines = [
@@ -78,11 +83,51 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
         ["Interest", field("interest")],
         ["Event details", field("notes")],
       ];
-      const subject = `Speaking inquiry: ${field("interest") || "Event"}`;
-      const body = lines.map(([name, value]) => `${name}: ${value || "Not specified"}`).join("\r\n");
-      const draft = mailto(subject) + "&body=" + encodeURIComponent(body);
-      setText(message, "Your email application will open to review the draft. No message has been sent.");
-      window.location.href = draft;
+      const emailDraft = () => {
+        const subject = `Speaking inquiry: ${field("interest") || "Event"}`;
+        const body = lines.map(([name, value]) => `${name}: ${value || "Not specified"}`).join("\r\n");
+        window.location.href = mailto(subject) + "&body=" + encodeURIComponent(body);
+      };
+      const details = [`Program of interest: ${field("interest") || "Not specified"}`, field("notes")].filter(Boolean).join("\n\n");
+
+      sending = true;
+      submit?.setAttribute("aria-disabled", "true");
+      setText(message, "Sending…");
+      let status = 0;
+      try {
+        const res = await fetch("/api/inquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "speaking",
+            page: window.location.pathname,
+            fields: {
+              first_name: field("first"),
+              last_name: field("last"),
+              email: field("email"),
+              organization: field("organization"),
+              event_dates: field("eventdate"),
+              message: details,
+              company_website: field("company_website"),
+            },
+          }),
+        });
+        status = res.status;
+      } catch {
+        status = 0;
+      }
+      sending = false;
+      submit?.removeAttribute("aria-disabled");
+
+      if (status === 200) {
+        form.reset();
+        setText(message, "Thank you. Your inquiry was sent, and Dr. Joy’s team will be in touch.");
+      } else if (status === 422) {
+        setText(message, "Please check your email address and try again.");
+      } else {
+        setText(message, "Your inquiry couldn’t be sent from this page, so nothing was sent. Your email application will open with the details to send instead.");
+        emailDraft();
+      }
     });
     scope.add(() => setText(message, ""));
   }

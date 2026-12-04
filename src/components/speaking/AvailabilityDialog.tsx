@@ -1,11 +1,12 @@
 /**
  * "Check Availability": the inquiry form every "Check availability" and
- * "Inquire" button opens. Nothing is stored or sent from the page: submitting
- * opens the visitor's email application with the details filled in
- * (see behaviour/dialogs.ts).
+ * "Inquire" button opens. Submitting sends it to GoHighLevel through
+ * /api/inquiry as a speaking inquiry (see behaviour/dialogs.ts). Until the
+ * webhook is set, it says so and offers an email draft instead.
  *
- * The two notes marked data-review-note are Dr. Joy's notes inside the design
- * and are kept word for word until she decides what replaces them.
+ * The design's two notes ("Logan can connect the finished form to
+ * GoHighLevel", "Prototype only") described the preview; the form is now
+ * connected, so they are replaced by the first sentence and a plain send button.
  */
 export function AvailabilityDialog() {
   return (
@@ -16,11 +17,9 @@ export function AvailabilityDialog() {
         </button>
         <div className="dj-label">For meeting planners</div>
         <h2 id="sp-availability-title">Check Availability</h2>
-        <p data-review-note>
-          Share a few details about your event. In this design preview, the button prepares an email. Logan can connect the finished form to
-          GoHighLevel.
-        </p>
+        <p>Share a few details about your event.</p>
         <form>
+          <input aria-hidden="true" autoComplete="off" className="sp-hp" name="company_website" tabIndex={-1} />
           <div className="fields">
             <div className="field">
               <label htmlFor="sp-first">First name *</label>
@@ -59,9 +58,9 @@ export function AvailabilityDialog() {
             </div>
           </div>
           <div className="modal-foot">
-            <small data-review-note>Prototype only. No form information is stored or submitted by this page.</small>
+            <small>* Required</small>
             <button className="dj-btn dj-btn--dark" type="submit">
-              Compose inquiry email <span aria-hidden="true">↗</span>
+              Send inquiry <span aria-hidden="true">↗</span>
             </button>
           </div>
           <div className="form-msg" role="status" />

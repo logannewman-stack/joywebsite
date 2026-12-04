@@ -1,9 +1,11 @@
 import Image from "next/image";
+import { InquiryButton } from "@/components/inquiry";
 import { mailto } from "@/content/site";
 
 /**
  * "Let's start a conversation.": where every "Start a Conversation" link on the
- * site lands (#contact). The button opens an email until a lead flow is agreed.
+ * site lands (#contact). The button opens the inquiry panel on its topic picker
+ * (an email without scripts).
  */
 export function Closing() {
   return (
@@ -13,9 +15,9 @@ export function Closing() {
           <span className="dj-label dj-label--on-dark">NEXT STEPS</span>
           <h2>{"Let's start a conversation."}</h2>
           <p>Speaking, education, industry strategy, and clinical consulting all start with a good question.</p>
-          <a className="dj-btn dj-btn--dark dj-btn--on-dark" href={mailto("Start a Conversation")}>
+          <InquiryButton variant="on-dark" href={mailto("Start a Conversation")}>
             GET IN TOUCH <span aria-hidden="true">↗</span>
-          </a>
+          </InquiryButton>
         </div>
         <div className="closing-portrait">
           <Image

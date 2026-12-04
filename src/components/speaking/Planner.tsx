@@ -1,6 +1,7 @@
+import { InquiryButton } from "@/components/inquiry";
 import { mailto } from "@/content/site";
 
-/** "Let's make it easy to plan.": resources by email, or the availability form. */
+/** "Let's make it easy to plan.": a speaker resources request, or the availability form. */
 export function Planner() {
   return (
     <section className="planner" id="planner">
@@ -16,9 +17,14 @@ export function Planner() {
           <div className="planner-panel motion-reveal">
             <h3>Meeting Planner Resources</h3>
             <p>Professional bio, speaker packet, headshots, and detailed course information for your event.</p>
-            <a className="dj-btn dj-btn--dark" href={mailto("Speaker Resources Request")}>
+            <InquiryButton
+              topic="speaking"
+              href={mailto("Speaker Resources Request")}
+              intro="Professional bio, speaker packet, headshots, and detailed course information for your event."
+              preset={{ message: "Please send the speaker resources: professional bio, speaker packet, headshots, and course information." }}
+            >
               Request speaker resources <span aria-hidden="true">↗</span>
-            </a>
+            </InquiryButton>
           </div>
           <div className="planner-panel motion-reveal">
             <h3>Planning an Event?</h3>
