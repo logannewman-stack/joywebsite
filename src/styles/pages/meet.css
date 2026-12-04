@@ -348,7 +348,6 @@
   color: var(--muted);
   font-size: var(--fs-label);
   line-height: 1.2;
-  transition: color var(--dur-fast);
 }
 
 .pg-meet .small-link:hover {
@@ -862,7 +861,8 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
 }
 
 .pg-meet .story-kicker span {
-  color: #888;
+  /* The design's #888, darkened to read at 11px (4.5:1). */
+  color: #6b6b6b;
 }
 
 .pg-meet .story-steps {
@@ -889,7 +889,7 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
 
 .pg-meet .story-step > span:first-child {
   padding-top: 3px;
-  color: #777;
+  color: #6b6b6b;
   font-size: var(--fs-label);
   font-weight: var(--fw-label);
   line-height: 1.4;
