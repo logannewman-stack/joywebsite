@@ -1,119 +1,51 @@
 /**
- * ============================================================================
- *  SITE-WIDE SETTINGS
- *  Page copy lives in the other files in this folder, one per page.
- *  Copy in those files is the APPROVED WORKING COPY from the creative brief.
- *  Propose wording changes to Dr. Joy before editing it.
- * ============================================================================
+ * Site-wide settings for the six Dr. Joy RDH pages.
+ *
+ * The page designs, copy, photography and section order are Dr. Joy's approved
+ * files ("FINAL DELIVERY FOR LOGAN — DECEMBER 3, 2026"). Wording changes go to
+ * her first.
  */
 
 export const site = {
   name: "Dr. Joy RDH",
-  shortName: "Dr. Joy",
-  /**
-   * Default search and share description (used by Home and any page without
-   * its own). Approved copy: the third paragraph of Home's "A perspective
-   * shaped by every side of dentistry".
-   */
-  description:
-    "Today, I bring that perspective to conference stages, hands-on education, industry collaborations, and practice consulting.",
+  /** Default search and share description (Home's approved meta description). */
+  description: "Dr. Joy Void-Holmes: speaker, hands-on educator, clinical strategist, and industry advisor.",
   /** Production address. Canonical URLs, the sitemap and share images use it. */
   url: "https://www.drjoyrdh.com",
-  /** Public contact address (from the speaker materials). */
+  /** Public contact address, as written in the approved designs. */
   email: "info@DrJoyRDH.com",
   /**
-   * Full professional name, used only in the structured data that search
-   * engines read (never shown on the page). Leave empty until Dr. Joy
-   * confirms it may be used; "Dr. Joy" is used until then.
+   * Review mode. While true, search engines are asked not to index the site.
+   * Set to false at launch, once the open items in README.md are closed.
    */
-  fullName: "" as string,
-
-  /**
-   * The Dr. Joy script wordmark (from "New Dr Joy RDH Logos"). The files in
-   * /public/brand are the supplied SVGs with the background panel removed
-   * and the frame cropped to the mark. Set to null to show a text stand-in.
-   */
-  wordmark: {
-    onLight: "/brand/dr-joy-rdh-wordmark-charcoal.svg" as string | null,
-    onDark: "/brand/dr-joy-rdh-wordmark-cream.svg" as string | null,
-    // Cropped artwork is 3.07:1
-    width: 160,
-    height: 52,
-  },
-
-  /**
-   * Review mode. While true, content still awaiting Dr. Joy's approval
-   * (testimonials pending permission, the venue list, unconfirmed articles)
-   * is shown so she can approve it, and search engines are asked not to index
-   * the site. Set to false for launch: anything unapproved or empty is
-   * hidden, and the launch checks below must pass.
-   */
-  showPlaceholders: true,
-
-  /**
-   * Review notes (review mode only). True adds the working notes: "URL
-   * pending" and "to confirm" tags, labelled empty slots ("Photo to come",
-   * logo boxes, article slots, the speaker reel) and "confirm before launch"
-   * notes. False (the default) keeps the preview as visitors will see it.
-   */
-  reviewNotes: false,
-
-  /**
-   * Portrait style: "color" (current) or "bw". Every portrait also has a
-   * black-and-white version (srcBw), so the monochrome look Dr. Joy's brief
-   * started from is one setting away.
-   */
-  photoStyle: "color" as "color" | "bw",
+  review: true,
 };
 
-/** True when the preview shows its working notes (see site.reviewNotes). Never at launch. */
-export const notes = site.showPlaceholders && site.reviewNotes;
-
-/** Every outbound destination in one place. Empty string = not yet supplied. */
+/** Every destination that is not one of the six pages, in one place. */
 export const links = {
-  // Instrumental's page in this project, until Dr. Joy confirms its own domain (her guide: do not
-  // invent a domain). Then set the full https:// address here.
+  /**
+   * The Instrumental site (practice and DSO consulting, a separate brand).
+   * Until its own domain is confirmed it is served from this project at
+   * /instrumental; change this one value when the domain is live.
+   */
   instrumental: "/instrumental",
-  speakerResources: "", // TODO: speaker packet, bios, headshots, course PDFs
-  speakerReel: "", // optional YouTube/Vimeo URL
-  privacy: "", // TODO: privacy policy URL (required at launch while forms offer the text-message opt-in)
-  /** Terms of service URL, if one is published. The old site's /terms-of-service redirects here. */
-  terms: "",
-  /** Public profiles (LinkedIn, Instagram, ...). Listed for search engines in the structured data. */
-  profiles: [] as string[],
+  /** Where "Start a Conversation" leads: Home's closing section. */
+  contact: "/#contact",
+  /** Public profiles, listed for search engines in the structured data. */
+  profiles: [
+    "https://www.linkedin.com/in/dr-joy-void-holmes-5092222/",
+    "https://www.instagram.com/drjoyrdh",
+    "https://www.facebook.com/drjoyrdh/",
+  ],
 };
 
-/**
- * Launch checks. While `showPlaceholders` is true (review) nothing is
- * required. A launch build (showPlaceholders false) fails with a list of
- * what is missing, instead of shipping a dead link or collecting consent
- * without a privacy policy.
- *
- * `smsOptIn`: whether any form offers the text-message opt-in. The root
- * layout passes it from the opt-in wording in integrations.ts.
- * `insightsEmpty`: whether /insights would show no confirmed record (computed in the layout).
- */
-export function launchBlockers({ smsOptIn = true, insightsEmpty = false }: { smsOptIn?: boolean; insightsEmpty?: boolean } = {}): string[] {
-  if (site.showPlaceholders) return [];
-  const missing: string[] = [];
-  if (!links.instrumental) missing.push("links.instrumental: Consulting must link to the Instrumental site.");
-  if (smsOptIn && !links.privacy)
-    missing.push("links.privacy: the P3 interest list offers text messages, so it must link a privacy policy.");
-  if (!/^https:\/\/[^/]+$/.test(site.url)) missing.push("site.url: set the production address, e.g. https://www.drjoyrdh.com (no trailing slash).");
-  if (insightsEmpty)
-    missing.push("insights: no confirmed publication or original article. Set verified: true on at least the feature record, or /insights launches empty.");
-  // On Vercel's production build, forms need the GoHighLevel webhook (GHL_WEBHOOK_URL, or per-type GHL_WEBHOOK_URL_<TYPE>).
-  if (process.env.VERCEL_ENV === "production" && !Object.keys(process.env).some((k) => k.startsWith("GHL_WEBHOOK_URL") && process.env[k]))
-    missing.push("GHL_WEBHOOK_URL: set it for Production in Vercel, or every form replies that it can't send right now.");
-  return missing;
+/** A mailto link to the public address with a subject line. */
+export function mailto(subject?: string): string {
+  const address = site.email.toLowerCase();
+  return subject ? `mailto:${address}?subject=${encodeURIComponent(subject)}` : `mailto:${address}`;
 }
 
-// Consulting is a required pathway, so a launch build without the Instrumental
-// URL fails here, wherever this file is imported.
-if (!site.showPlaceholders && !links.instrumental) {
-  throw new Error("links.instrumental must be set before launch (site.showPlaceholders is false).");
-}
-
+/** Main navigation, in the approved order (Home V9). */
 export const nav = [
   { label: "Meet Dr. Joy", href: "/meet-dr-joy" },
   { label: "Speaking", href: "/speaking" },
@@ -122,28 +54,5 @@ export const nav = [
   { label: "Insights", href: "/insights" },
 ] as const;
 
-/** Order used for the "Next" link at the foot of each page. */
-export const pageOrder = [
-  { label: "Home", href: "/" },
-  ...nav,
-] as const;
-
-export type PhotoSlot = {
-  /** Path in /public. null shows an art-direction placeholder. */
-  src: string | null;
-  /** Black-and-white version of the same photograph, used when site.photoStyle is "bw". */
-  srcBw?: string;
-  alt: string;
-  /** Intended treatment from the photography plan. */
-  treatment: "bw" | "color" | "cutout";
-  /** Art direction shown on the placeholder until the real photo arrives. */
-  direction: string;
-  /** True for royalty-free stand-ins (Unsplash) that must be replaced. */
-  stock?: boolean;
-  /** Original filename from the shoot or event folder, for tracing and retouching. */
-  original?: string;
-  /** Focal point for object-position, e.g. "50% 30%". */
-  focus?: string;
-  /** Focal point below 768px, when the mobile crop needs a different center. */
-  focusMobile?: string;
-};
+/** The six pages, for the footer and the sitemap. */
+export const pages = [{ label: "Home", href: "/" }, ...nav] as const;
