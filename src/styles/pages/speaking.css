@@ -735,7 +735,7 @@
 }
 
 .pg-speaking .course-index {
-  color: #8a8a8a;
+  color: #737373;
   font-size: var(--fs-label);
   font-weight: 760;
 }
@@ -765,7 +765,7 @@
 }
 
 .pg-speaking .course-no-pdf {
-  color: #777;
+  color: #737373;
   font-size: var(--fs-label);
 }
 
@@ -1771,7 +1771,7 @@ html:has(.pg-speaking .modal[open]) {
 
   /* Hero: the words rise one after another, the light opens, the photograph slides in. */
   html.js .pg-speaking .hero-text > * {
-    animation: speaking-enter 0.85s var(--ease-out) both;
+    animation: speaking-enter 0.85s cubic-bezier(0.2, 0.7, 0.25, 1) both;
   }
 
   html.js .pg-speaking .hero-text h1 {
@@ -1803,18 +1803,18 @@ html:has(.pg-speaking .modal[open]) {
     animation: speaking-photo-in 1.5s 0.1s both;
   }
 
-  /* Outcomes: dashes travel twice along the chosen connection, then rest. */
+  /* Outcomes: dashes keep travelling along the chosen connection. */
   .pg-speaking .impact-path.active {
-    animation: speaking-travel 1.8s linear 2;
+    animation: speaking-travel 1.8s linear infinite;
   }
 
-  /* Watch: the ring pulses twice each time the photograph comes on screen. */
+  /* Watch: the ring keeps pulsing while the photograph is on screen. */
   .pg-speaking .play-btn:hover {
     transform: scale(1.05);
   }
 
   .pg-speaking .watch.on-screen .play-btn::after {
-    animation: speaking-pulse-ring 2.5s 2;
+    animation: speaking-pulse-ring 2.5s infinite;
   }
 
   /* Courses: the chosen drawing draws itself, stroke after stroke, and its words rise. */
