@@ -11,6 +11,11 @@
  * rules, the large arrow) it is white or a light grey here.
  */
 
+/* Gold for small text: the design's gold, deepened to read at 11-14px (4.5:1). */
+.pg-insights {
+  --ins-gold-ink: #79623c;
+}
+
 /* ---- Entrances -------------------------------------------------------- */
 /* Hidden only when scripts run (html.js), so the page reads without them.
    :where() keeps these light enough for a card's own hover to win. */
@@ -18,8 +23,8 @@
   opacity: 0;
   transform: translateY(36px);
   transition:
-    opacity var(--dur-slow) ease,
-    transform var(--dur-slow) var(--ease-out);
+    opacity 0.78s ease,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :where(html.js) .pg-insights .reveal.on {
@@ -30,7 +35,7 @@
 /* The podcast portrait wipes in from the top. */
 :where(html.js) .pg-insights .img-reveal {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.15s var(--ease-out);
+  transition: clip-path 1.15s cubic-bezier(0.18, 0.73, 0.22, 1);
 }
 
 :where(html.js) .pg-insights .img-reveal.on {
@@ -181,11 +186,12 @@
   padding: var(--space-5);
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.93);
+  /* As in the design, the card's own 0.3s replaces the entrance timing:
+     it appears at once and rises over 0.3s. */
   transition:
-    opacity var(--dur-slow) ease,
-    transform var(--dur-slow) var(--ease-out),
-    translate var(--dur-fast),
-    border-color var(--dur-fast);
+    transform 0.3s,
+    translate 0.3s,
+    border-color 0.3s;
 }
 
 .pg-insights .is-post:hover {
@@ -317,9 +323,9 @@
   line-height: 1.2;
   color: #eee;
   transition:
-    background var(--dur-fast),
-    color var(--dur-fast),
-    border-color var(--dur-fast);
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 
 .pg-insights .is-filter:hover {
@@ -352,7 +358,7 @@
   align-items: center;
   padding-block: 19px;
   border-bottom: 1px solid var(--line-on-dark);
-  transition: background var(--dur-fast);
+  transition: background 0.2s;
 }
 
 .pg-insights .is-work[hidden] {
@@ -707,13 +713,13 @@
   flex-wrap: wrap;
   gap: 4px var(--space-2);
   line-height: 1.4;
-  color: #8d7753;
+  color: var(--ins-gold-ink);
 }
 
 .pg-insights .ins-now span {
   font-size: var(--fs-label);
   letter-spacing: 0.15em;
-  color: var(--gold-deep);
+  color: var(--ins-gold-ink);
 }
 
 .pg-insights .ins-now strong {
@@ -761,7 +767,7 @@
   line-height: 1.4;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: #8d7753;
+  color: var(--ins-gold-ink);
 }
 
 .pg-insights .ins-podcast-grid h3 {
@@ -783,7 +789,7 @@
 .pg-insights .ins-podcast-grid small {
   font-size: 12px;
   line-height: 1.4;
-  color: var(--gold-deep);
+  color: var(--ins-gold-ink);
 }
 
 .pg-insights .ins-pod-foot {

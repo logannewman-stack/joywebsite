@@ -12,12 +12,19 @@
  * and still under reduced motion.
  */
 
+/* The design's entrance curve, a touch firmer at the start than --ease-out. */
+.pg-home {
+  --ease-enter: cubic-bezier(0.2, 0.72, 0.2, 1);
+  /* The design's gold, deepened just enough for small text to read (4.5:1 on white). */
+  --home-gold-ink: #79623c;
+}
+
 /* ---- Entrances: blocks rise into place the first time they are seen ---- */
 @media (prefers-reduced-motion: no-preference) {
   html.js .pg-home .reveal {
     transition:
       opacity 0.75s ease,
-      transform var(--dur-slow) var(--ease-out);
+      transform 1s var(--ease-enter);
     transition-delay: var(--delay, 0ms);
   }
 
@@ -112,7 +119,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html.js .pg-home .hero-copy > * {
-    animation: home-hero-in var(--dur-slow) var(--ease-out) both;
+    animation: home-hero-in 0.95s var(--ease-enter) both;
   }
 
   html.js .pg-home .hero-copy > :nth-child(2) {
@@ -128,7 +135,7 @@
   }
 
   html.js .pg-home .hero-visual img {
-    animation: home-photo-in 1.7s var(--ease-out) both;
+    animation: home-photo-in 1.7s var(--ease-enter) both;
   }
 }
 
@@ -661,7 +668,7 @@ html:not(.js) .pg-home .career-scroll {
 
 .pg-home .work-active-label {
   display: block;
-  color: var(--gold-deep);
+  color: var(--home-gold-ink);
   font-size: var(--fs-label);
   font-weight: var(--fw-strong);
   line-height: 1.4;
@@ -813,9 +820,10 @@ html:not(.js) .pg-home .work-progress {
     pointer-events: none;
   }
 
+  /* Pinned 140px from the top, as in the design (58px under the header). */
   html.js .pg-home .work-sticky {
     position: sticky;
-    top: calc(var(--header-h) + 20px);
+    top: 140px;
   }
 
   .pg-home .work-sticky {

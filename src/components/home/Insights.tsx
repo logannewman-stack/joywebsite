@@ -19,7 +19,8 @@ export function Insights() {
           </Link>
         </div>
         <div className="reveal" style={{ "--delay": "150ms" } as CSSProperties}>
-          <div className="article reveal">
+          {/* Its own delay: the column's 150ms would otherwise be inherited. */}
+          <div className="article reveal" style={{ "--delay": "0ms" } as CSSProperties}>
             <span>BOOK CHAPTER · 2026</span>
             <h3>Dental Exit Blueprint</h3>
           </div>

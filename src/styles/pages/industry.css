@@ -280,7 +280,7 @@
 }
 
 .pg-industry .ic-stripe-inner span:last-child {
-  color: #888;
+  color: #737373;
 }
 
 @media (max-width: 600px) {
@@ -628,7 +628,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   padding: 28px 30px 30px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  transition: background var(--dur-fast);
+  transition: background 0.3s ease;
 }
 
 .pg-industry .ic-question:hover {
@@ -644,7 +644,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   width: 0;
   height: 2px;
   background: var(--gold);
-  transition: width var(--dur) var(--ease-out);
+  transition: width 0.7s var(--ic-ease);
 }
 
 .pg-industry .ic-question:hover::before {
@@ -688,8 +688,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   color: var(--ic-bronze);
   pointer-events: none;
   transition:
-    transform var(--dur-fast) ease,
-    border-color var(--dur-fast) ease;
+    transform 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .pg-industry .v6-editorial-icon svg {
@@ -842,8 +842,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   padding: 29px 8px 12px 0;
   color: #a6a6a6;
   transition:
-    color var(--dur-fast),
-    transform var(--dur-fast);
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 /* On black the focus ring is white. */
@@ -871,9 +871,9 @@ html:not(.js) .pg-industry .v18-logo-controls {
   border-radius: 50%;
   background: var(--ink);
   transition:
-    background var(--dur-fast),
-    border-color var(--dur-fast),
-    box-shadow var(--dur-fast);
+    background 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
 }
 
 .pg-industry .ic-story-node.is-active .ic-story-dot {
@@ -961,8 +961,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   /* A node's link lands its row in the band the stepper watches (19% to 23% down the window). */
   scroll-margin-top: calc(21vh - var(--header-h) - 24px);
   transition:
-    background var(--dur-fast),
-    box-shadow var(--dur-fast);
+    background 0.3s ease,
+    box-shadow 0.4s ease;
 }
 
 .pg-industry .ic-service:hover {
@@ -993,8 +993,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   width: 51px;
   height: 51px;
   transition:
-    transform var(--dur),
-    color var(--dur);
+    transform 0.5s,
+    color 0.5s;
 }
 
 .pg-industry .ic-service:hover .v10-line-art {
@@ -1331,8 +1331,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   min-height: 83px;
   padding: 10px 18px;
   transition:
-    background var(--dur),
-    box-shadow var(--dur);
+    background 0.5s,
+    box-shadow 0.5s;
 }
 
 .pg-industry .v10-path + .v10-path {
@@ -1351,8 +1351,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   width: 43px;
   height: 43px;
   transition:
-    transform var(--dur),
-    color var(--dur);
+    transform 0.5s,
+    color 0.5s;
 }
 
 .pg-industry .v10-path h3 {
@@ -1529,8 +1529,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   border-radius: 50%;
   background: #777;
   transition:
-    background var(--dur),
-    box-shadow var(--dur);
+    background 0.5s,
+    box-shadow 0.5s;
 }
 
 .pg-industry .ic-method-step.is-lit::before {
@@ -1737,7 +1737,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   width: 0;
   height: 2px;
   background: var(--gold);
-  transition: width var(--dur) var(--ease-out);
+  transition: width 0.7s var(--ic-ease);
 }
 
 .pg-industry .ic-scenario:hover::before {
@@ -1764,7 +1764,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
 }
 
 .pg-industry .mini {
-  color: #777;
+  color: #737373;
 }
 
 .pg-industry .ic-scenario h3 {
@@ -1825,9 +1825,9 @@ html:not(.js) .pg-industry .v18-logo-controls {
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   transition:
-    transform var(--dur) var(--ease-out),
-    box-shadow var(--dur) ease,
-    background var(--dur-fast);
+    transform 0.5s var(--ic-ease),
+    box-shadow 0.5s ease,
+    background 0.3s ease;
 }
 
 .pg-industry .ic-engagement::after {
@@ -1838,7 +1838,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   width: 0;
   height: 2px;
   background: var(--gold);
-  transition: width var(--dur) var(--ease-out);
+  transition: width 0.7s var(--ic-ease);
 }
 
 .pg-industry .ic-engagement:hover {
@@ -1865,7 +1865,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   width: 100px;
   height: 90px;
   margin: 20px 0 5px;
-  transition: transform var(--dur);
+  transition: transform 0.5s;
 }
 
 .pg-industry .ic-engagement:hover .v15-graphic {
@@ -2067,9 +2067,14 @@ html:not(.js) .pg-industry .v18-logo-controls {
  * Only with scripting (html.js is set before paint) and only when motion is welcome:
  * without either, everything above is simply there.
  */
+.pg-industry {
+  /* The approved design's own curve for entrances, card lines and the quote rule. */
+  --ic-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .pg-industry .reveal {
-  /* Fade and rise, after this element's place in its group. */
-  --ic-enter: opacity var(--dur-slow) ease var(--ic-delay, 0s), transform var(--dur-slow) var(--ease-out) var(--ic-delay, 0s);
+  /* Fade (0.78s) and rise (0.95s), after this element's place in its group: the design's timing. */
+  --ic-enter: opacity 0.78s ease var(--ic-delay, 0s), transform 0.95s var(--ic-ease) var(--ic-delay, 0s);
 }
 
 .pg-industry .delay1 {
@@ -2098,23 +2103,30 @@ html:not(.js) .pg-industry .v18-logo-controls {
   html.js .pg-industry .ic-question.reveal {
     transition:
       var(--ic-enter),
-      background var(--dur-fast);
+      background 0.3s ease;
   }
 
   html.js .pg-industry .ic-service.reveal {
     transition:
       var(--ic-enter),
-      background var(--dur-fast),
-      box-shadow var(--dur-fast);
+      background 0.3s ease,
+      box-shadow 0.4s ease;
+  }
+
+  /* The method steps fade over 0.6s, as designed. */
+  html.js .pg-industry .ic-method-step.reveal {
+    transition:
+      opacity 0.6s ease var(--ic-delay, 0s),
+      transform 0.95s var(--ic-ease) var(--ic-delay, 0s);
   }
 
   /* The engagement cards come up from a little further and smaller; their hover lift is not delayed. */
   html.js .pg-industry .ic-engagement.reveal {
     transition:
-      opacity var(--dur-slow) ease var(--ic-delay, 0s),
-      transform var(--dur) var(--ease-out) var(--ic-delay, 0s),
-      box-shadow var(--dur) ease,
-      background var(--dur-fast);
+      opacity 0.78s ease var(--ic-delay, 0s),
+      transform 0.5s var(--ic-ease) var(--ic-delay, 0s),
+      box-shadow 0.5s ease,
+      background 0.3s ease;
   }
 
   html.js .pg-industry .ic-engagement.reveal:not(.is-visible) {
@@ -2125,12 +2137,17 @@ html:not(.js) .pg-industry .v18-logo-controls {
     transition-delay: 0s;
   }
 
-  /* The hero is on screen from the first paint: it enters in CSS, without waiting for scripts. */
+  /*
+   * The hero is on screen from the first paint: it enters in CSS, without waiting for scripts,
+   * with the same fade and rise as every other entrance.
+   */
   html.js .pg-industry .ic-hero .reveal {
     opacity: 1;
     transform: none;
     transition: none;
-    animation: industry-rise var(--dur-slow) var(--ease-out) var(--ic-delay, 0s) backwards;
+    animation:
+      industry-fade 0.78s ease var(--ic-delay, 0s) backwards,
+      industry-rise 0.95s var(--ic-ease) var(--ic-delay, 0s) backwards;
   }
 
   /*
@@ -2139,7 +2156,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
    */
   html.js .pg-industry .img-reveal img {
     clip-path: inset(0 0 100% 0);
-    transition: clip-path 1.15s var(--ease-out);
+    transition: clip-path 1.15s cubic-bezier(0.18, 0.73, 0.22, 1);
   }
 
   html.js .pg-industry .img-reveal.is-visible img {
@@ -2149,7 +2166,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   /* The gold rule under the quote draws out. */
   html.js .pg-industry .v11-rule {
     width: 0;
-    transition: width 1.4s var(--ease-out);
+    transition: width 1.4s var(--ic-ease);
   }
 
   html.js .pg-industry .v11-rule.is-visible {
@@ -2184,9 +2201,14 @@ html:not(.js) .pg-industry .v18-logo-controls {
   }
 }
 
-@keyframes industry-rise {
+@keyframes industry-fade {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes industry-rise {
+  from {
     transform: translateY(36px);
   }
 }

@@ -9,7 +9,7 @@
  */
 export function InsightsSignup() {
   return (
-    <form className="is-news-form" aria-label="Newsletter">
+    <form className="is-news-form" aria-label="Insights newsletter">
       <label htmlFor="signupEmail">Email address</label>
       <input aria-describedby="signupNotice" autoComplete="email" disabled id="signupEmail" name="email" placeholder="name@example.com" type="email" />
       <button className="dj-btn dj-btn--dark" disabled type="button">
