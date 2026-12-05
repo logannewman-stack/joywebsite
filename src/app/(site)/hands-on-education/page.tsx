@@ -13,6 +13,7 @@ import { EducationPurpose } from "@/components/education/EducationPurpose";
 import { EducationStatement } from "@/components/education/EducationStatement";
 import { EducationVoices } from "@/components/education/EducationVoices";
 import { EducationWorkshop } from "@/components/education/EducationWorkshop";
+import { ContinueTo } from "@/components/proposals/ContinueTo";
 import "@/styles/pages/education.css";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function HandsOnEducationPage() {
       <EducationVoices />
       <EducationInvite />
       <EducationPaths />
+      <ContinueTo from="/hands-on-education" />
       <EducationBehaviour />
     </main>
   );

@@ -1,0 +1,363 @@
+/*
+ * Logan's design proposals (src/content/proposals.ts), each switched on by its id in
+ * <html data-proposals="...">. With none on, nothing here shows or changes anything:
+ * whatever a proposal adds to a page is display: none until its id is there.
+ */
+
+.pz-tag,
+.pz-next,
+.pz-pub,
+.pg-education #evolution .pz-tl-year,
+.pg-education #evolution .pz-tl-photo,
+.pg-insights .ins-hero-photo img.pz-colour {
+  display: none;
+}
+
+/* ---------- The preview tag (?proposals=on) ---------- */
+html[data-proposals-preview] .pz-tag {
+  position: fixed;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) 14px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+html[data-proposals-preview] .pz-tag a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 1. Continue to the next page ---------- */
+html[data-proposals~="continue"] .pz-next {
+  display: block;
+  background: var(--paper);
+}
+
+/* Industry's own "Next / 05" row is the seed of this close; the close takes its place. */
+html[data-proposals~="continue"] .pg-industry .ic-next {
+  display: none;
+}
+
+.pz-next-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label arrow"
+    "name arrow"
+    "line arrow";
+  align-items: center;
+  column-gap: var(--space-5);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.pz-next-label {
+  grid-area: label;
+  margin-bottom: var(--space-2);
+}
+
+/* The name at the size of Industry's approved "Next" row. */
+.pz-next .pz-next-name {
+  grid-area: name;
+  font-size: min(var(--fs-h2), 32px);
+}
+
+.pz-next-line {
+  grid-area: line;
+  max-width: var(--measure-read);
+  text-wrap: pretty;
+  margin-top: var(--space-1);
+  color: var(--muted);
+}
+
+.pz-next-arrow {
+  grid-area: arrow;
+  display: grid;
+  place-items: center;
+  /* The footer's "Back to top" circle, on white. */
+  width: 47px;
+  height: 47px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+  transition:
+    background var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur-fast);
+}
+
+.pz-next-link:hover .pz-next-arrow,
+.pz-next-link:focus-visible .pz-next-arrow {
+  background: var(--ink);
+  color: #fff;
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 720px) {
+  .pz-next-link {
+    column-gap: var(--space-3);
+    padding-block: var(--space-5);
+  }
+}
+
+/* ---------- 2. Publications under Home's opening ---------- */
+html[data-proposals~="publications"] .pz-pub {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.pz-pub-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.pz-pub-label {
+  flex: none;
+}
+
+.pz-pub-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  color: var(--ink);
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-strong);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.pz-pub-names > span {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* A small gold dot between the names (gold on white). */
+.pz-pub-names i {
+  width: 3px;
+  height: 3px;
+  margin-inline: var(--space-2);
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.pz-pub-arrow {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-btn);
+  transition:
+    color var(--dur-fast),
+    transform var(--dur-fast);
+}
+
+.pz-pub-link:hover .pz-pub-arrow,
+.pz-pub-link:focus-visible .pz-pub-arrow {
+  color: var(--ink);
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 720px) {
+  .pz-pub-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    padding-block: var(--space-3);
+  }
+
+  .pz-pub-label {
+    grid-column: 1 / -1;
+  }
+
+  /* On a phone the names wrap: they run on as a sentence, commas instead of dots. */
+  .pz-pub-names {
+    display: block;
+  }
+
+  .pz-pub-names > span {
+    display: inline;
+    white-space: normal;
+  }
+
+  .pz-pub-names i {
+    display: none;
+  }
+
+  .pz-pub-names > span:not(:last-child)::after {
+    content: ",";
+  }
+
+  .pz-pub-arrow {
+    align-self: end;
+  }
+}
+
+/*
+ * ---------- 3. One photography rule ----------
+ * Every page opens in colour; black and white is kept for the record of the work (workshop and
+ * event photographs) and for logos. Insights' opening portrait is shown from Dr. Joy's own colour
+ * original of the same frame, with the light grade its black-and-white version had.
+ */
+html[data-proposals~="colour"] .pg-insights .ins-hero-photo img:not(.pz-colour) {
+  display: none;
+}
+
+html[data-proposals~="colour"] .pg-insights .ins-hero-photo img.pz-colour {
+  display: block;
+  filter: contrast(1.03) brightness(0.96);
+}
+
+/*
+ * ---------- 4. Meet Dr. Joy: the gold arch draws itself ----------
+ * The arch's own reveal (a wipe from the top) gives way to the line drawing in along its length
+ * once the page's behaviour starts, as the opening curtain lifts (MeetBehaviour adds .pz-drawn,
+ * then .pz-done when it has finished). The gold line keeps its hairline width at any size
+ * (non-scaling stroke), so the drawing runs on a mask of the same curve, measured in the
+ * curve's own length (pathLength 100), and the mask is dropped once the line is whole.
+ * Without scripts or with reduced motion the arch is simply drawn.
+ */
+html[data-proposals~="arch"] .pg-meet .hero-gold-arch {
+  animation: none;
+}
+
+.pg-meet .hero-gold-arch .pz-arch-mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-opacity: 1;
+  stroke-linecap: butt;
+  vector-effect: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-proposals~="arch"] .pg-meet .hero-gold-arch:not(.pz-done) > path {
+    mask: url("#meet-arch-draw");
+  }
+
+  html.js[data-proposals~="arch"] .pg-meet .hero-gold-arch .pz-arch-mask path {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 100;
+  }
+
+  html.js[data-proposals~="arch"] .pg-meet .hero-gold-arch.pz-drawn .pz-arch-mask path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.4s var(--ease-draw);
+  }
+}
+
+/*
+ * ---------- 5. Hands-On: a photograph for the chosen year ----------
+ * A year with a photograph becomes a button (with scripts); choosing it shows the photograph
+ * under that milestone, in colour, pinned like the cards above. Years without one stay as they are.
+ */
+html.js[data-proposals~="timeline"] .pg-education #evolution .v23-year:has(+ .pz-tl-year) {
+  display: none;
+}
+
+/* A 24px tall target that keeps the year's place: 2px more above and below, taken back in the margins. */
+html.js[data-proposals~="timeline"] .pg-education #evolution .pz-tl-year {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: -2px 0 2px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #84704a;
+  cursor: pointer;
+}
+
+/* A small plus in a ring that turns to a cross while the photograph is open. */
+.pg-education #evolution .pz-tl-year::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 7px no-repeat;
+  transition: transform var(--dur-fast);
+}
+
+.pg-education #evolution .pz-tl-year[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}
+
+.pg-education #evolution .pz-tl-year:hover {
+  color: var(--ink);
+}
+
+html.js[data-proposals~="timeline"] .pg-education #evolution .pz-chosen .pz-tl-photo {
+  display: block;
+}
+
+.pg-education #evolution .pz-tl-photo {
+  max-width: 260px;
+  margin: var(--space-3) 0 0;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.16);
+  transform: rotate(-2deg);
+}
+
+.pg-education #evolution .pz-tl-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-proposals~="timeline"] .pg-education #evolution .pz-chosen .pz-tl-photo {
+    animation: pz-pin 0.6s var(--ease-out) backwards;
+  }
+}
+
+/* The photograph drops in under the milestone and settles at its tilt. */
+@keyframes pz-pin {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-next-arrow,
+  .pz-pub-arrow,
+  .pg-education #evolution .pz-tl-year::after {
+    transition: none;
+  }
+
+  .pz-next-link:hover .pz-next-arrow,
+  .pz-next-link:focus-visible .pz-next-arrow,
+  .pz-pub-link:hover .pz-pub-arrow,
+  .pz-pub-link:focus-visible .pz-pub-arrow {
+    transform: none;
+  }
+}

@@ -12,6 +12,7 @@ import { Planner } from "@/components/speaking/Planner";
 import { AvailabilityDialog } from "@/components/speaking/AvailabilityDialog";
 import { ReelDialog } from "@/components/speaking/ReelDialog";
 import { SpeakingBehaviour } from "@/components/speaking/SpeakingBehaviour";
+import { ContinueTo } from "@/components/proposals/ContinueTo";
 import "@/styles/pages/speaking.css";
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function SpeakingPage() {
       <Formats />
       <CustomProgram />
       <Planner />
+      <ContinueTo from="/speaking" />
       <AvailabilityDialog />
       <ReelDialog />
       <SpeakingBehaviour />

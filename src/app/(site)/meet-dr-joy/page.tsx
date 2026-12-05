@@ -8,6 +8,7 @@ import { MeetGuides } from "@/components/meet/MeetGuides";
 import { MeetHero } from "@/components/meet/MeetHero";
 import { MeetPerspectives } from "@/components/meet/MeetPerspectives";
 import { MeetPivot } from "@/components/meet/MeetPivot";
+import { ContinueTo } from "@/components/proposals/ContinueTo";
 import "@/styles/pages/meet.css";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function Page() {
       <MeetBuilt />
       <MeetGuides />
       <MeetContact />
+      <ContinueTo from="/meet-dr-joy" />
       <MeetBehaviour />
     </main>
   );

@@ -41,6 +41,11 @@ export function MeetHero() {
             />
             <svg className="hero-gold-arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path d="M 17 4 C -15 22, -15 78, 17 96" pathLength="100" />
+              {/* Design proposal "arch" (src/content/proposals.ts): the same curve, drawn as a mask that
+                  lets the gold line appear along its length. Never shown; unused until the proposal is on. */}
+              <mask id="meet-arch-draw" className="pz-arch-mask" maskUnits="userSpaceOnUse" x="-40" y="-20" width="80" height="140">
+                <path d="M 17 4 C -15 22, -15 78, 17 96" pathLength="100" />
+              </mask>
             </svg>
           </div>
         </div>

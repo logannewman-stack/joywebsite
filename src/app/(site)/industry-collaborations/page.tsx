@@ -14,6 +14,7 @@ import { Problems } from "@/components/industry/Problems";
 import { Quote } from "@/components/industry/Quote";
 import { Scenarios } from "@/components/industry/Scenarios";
 import { Stripe } from "@/components/industry/Stripe";
+import { ContinueTo } from "@/components/proposals/ContinueTo";
 import "@/styles/pages/industry.css";
 
 // The description is the hero's own lead sentence, word for word.
@@ -41,6 +42,7 @@ export default function IndustryCollaborationsPage() {
       <Principles />
       <Contact />
       <NextPage />
+      <ContinueTo from="/industry-collaborations" />
       <IndustryBehaviour />
     </main>
   );

@@ -2,6 +2,7 @@
 
 import { useBehaviour, type Init, type Scope } from "@/lib/behaviour";
 import { labelSetter, textSetter } from "./controls";
+import { timelinePhotos } from "./timelinePhotos";
 import { videoCarousel } from "./videoCarousel";
 import { workshopStepper } from "./workshopStepper";
 
@@ -19,6 +20,7 @@ const init: Init = (root, scope) => {
   pauseControl(scope, root.querySelector(".gallery .mz"), root.querySelector(".mz-pause"), "photos");
   pauseControl(scope, root.querySelector(".v34-pathway"), root.querySelector(".v34-pause"), "motion");
   videoCarousel(root, scope);
+  timelinePhotos(root, scope);
 };
 
 export function EducationBehaviour() {

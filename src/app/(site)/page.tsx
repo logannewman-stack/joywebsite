@@ -10,6 +10,8 @@ import { Perspective } from "@/components/home/Perspective";
 import { Story } from "@/components/home/Story";
 import { Work } from "@/components/home/Work";
 import { site } from "@/content/site";
+import { ContinueTo } from "@/components/proposals/ContinueTo";
+import { PublishedIn } from "@/components/proposals/PublishedIn";
 import "@/styles/pages/home.css";
 
 // Home keeps the site's own title (the root layout's default) rather than "Home | Dr. Joy RDH".
@@ -23,6 +25,7 @@ export default function HomePage() {
     <main className="pg-home" id="pg-home">
       <Hero />
       <Band />
+      <PublishedIn />
       <Story />
       <Career />
       <Perspective />
@@ -30,6 +33,7 @@ export default function HomePage() {
       <BodyOfWork />
       <Insights />
       <Closing />
+      <ContinueTo from="/" />
       <HomeBehaviour />
     </main>
   );

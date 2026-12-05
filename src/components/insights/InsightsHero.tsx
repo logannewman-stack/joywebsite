@@ -1,5 +1,21 @@
 import Image from "next/image";
+import { proposals } from "@/content/proposals";
 import { zoomed } from "@/lib/image-sizes";
+
+const alt = "Dr. Joy Void-Holmes, DHSc, RDH, seated in a professional setting";
+
+const portrait = {
+  width: 950,
+  height: 1424,
+  quality: 90,
+  sizes: zoomed(360, "(max-width: 860px) calc(100vw - 48px)"),
+};
+
+/**
+ * The same frame in colour, from Dr. Joy's own original (Headshots, JVH-130), for the design
+ * proposal "colour" (src/content/proposals.ts): every page opens in colour.
+ */
+const colourSrc = "/media/insights/hero-dr-joy-seated-colour.jpg";
 
 /** The black opening band: the page's one H1 and the feathered portrait. */
 export function InsightsHero() {
@@ -20,16 +36,15 @@ export function InsightsHero() {
           </div>
         </div>
         <div className="ins-hero-photo reveal">
-          <Image
-            alt="Dr. Joy Void-Holmes, DHSc, RDH, seated in a professional setting"
-            src="/media/insights/hero-dr-joy-seated.jpg"
-            width={950}
-            height={1424}
-            quality={90}
-            sizes={zoomed(360, "(max-width: 860px) calc(100vw - 48px)")}
-            loading="eager"
-            fetchPriority="high"
-          />
+          {proposals.colour.enabled ? (
+            <Image {...portrait} alt={alt} className="pz-colour" src={colourSrc} loading="eager" fetchPriority="high" />
+          ) : (
+            <>
+              <Image {...portrait} alt={alt} src="/media/insights/hero-dr-joy-seated.jpg" loading="eager" fetchPriority="high" />
+              {/* Shown (and only then loaded) while the colour proposal is previewed. */}
+              <Image {...portrait} alt={alt} className="pz-colour" src={colourSrc} loading="lazy" />
+            </>
+          )}
         </div>
       </div>
     </section>
