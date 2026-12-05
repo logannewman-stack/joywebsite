@@ -11,9 +11,17 @@ const CAPABILITY_LABELS = [
   "KOL & Professional Engagement",
 ];
 
-/** Sections come into view once; the gold rule under the pull quote draws as the page opens. */
+/**
+ * Sections come into view once; the gold rule under the pull quote draws as the page opens.
+ * The question and commitment grids also start once, as their top edge appears: the rule along
+ * their top draws across and their cards follow it in reading order (the timing is in CSS).
+ */
 function entrances(root: HTMLElement, scope: Scope) {
   scope.reveal(root.querySelectorAll(".reveal, .img-reveal"), "is-visible", { threshold: 0.08 });
+  scope.reveal(root.querySelectorAll(".ic-question-grid, .ic-principles-grid"), "is-run", {
+    threshold: 0,
+    rootMargin: "0px 0px -12% 0px",
+  });
   root.querySelectorAll(".v11-draw").forEach((rule) => rule.classList.add("is-visible"));
 }
 
@@ -87,14 +95,54 @@ function capabilityStepper(root: HTMLElement, scope: Scope) {
 }
 
 /**
+ * The pathway down the capability rows: each row's line, from its dot to the next row's, fills
+ * as the reading line passes (the band the stepper watches, 21% down the window), and a dot turns
+ * gold once the reading line has reached it. It follows the scroll in both directions and stops
+ * when the scroll stops. Not for reduced motion: there the pathway stays as drawn.
+ */
+function capabilityPath(root: HTMLElement, scope: Scope) {
+  const rows = [...root.querySelectorAll<HTMLElement>(".ic-service")];
+  const list = root.querySelector<HTMLElement>(".ic-services");
+  if (!rows.length || !list || scope.reduced()) return;
+  const dots = rows.map((row) => row.querySelector<HTMLElement>(".ic-path-dot"));
+  list.classList.add("is-tracking");
+
+  scope.onScroll(() => {
+    const reading = window.innerHeight * 0.21;
+    rows.forEach((row, index) => {
+      const dot = dots[index];
+      if (!dot) return;
+      // Client rectangles, like the window's height, are in screen pixels at every page zoom.
+      const box = dot.getBoundingClientRect();
+      const from = box.top + box.height / 2;
+      // The line from this dot reaches the next one a row's height further down.
+      const progress = Math.min(1, Math.max(0, (reading - from) / row.getBoundingClientRect().height));
+      row.style.setProperty("--ic-path", progress.toFixed(4));
+      row.classList.toggle("is-reached", reading >= from);
+    });
+  });
+
+  scope.add(() => {
+    list.classList.remove("is-tracking");
+    rows.forEach((row) => {
+      row.style.removeProperty("--ic-path");
+      row.classList.remove("is-reached");
+    });
+  });
+}
+
+/**
  * Two drawings play once when they come into view: the "clinical insight" diagram draws its
- * connectors and lights its four paths in turn; the four method steps light along their line.
- * Neither plays for visitors who asked for reduced motion.
+ * connectors branch by branch, each path lighting as its branch reaches it; the four method
+ * steps light one by one as their line passes (CSS times both to the steps here: the first at
+ * 900 or 150 ms, then every 360 ms). Neither plays for visitors who asked for reduced motion.
+ * The method grid is marked as armed first: only then are its steps held dim until they light.
  */
 function sequences(root: HTMLElement, scope: Scope) {
   if (scope.reduced() || !("IntersectionObserver" in window)) return;
   const diagram = root.querySelector(".v10-diagram");
   const method = root.querySelector(".ic-method-grid");
+  method?.classList.add("is-armed");
   const observer = scope.observe(
     (entries) => {
       entries.forEach((entry) => {
@@ -103,7 +151,7 @@ function sequences(root: HTMLElement, scope: Scope) {
         const inDiagram = element === diagram;
         element.classList.add("is-run");
         element.querySelectorAll(inDiagram ? ".v10-path" : ".ic-method-step").forEach((part, i) => {
-          scope.timeout(() => part.classList.add("is-lit"), (inDiagram ? 450 : 150) + i * 360);
+          scope.timeout(() => part.classList.add("is-lit"), (inDiagram ? 900 : 150) + i * 360);
         });
         observer.unobserve(element);
       });
@@ -113,6 +161,7 @@ function sequences(root: HTMLElement, scope: Scope) {
   [diagram, method].forEach((element) => element && observer.observe(element));
   scope.add(() => {
     [diagram, method].forEach((element) => element?.classList.remove("is-run"));
+    method?.classList.remove("is-armed");
     root.querySelectorAll(".is-lit").forEach((part) => part.classList.remove("is-lit"));
   });
 }
@@ -155,6 +204,7 @@ const init: Init = (root, scope) => {
   entrances(root, scope);
   sameHashLinks(root, scope);
   capabilityStepper(root, scope);
+  capabilityPath(root, scope);
   sequences(root, scope);
   logoRibbons(root, scope);
 };

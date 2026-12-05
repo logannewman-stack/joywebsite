@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { zoomed } from "@/lib/image-sizes";
 
 /**
- * The opening: the page's one H1, the two calls to action, and the photograph bleeding right.
+ * The opening: the page's one H1, the two calls to action, and the photograph, which ends on the
+ * content column's right edge and fades softly into the page (Dr. Joy, December 5).
  * The in-page links go through next/link: a plain "#" link adds a history entry the router does
  * not know, and Back to it from another page would leave that page on screen.
  */
@@ -38,7 +40,7 @@ export function Hero() {
           src="/media/industry/hero-dr-joy-strategy-discussion.jpg"
           width={1025}
           height={1535}
-          sizes="(max-width: 850px) 100vw, 44vw"
+          sizes={zoomed(546, "(max-width: 850px) 100vw, (max-width: 1400px) 40vw")}
           quality={90}
           loading="eager"
           fetchPriority="high"

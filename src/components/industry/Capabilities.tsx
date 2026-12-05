@@ -3,7 +3,9 @@ import { LineArt } from "./LineArt";
 
 /**
  * "Five ways I support innovation": the stepper (five nodes that jump to their rows, through
- * next/link like every in-page link here) and the five capability rows.
+ * next/link like every in-page link here) and the five capability rows. A pathway runs down the
+ * rows' left edge from one row's dot to the next, and fills as the visitor reads down
+ * (IndustryBehaviour; the line itself is drawn in CSS).
  */
 export function Capabilities() {
   return (
@@ -77,6 +79,7 @@ export function Capabilities() {
         </div>
         <div className="ic-services">
           <div className="ic-service reveal" id="expertise-1">
+            <span aria-hidden="true" className="ic-path-dot" />
             <div className="ic-index">
               01 / 05
               <LineArt name="develop" />
@@ -104,6 +107,7 @@ export function Capabilities() {
             </div>
           </div>
           <div className="ic-service reveal" id="expertise-2">
+            <span aria-hidden="true" className="ic-path-dot" />
             <div className="ic-index">
               02 / 05
               <LineArt name="position" />
@@ -131,6 +135,7 @@ export function Capabilities() {
             </div>
           </div>
           <div className="ic-service reveal" id="expertise-3">
+            <span aria-hidden="true" className="ic-path-dot" />
             <div className="ic-index">
               03 / 05
               <LineArt name="introduce" />
@@ -158,6 +163,7 @@ export function Capabilities() {
             </div>
           </div>
           <div className="ic-service reveal" id="expertise-4">
+            <span aria-hidden="true" className="ic-path-dot" />
             <div className="ic-index">
               04 / 05
               <LineArt name="educate" />
@@ -182,6 +188,7 @@ export function Capabilities() {
             </div>
           </div>
           <div className="ic-service reveal" id="expertise-5">
+            <span aria-hidden="true" className="ic-path-dot" />
             <div className="ic-index">
               05 / 05
               <LineArt name="engage" />

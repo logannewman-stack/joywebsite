@@ -28,11 +28,16 @@ export function Insight() {
             <h3>Clinical insight</h3>
             <p>{"Evidence, workflow, and the clinician's perspective."}</p>
           </div>
+          {/* The connector: one line from the source to a junction, then a branch to each path. */}
           <div aria-hidden="true" className="v10-connector">
-            <svg preserveAspectRatio="none" viewBox="0 0 100 100">
-              <path d="M0 50H48M48 13V87M48 13H100M48 38H100M48 62H100M48 87H100" />
-              <circle cx="48" cy="50" r="2.4" />
-            </svg>
+            <span className="v10-wire v10-trunk" />
+            <span className="v10-wire v10-spine v10-spine--up" />
+            <span className="v10-wire v10-spine v10-spine--down" />
+            <span className="v10-wire v10-branch" />
+            <span className="v10-wire v10-branch" />
+            <span className="v10-wire v10-branch" />
+            <span className="v10-wire v10-branch" />
+            <span className="v10-junction" />
           </div>
           <div className="v10-paths">
             <div className="v10-path">
