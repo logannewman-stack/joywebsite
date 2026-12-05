@@ -35,7 +35,7 @@
 }
 
 .pg-meet .section-lead p {
-  max-width: 565px;
+  max-width: var(--measure);
   color: var(--muted);
 }
 
@@ -45,11 +45,12 @@
   overflow: hidden;
 }
 
+/* A two-column editorial section: the shared split width and photograph-to-text gap. */
 .pg-meet .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 4%;
+  gap: var(--split-gap);
   min-height: 490px;
   padding-block: var(--space-5) var(--space-1);
 }
@@ -60,7 +61,7 @@
 }
 
 .pg-meet .hero-copy p {
-  max-width: 480px;
+  max-width: var(--measure);
   margin-bottom: var(--space-3);
   color: var(--muted);
 }
@@ -77,6 +78,11 @@
   min-width: 0;
 }
 
+/*
+ * The photograph fades softly into the page on both sides (Dr. Joy, December 5): a long,
+ * eased fade on the left, under the gold arch, and a shorter one on the right that keeps
+ * her elbow. The mask is on the photograph only, so the arch drawn over it stays whole.
+ */
 .pg-meet .hero-art img {
   width: 100%;
   height: 100%;
@@ -84,15 +90,30 @@
   max-height: 530px;
   object-fit: cover;
   object-position: 50% 78%;
-}
-
-/* The photograph fades into the page on its left. */
-.pg-meet .hero-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.85) 4%, rgb(255 255 255 / 0) 25%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(0 0 0 / 0.18) 5%,
+    rgb(0 0 0 / 0.52) 11%,
+    rgb(0 0 0 / 0.84) 18%,
+    #000 26%,
+    #000 85%,
+    rgb(0 0 0 / 0.8) 91%,
+    rgb(0 0 0 / 0.42) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(0 0 0 / 0.18) 5%,
+    rgb(0 0 0 / 0.52) 11%,
+    rgb(0 0 0 / 0.84) 18%,
+    #000 26%,
+    #000 85%,
+    rgb(0 0 0 / 0.8) 91%,
+    rgb(0 0 0 / 0.42) 96%,
+    transparent 100%
+  );
 }
 
 .pg-meet .hero-gold-arch {
@@ -161,7 +182,7 @@
 }
 
 .pg-meet .career-note p {
-  max-width: 800px;
+  max-width: var(--measure-read);
   color: var(--muted);
 }
 
@@ -369,7 +390,7 @@
 
 /* Without scripts the other three perspectives are written out under the diagram. */
 .pg-meet .pers-noscript {
-  max-width: 800px;
+  max-width: var(--measure-read);
   margin-top: var(--space-4);
   color: var(--muted);
 }
@@ -436,11 +457,12 @@ html:not(.js) .pg-meet :is(.pers-actions, .story-controls button) {
   background: #ffffff45;
 }
 
+/* The quotation and the framed portrait: the shared split width, the portrait close to the words. */
 .pg-meet .beyond-grid {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--split-gap);
 }
 
 .pg-meet .beyond-copy {
@@ -462,9 +484,10 @@ html:not(.js) .pg-meet :is(.pers-actions, .story-controls button) {
   letter-spacing: 0;
 }
 
-/* The pull quote keeps its own scale: it is the centre of this section. */
+/* The pull quote keeps its own scale: it is the centre of this section. It fills its column, so the portrait sits close to the words. */
 .pg-meet .beyond blockquote {
-  max-width: 720px;
+  max-width: 780px;
+  text-wrap: pretty;
   font-size: clamp(18px, 1.84vw, 25px);
   font-weight: 540;
   line-height: 1.35;
@@ -474,8 +497,8 @@ html:not(.js) .pg-meet :is(.pers-actions, .story-controls button) {
 .pg-meet .seated {
   position: relative;
   justify-self: center;
-  width: 100%;
-  max-width: 260px;
+  width: clamp(220px, 26vw, 290px);
+  max-width: 100%;
 }
 
 .pg-meet .seated img {
@@ -646,34 +669,28 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
   --ep-i: 4;
 }
 
-/* ---------- The pivot quote: a black band that fades out at both ends ---------- */
+/* ---------- The pivot quote: a clean black band from edge to edge ---------- */
 .pg-meet .pivot {
   position: relative;
-  background: var(--paper);
+  background: var(--ink);
   color: #fff;
 }
 
-.pg-meet .pivot-stage {
-  background: var(--ink);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-}
-
 /*
- * The band's own measure (1320px, inset clear of the faded ends), as designed:
- * it keeps the portrait beside a two-line quotation.
+ * The portrait and the two-line quotation sit together as one centred pair inside the
+ * shared split width (Dr. Joy, December 5: backgrounds edge to edge, content centred).
  */
 .pg-meet .pivot-inner {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 340px) minmax(0, var(--measure));
+  justify-content: center;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 35px);
-  max-width: 1320px;
-  margin-inline: auto;
-  padding-inline: max(var(--gutter), 7vw);
+  gap: var(--split-gap);
 }
 
+/* The photograph melts into the black on all four sides (.dj-feather, a little wider here). */
 .pg-meet .pivot-portrait {
+  --fx: 26%;
   position: relative;
   height: clamp(180px, 19vw, 230px);
   overflow: hidden;
@@ -686,17 +703,6 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
   object-position: 50% 43%;
 }
 
-/* The photograph melts into the black on all four sides. */
-.pg-meet .pivot-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, var(--ink) 0%, transparent 20%, transparent 70%, var(--ink) 100%),
-    linear-gradient(180deg, var(--ink) 0%, transparent 14%, transparent 87%, var(--ink) 100%);
-}
-
 .pg-meet .pivot-copy {
   min-width: 0;
   padding-block: var(--space-4);
@@ -705,28 +711,33 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
 /* The quotation keeps its own scale (a pull quote, not a section heading). */
 .pg-meet .pivot h2 {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   color: #fff;
   font-size: clamp(17px, 1.65vw, 24px);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.025em;
-  text-wrap: pretty;
 }
 
 .pg-meet .pivot-quote-mark {
-  align-self: flex-start;
   margin-top: 3px;
   font-size: 42px;
   line-height: 0.8;
 }
 
-/* Gold in the design; grey here, because gold never sits on black. */
+.pg-meet .pivot-quote-text {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+/* The short rule after the last words. Gold in the design; grey here, because gold never sits on black. */
 .pg-meet .pivot-quote-line {
-  flex: 1 0 30px;
-  max-width: 65px;
+  display: inline-block;
+  width: 65px;
   height: 1px;
+  margin-left: 16px;
+  vertical-align: middle;
   background: #999;
 }
 
@@ -1342,6 +1353,7 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
 @media (max-width: 700px) {
   .pg-meet .pivot-inner {
     grid-template-columns: minmax(105px, 36%) minmax(0, 1fr);
+    gap: var(--space-4);
   }
 
   .pg-meet .pivot-portrait {
@@ -1409,15 +1421,14 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
     max-width: 420px;
   }
 
+  /* The portrait under the words: a shorter, even fade on both sides. */
   .pg-meet .hero-art img {
     height: 390px;
     min-height: 0;
     max-height: none;
     object-position: 50% 80%;
-  }
-
-  .pg-meet .hero-art::after {
-    background: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   }
 
   .pg-meet .hero-tail {
@@ -1513,19 +1524,12 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
     height: 5px;
   }
 
-  /* Pivot: the band runs almost edge to edge; the rule drops under the quotation. */
-  .pg-meet .pivot-stage {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-  }
-
+  /* Pivot: the rule drops under the quotation. */
   .pg-meet .pivot-inner {
-    gap: var(--space-1);
-    padding-inline: 12px;
+    gap: var(--space-2);
   }
 
   .pg-meet .pivot h2 {
-    flex-wrap: wrap;
     gap: 5px;
     font-size: clamp(15px, 3.9vw, 18px);
     line-height: 1.45;
@@ -1536,15 +1540,15 @@ html:not(.js) .pg-meet .ep-panel + .ep-panel {
     font-size: 26px;
   }
 
-  .pg-meet .pivot h2 > span:nth-child(2) {
+  .pg-meet .pivot-quote-text {
     flex: 1;
-    min-width: 0;
+    text-wrap: pretty;
   }
 
   .pg-meet .pivot-quote-line {
-    flex-basis: 100%;
-    max-width: 36px;
-    margin-left: 19px;
+    display: block;
+    width: 36px;
+    margin: 10px 0 0;
   }
 
   /* Ventures: role, name, description in one column. */

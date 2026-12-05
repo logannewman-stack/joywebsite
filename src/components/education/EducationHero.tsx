@@ -42,43 +42,46 @@ function RibbonSet({ copy }: { copy?: boolean }) {
 }
 
 /**
- * The opening: the page's one H1 beside Dr. Joy's portrait, and under both the ribbon of
- * workshop photographs that drifts and sways (with its own pause control).
+ * The opening: the page's one H1 beside Dr. Joy's portrait in the centred content area, and
+ * under both, across the full width of the screen, the ribbon of workshop photographs that
+ * drifts and sways (with its own pause control).
  */
 export function EducationHero() {
   return (
     <section aria-labelledby="education-hero-title" className="hero">
-      <div className="hero-copy">
-        <span className="dj-label">The P3 Hands-On Experience · Est. 2022</span>
-        <h1 id="education-hero-title">
-          <span className="v16-lead">The difference is</span>
-          <span className="v16-emphasis">
-            in the <span>doing.</span>
-          </span>
-        </h1>
-        <p className="hero-summary">
-          Explore new technology, refine your clinical skills, and discover what’s possible when learning moves beyond the lecture.
-        </p>
-        <div className="hero-actions">
-          <a className="dj-btn dj-btn--dark" href="#in-the-room">
-            Explore the experience <span aria-hidden="true">↗</span>
-          </a>
-          <a className="dj-btn dj-btn--light" href="#why">
-            Why I created P3 <span aria-hidden="true">↓</span>
-          </a>
+      <div className="dj-wrap hero-main">
+        <div className="hero-copy">
+          <span className="dj-label">The P3 Hands-On Experience · Est. 2022</span>
+          <h1 id="education-hero-title">
+            <span className="v16-lead">The difference is</span>
+            <span className="v16-emphasis">
+              in the <span>doing.</span>
+            </span>
+          </h1>
+          <p className="hero-summary">
+            Explore new technology, refine your clinical skills, and discover what’s possible when learning moves beyond the lecture.
+          </p>
+          <div className="hero-actions">
+            <a className="dj-btn dj-btn--dark" href="#in-the-room">
+              Explore the experience <span aria-hidden="true">↗</span>
+            </a>
+            <a className="dj-btn dj-btn--light" href="#why">
+              Why I created P3 <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
-      </div>
-      <div className="hero-photo">
-        <Image
-          alt="Dr. Joy in a white jacket holding dental instruments and a typodont"
-          src="/media/education/hero-dr-joy.webp"
-          width={1800}
-          height={1201}
-          quality={90}
-          sizes="(max-width: 820px) 102vw, 53vw"
-          loading="eager"
-          fetchPriority="high"
-        />
+        <div className="hero-photo">
+          <Image
+            alt="Dr. Joy in a white jacket holding dental instruments and a typodont"
+            src="/media/education/hero-dr-joy.webp"
+            width={1800}
+            height={1201}
+            quality={90}
+            sizes={zoomed(725, "(max-width: 820px) 102vw, (max-width: 1400px) 53vw")}
+            loading="eager"
+            fetchPriority="high"
+          />
+        </div>
       </div>
       <div className="v17-ribbon" role="region" aria-label="P3 learning in action">
         <div className="v17-window">

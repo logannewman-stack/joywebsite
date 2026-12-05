@@ -4,7 +4,8 @@ import { zoomed } from "@/lib/image-sizes";
 
 /**
  * How P3 has grown: the first group photograph with two pinned cards, then the horizontal
- * timeline whose line draws and whose stops rise in turn when it comes into view.
+ * timeline whose line draws and whose stops rise in turn when it comes into view. The line
+ * runs the full width of the screen; the four stops sit in the centred container.
  */
 export function EducationEvolution() {
   return (
@@ -62,10 +63,14 @@ export function EducationEvolution() {
               <span className="p11-cap">Where it started. The first P3.</span>
             </div>
           </div>
-          <div className="t36-rail" aria-label="P3 evolution timeline">
-            <span className="t36-line" aria-hidden="true">
-              <i />
-            </span>
+        </div>
+      </div>
+      <div className="t36-rail" aria-label="P3 evolution timeline">
+        <span className="t36-line" aria-hidden="true">
+          <i />
+        </span>
+        <div className="dj-wrap">
+          <div className="t36-stops">
             <div className="t36-stop" style={{ "--d": "0ms" } as CSSProperties}>
               <span className="t36-dot" aria-hidden="true" />
               <article className="v23-milestone">

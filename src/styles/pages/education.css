@@ -117,19 +117,22 @@ html:not(.js) .pg-education #voices .p14-play {
 
 /* ---------- 01 Hero: the H1 beside Dr. Joy's portrait, the ribbon beneath ---------- */
 
+/*
+ * The section runs the full width of the screen, so the ribbon under the portrait can too
+ * (Dr. Joy, December 5: this page earns the full width for its ribbons and moving pieces).
+ * The H1 and the portrait sit in the shared centred container.
+ */
 .pg-education .hero {
-  display: grid;
   position: relative;
   background: #fff;
   overflow: hidden;
-  min-height: 590px;
-  grid-template-columns: 48% 52%;
   isolation: isolate;
-  grid-template-rows: auto auto;
-  align-content: start;
-  /* The design held its first sections to one centred width on wide screens. */
-  max-width: var(--maxw);
-  margin-inline: auto;
+}
+
+.pg-education .hero-main {
+  display: grid;
+  position: relative;
+  grid-template-columns: 48% 52%;
 }
 
 .pg-education .hero-copy {
@@ -137,7 +140,7 @@ html:not(.js) .pg-education #voices .p14-play {
   align-items: flex-start;
   flex-direction: column;
   min-height: 0;
-  padding: 70px 38px 70px var(--gutter);
+  padding: 70px 38px 70px 0;
   justify-content: center;
   min-width: 0;
   position: relative;
@@ -151,14 +154,20 @@ html:not(.js) .pg-education #voices .p14-play {
   align-items: center;
 }
 
+/*
+ * The portrait reaches into the gutter and fades out there, so it ends softly at the edge
+ * of the content area instead of on a hard vertical edge.
+ */
 .pg-education .hero-photo {
   position: relative;
-  margin: 0;
+  margin: 0 calc(-1 * var(--gutter)) 0 0;
   height: auto;
   background: #fff;
   isolation: isolate;
   min-height: 590px;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, rgb(0 0 0 / 0.55) calc(0.85 * var(--gutter)), #000 calc(1.7 * var(--gutter)));
+  mask-image: linear-gradient(to left, transparent 0, rgb(0 0 0 / 0.55) calc(0.85 * var(--gutter)), #000 calc(1.7 * var(--gutter)));
 }
 
 .pg-education .hero-photo > img {
@@ -243,9 +252,8 @@ html:not(.js) .pg-education #voices .p14-play {
   max-width: 450px;
 }
 
-/* The ribbon of workshop photographs, overlapping the bottom of the hero. */
+/* The ribbon of workshop photographs, overlapping the bottom of the hero, edge to edge and fading out at the screen's sides. */
 .pg-education .v17-ribbon {
-  grid-column: 1/-1;
   position: relative;
   z-index: 7;
   margin-top: -43px;
@@ -301,8 +309,9 @@ html:not(.js) .pg-education #voices .p14-play {
   filter: saturate(0.85);
 }
 
+/* Pause sits under the ribbon at the right edge of the content area. */
 .pg-education .v17-pause {
-  right: var(--gutter);
+  right: max(var(--gutter), calc((100% - var(--content)) / 2));
   bottom: 3px;
 }
 
@@ -315,30 +324,31 @@ html:not(.js) .pg-education #voices .p14-play {
     padding-right: 20px;
   }
 
-  .pg-education .hero-photo,
-  .pg-education .hero {
+  .pg-education .hero-photo {
     min-height: 550px;
   }
 }
 
 @media (max-width: 820px) {
+  /* The portrait runs the full width of the phone under the words, as designed. */
   .pg-education .hero-photo {
     min-height: 0;
     aspect-ratio: 1.5;
+    margin-inline: calc(-1 * var(--gutter));
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .pg-education .hero-photo > img {
     object-position: 54% 38%;
   }
 
-  .pg-education .hero {
+  .pg-education .hero-main {
     grid-template-columns: 1fr;
-    min-height: 0;
-    grid-template-rows: auto auto auto;
   }
 
   .pg-education .hero-copy {
-    padding: 46px var(--gutter) 18px;
+    padding: 46px 0 18px;
   }
 
   .pg-education .hero-summary {
@@ -584,9 +594,16 @@ html:not(.js) .pg-education #voices .p14-play {
   font-weight: 520;
 }
 
+/* The journey runs the full width of the section; its chapters sit in the centred container. */
 .pg-education #why .v19-journey {
+  /* Where the container's edge is: the gutter, or the margin beside the content on wide screens. */
+  --v19-side: max(var(--gutter), calc((100% - var(--content)) / 2));
   position: relative;
   margin: 26px 0 40px;
+}
+
+.pg-education #why .v19-track {
+  position: relative;
 }
 
 /* The dotted path and the gold line that traces it, behind the three nodes. */
@@ -598,8 +615,6 @@ html:not(.js) .pg-education #voices .p14-play {
   height: 140px;
   pointer-events: none;
   overflow: visible;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .pg-education #why .v19-path path {
@@ -608,15 +623,46 @@ html:not(.js) .pg-education #voices .p14-play {
   stroke-width: 1.15;
 }
 
+.pg-education #why .v19-path stop {
+  stop-color: var(--gold);
+}
+
 .pg-education #why .v19-trail {
   stroke: #e2dfd8;
   stroke-dasharray: 3 5;
 }
 
 .pg-education #why .v19-trace {
-  stroke: var(--gold);
+  stroke: url("#v19-gold");
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
+}
+
+/*
+ * The dotted path carries on from both ends of the drawing to the edges of the screen,
+ * fading as it goes (Dr. Joy, December 5: the pathways extend outward on this page).
+ */
+.pg-education #why .v19-journey::before,
+.pg-education #why .v19-journey::after {
+  content: "";
+  position: absolute;
+  top: 44.5px;
+  width: var(--v19-side);
+  height: 1px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #e2dfd8 0 3px, transparent 3px 8px);
+}
+
+.pg-education #why .v19-journey::before {
+  left: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+}
+
+.pg-education #why .v19-journey::after {
+  right: 0;
+  -webkit-mask-image: linear-gradient(270deg, transparent, #000 70%);
+  mask-image: linear-gradient(270deg, transparent, #000 70%);
 }
 
 .pg-education #why .v19-chapters {
@@ -759,7 +805,9 @@ html:not(.js) .pg-education #voices .p14-play {
     margin: 24px 0 28px;
   }
 
-  .pg-education #why .v19-path {
+  .pg-education #why .v19-path,
+  .pg-education #why .v19-journey::before,
+  .pg-education #why .v19-journey::after {
     display: none;
   }
 
@@ -1108,10 +1156,16 @@ html.js .pg-education #what-we-explore .v20-detail {
   border-bottom: 1px solid var(--line-soft);
 }
 
+/*
+ * A two-column editorial section: the shared split width and photograph-to-text gap. The
+ * words' column is only as wide as the words (at most the shared text measure), so the
+ * photographs sit close beside them.
+ */
 .pg-education #in-the-room .v22-feature {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 43%) minmax(0, 57%);
+  grid-template-columns: fit-content(var(--measure)) minmax(0, 1fr);
+  gap: var(--split-gap);
   align-items: center;
   min-height: 392px;
   isolation: isolate;
@@ -1121,7 +1175,7 @@ html.js .pg-education #what-we-explore .v20-detail {
   position: relative;
   z-index: 2;
   padding: 28px 0;
-  max-width: 490px;
+  max-width: var(--measure);
 }
 
 .pg-education #in-the-room .the-room-title {
@@ -1145,7 +1199,7 @@ html.js .pg-education #what-we-explore .v20-detail {
 .pg-education #in-the-room .v22-stages {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.6vw, 25px);
+  gap: clamp(20px, 1.6vw, 25px);
   flex-wrap: wrap;
 }
 
@@ -1281,8 +1335,8 @@ html:not(.js) .pg-education #in-the-room .v22-description {
   margin-right: -35px;
   overflow: hidden;
   isolation: isolate;
-  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 83%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 83%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 17%, #000 84%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 17%, #000 84%, transparent);
 }
 
 .pg-education #in-the-room .v22-visual::after {
@@ -1352,7 +1406,7 @@ html:not(.js) .pg-education #in-the-room .v22-description {
 
 @media (max-width: 900px) {
   .pg-education #in-the-room .v22-feature {
-    grid-template-columns: minmax(0, 47%) minmax(0, 53%);
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   }
 
   .pg-education #in-the-room .v22-visual {
@@ -1361,7 +1415,7 @@ html:not(.js) .pg-education #in-the-room .v22-description {
   }
 
   .pg-education #in-the-room .v22-stages {
-    gap: 19px;
+    gap: 22px;
   }
 }
 
@@ -1611,17 +1665,27 @@ html:not(.js) .pg-education #in-the-room .v22-description {
   color: #555;
 }
 
-/* The timeline: a gold line with an arrowhead, four stops, a dot on each. */
+/*
+ * The timeline: a gold line, four stops with a dot on each, an arrowhead after the last.
+ * The line runs the full width of the screen and fades in and out at its ends (Dr. Joy,
+ * December 5: the timeline is one of the pieces that earns the full width); the stops and
+ * the arrowhead sit in the centred container.
+ */
 .pg-education .t36-rail {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0 34px;
   margin-top: 30px;
   padding-top: 30px;
 }
 
+.pg-education .t36-stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 34px;
+}
+
 .pg-education .t36-line {
+  --t36-side: max(var(--gutter), calc((100% - var(--content)) / 2));
   position: absolute;
   left: 0;
   right: 0;
@@ -1629,6 +1693,8 @@ html:not(.js) .pg-education #in-the-room .v22-description {
   height: 1px;
   background: #e4dfd3;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--t36-side), #000 calc(100% - var(--t36-side)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--t36-side), #000 calc(100% - var(--t36-side)), transparent);
 }
 
 .pg-education .t36-line i {
@@ -1639,11 +1705,11 @@ html:not(.js) .pg-education #in-the-room .v22-description {
   transform-origin: left;
 }
 
-.pg-education .t36-rail::after {
+.pg-education .t36-stops::after {
   content: "";
   position: absolute;
   right: -2px;
-  top: 4px;
+  top: -26px;
   width: 8px;
   height: 8px;
   border-top: 1px solid #a38b60;
@@ -1675,13 +1741,16 @@ html.js .pg-education .t36-rail:not(.go) .t36-dot,
 
 @media (max-width: 900px) {
   .pg-education .t36-rail {
-    grid-template-columns: 1fr 1fr;
-    gap: 34px 26px;
     padding-top: 0;
   }
 
+  .pg-education .t36-stops {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 26px;
+  }
+
   .pg-education .t36-line,
-  .pg-education .t36-rail::after {
+  .pg-education .t36-stops::after {
     display: none;
   }
 
@@ -1714,7 +1783,7 @@ html.js .pg-education .t36-rail:not(.go) .t36-dot,
 }
 
 @media (max-width: 560px) {
-  .pg-education .t36-rail {
+  .pg-education .t36-stops {
     grid-template-columns: 1fr;
   }
 }
@@ -1845,7 +1914,8 @@ html.js .pg-education .t36-rail:not(.go) .t36-dot,
   padding: 20px 0 44px;
 }
 
-.pg-education .gallery .dj-wrap {
+/* The mosaic's own band: the full width of the screen (Dr. Joy, December 5). */
+.pg-education .mz-band {
   position: relative;
 }
 
@@ -1870,14 +1940,18 @@ html.js .pg-education .t36-rail:not(.go) .t36-dot,
   margin: 0;
 }
 
-/* Ten columns, each set a little higher or lower, faded at top and bottom. */
+/* Ten columns, each set a little higher or lower, faded at top and bottom and, edge to edge, at both sides. */
 .pg-education .mz {
   display: flex;
   align-items: flex-start;
   padding: 26px 0 40px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
   gap: 11px;
 }
 
@@ -1922,16 +1996,23 @@ html.js .pg-education .t36-rail:not(.go) .t36-dot,
   transform: scale(1.07);
 }
 
-/* Pause sits in the space under the last column; it shows only where the columns move. */
+/* Pause sits under the mosaic at the right edge of the content area; it shows only where the columns move. */
 .pg-education .mz-pause {
   display: none;
-  right: var(--gutter);
+  right: max(var(--gutter), calc((100% - var(--content)) / 2));
   bottom: 10px;
 }
 
 @media (max-width: 900px) {
+  /* Smaller screens: the mosaic wraps inside the gutters, faded at top and bottom only. */
+  .pg-education .mz-band {
+    padding-inline: var(--gutter);
+  }
+
   .pg-education .mz {
     flex-wrap: wrap;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%);
   }
 
   .pg-education .mz-col {
@@ -2424,16 +2505,24 @@ html.js .pg-education .t36-rail:not(.go) .t36-dot,
   cursor: default;
 }
 
-/* The row of videos: portrait frames, every other one set a little lower. */
+/*
+ * The row of videos: portrait frames, every other one set a little lower. The row runs the
+ * full width of the screen (Dr. Joy, December 5): at rest its first video lines up with the
+ * content above, the others run on to the right edge, and both ends fade softly.
+ */
 .pg-education #voices .p13-carousel {
+  --p13-side: max(var(--gutter), calc((100% - var(--content)) / 2));
   display: flex;
   align-items: flex-start;
   gap: 18px;
   overflow-x: auto;
-  margin: 0 auto;
-  padding: 8px 2px 12px;
+  margin: 0;
+  padding: 8px var(--p13-side) 12px;
+  scroll-padding-inline: var(--p13-side);
   scrollbar-width: thin;
   scrollbar-color: #c8bda9 transparent;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 
 .pg-education #voices .p12-video {

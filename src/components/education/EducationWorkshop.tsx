@@ -8,7 +8,7 @@ import Image from "next/image";
 export function EducationWorkshop() {
   return (
     <section className="the-room v22-workshop" id="in-the-room">
-      <div className="dj-wrap">
+      <div className="dj-wrap dj-wrap--split">
         <div className="v22-feature">
           <div className="v22-copy">
             <span className="dj-label">Inside a P3 workshop</span>
