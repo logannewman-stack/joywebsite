@@ -58,12 +58,15 @@
      to edge; what they hold uses these widths.
        --content        the main container (1,200 to 1,280 asked)
        --content-split  two-column editorial sections, photograph beside text
+                        (1,100 to 1,200 asked). Both are 1,200, the width
+                        the two ranges share, so every section starts on the
+                        same left edge and the pages read as one column.
        --measure        one column of text beside something else (480 to 580)
        --measure-read   long-form reading (650 to 750)
        --split-gap      the space between a photograph and its text */
   --gutter: clamp(24px, 5.2vw, 80px);
-  --content: 1240px;
-  --content-split: 1160px;
+  --content: 1200px;
+  --content-split: 1200px;
   --measure: 540px;
   --measure-read: 700px;
   --split-gap: clamp(40px, 5.6vw, 88px);
