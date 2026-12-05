@@ -1,10 +1,12 @@
 import Image from "next/image";
+import { zoomed } from "@/lib/image-sizes";
 
 /** The black opening band: the page's one H1 and the feathered portrait. */
 export function InsightsHero() {
   return (
     <section aria-labelledby="insights-title" className="is-hero">
-      <div className="dj-wrap is-hero-grid">
+      {/* A photograph beside its text: the narrower split column, so the pair reads as one composition. */}
+      <div className="dj-wrap dj-wrap--split is-hero-grid">
         <div className="is-hero-copy reveal">
           <span className="dj-label dj-label--on-dark">05 / Insights</span>
           <h1 id="insights-title">Contributing to the conversation. Advancing the profession.</h1>
@@ -24,7 +26,7 @@ export function InsightsHero() {
             width={950}
             height={1424}
             quality={90}
-            sizes="(max-width: 860px) calc(100vw - 48px), 28vw"
+            sizes={zoomed(360, "(max-width: 860px) calc(100vw - 48px)")}
             loading="eager"
             fetchPriority="high"
           />

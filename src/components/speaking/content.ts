@@ -1,7 +1,8 @@
 /**
  * The repeated content of the Speaking page: the seven featured courses, the
- * two ribbons of stages and organizations, and the wave lines of the
- * "Your program should be, too." band. Wording is Dr. Joy's approved copy.
+ * speaker reel, the meeting planner resources, the two ribbons of stages and
+ * organizations, and the wave lines of the "Your program should be, too."
+ * band. Wording is Dr. Joy's approved copy.
  */
 
 export type Course = {
@@ -47,6 +48,85 @@ export const courses: Course[] = [
     description: "Infection control principles, clinical safety, and effective protocols for dental teams.",
     pdf: null,
   },
+];
+
+/**
+ * The speaker reel for "Watch Dr. Joy in action". While it is null the section
+ * keeps its stage photograph and the play button opens the placeholder note.
+ * When the edit is ready, put the files in /public/media/speaking/ and fill
+ * this in; the play button then opens the player:
+ *
+ *   export const speakerReel: SpeakerReel | null = {
+ *     src: "/media/speaking/speaker-reel.mp4",
+ *     poster: "/media/speaking/speaker-reel-poster.jpg",
+ *     captions: "/media/speaking/speaker-reel.en.vtt",
+ *     duration: "1:45",
+ *   };
+ */
+export type SpeakerReel = {
+  /** The video (MP4, H.264 and AAC, for every browser). */
+  src: string;
+  /** The still shown before it plays (JPG, 16:9). */
+  poster: string;
+  /** English captions (WebVTT). */
+  captions: string;
+  /** Running time, as shown beside "Watch speaker reel", e.g. "1:45". */
+  duration: string;
+};
+
+export const speakerReel: SpeakerReel | null = null;
+
+/** A file a meeting planner can take straight from the page. */
+export type ResourceFile = {
+  /** Its address under /public, e.g. "/media/speaking/resources/dr-joy-biography.pdf". */
+  href: string;
+  /** Shown beside the link: "PDF", "ZIP", "DOCX", "JPG". */
+  type: string;
+  /** Shown beside the link, e.g. "240 KB" or "18 MB". */
+  size: string;
+  /** In a group of files: this file's own name. */
+  label?: string;
+};
+
+/** The course and keynote outlines in /public/pdfs (one page each), in the order the page shows them. */
+const courseOutlines: ResourceFile[] = [
+  { label: "GLP-1s in Your Chair", href: "/pdfs/glp-1s-in-your-chair.pdf", type: "PDF", size: "233 KB" },
+  { label: "Right Instrument, Right Place, Right Patient", href: "/pdfs/right-instrument-right-place-right-patient.pdf", type: "PDF", size: "265 KB" },
+  { label: "Staging, Grading & Getting to Yes", href: "/pdfs/staging-grading-getting-to-yes.pdf", type: "PDF", size: "266 KB" },
+  { label: "The Biofilm Breakthrough", href: "/pdfs/the-biofilm-breakthrough.pdf", type: "PDF", size: "261 KB" },
+  { label: "Sensitive Teeth, Sensible Solutions", href: "/pdfs/sensitive-teeth-sensible-solutions.pdf", type: "PDF", size: "229 KB" },
+  { label: "AI in the Hygiene Chair", href: "/pdfs/ai-in-the-hygiene-chair.pdf", type: "PDF", size: "254 KB" },
+  { label: "The Business of Hygiene", href: "/pdfs/the-business-of-hygiene.pdf", type: "PDF", size: "220 KB" },
+  { label: "Caregiver. Strategist. Owner.", href: "/pdfs/caregiver-strategist-owner.pdf", type: "PDF", size: "247 KB" },
+  { label: "The Power of the Hygiene Hour", href: "/pdfs/the-power-of-the-hygiene-hour.pdf", type: "PDF", size: "247 KB" },
+  { label: "Boundaries, Burnout, and Breakthrough", href: "/pdfs/boundaries-burnout-and-breakthrough.pdf", type: "PDF", size: "361 KB" },
+];
+
+/**
+ * Meeting Planner Resources, in the order the page lists them.
+ *
+ * An item with a `file` (or `files`) shows a download link with its type and
+ * size. An item without one says it is sent on request, and is named in the
+ * message of the "Request speaker resources" button. When Dr. Joy supplies a
+ * file, put it in /public/media/speaking/resources/ and add one line, e.g.
+ *
+ *   { title: "Professional biography", file: { href: "/media/speaking/resources/dr-joy-biography.pdf", type: "PDF", size: "120 KB" } },
+ */
+export type PlannerResource = {
+  title: string;
+  file?: ResourceFile;
+  /** Several files under one title (the course descriptions). */
+  files?: ResourceFile[];
+};
+
+export const plannerResources: PlannerResource[] = [
+  { title: "Professional biography" },
+  { title: "Headshots" },
+  { title: "Speaker introduction" },
+  { title: "Course descriptions", files: courseOutlines },
+  { title: "AV requirements" },
+  { title: "Room setup information" },
+  { title: "Speaker packet" },
 ];
 
 /** Where Dr. Joy has spoken: the upper ribbon and the lower ribbon. */

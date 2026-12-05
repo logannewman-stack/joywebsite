@@ -76,10 +76,11 @@
   overflow: hidden;
 }
 
+/* A photograph beside its text (.dj-wrap--split): the shared photo-to-text gap. */
 .pg-insights .is-hero-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: clamp(24px, 7vw, 100px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: var(--split-gap);
   align-items: center;
 }
 
@@ -89,7 +90,7 @@
 }
 
 .pg-insights .is-hero-copy > p {
-  max-width: 520px;
+  max-width: var(--measure);
   font-size: var(--fs-lead);
   line-height: var(--lh-body);
   color: #d2d2d2;
@@ -102,12 +103,13 @@
   margin-top: var(--space-6);
 }
 
-/* The photograph dissolves into the black on all four edges. */
+/* The photograph dissolves into the black on all four edges, and an oval
+   around Dr. Joy rounds the corners off, so no rectangle is left to see. */
 .pg-insights .ins-hero-photo {
   position: relative;
   justify-self: end;
   width: 100%;
-  max-width: 340px;
+  max-width: 360px;
   height: 590px;
   min-width: 0;
   isolation: isolate;
@@ -120,12 +122,14 @@
   object-position: 50% 36%;
   filter: grayscale(1) contrast(1.03) brightness(0.96);
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 24%, #000 77%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 17%, #000 76%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 78% 64% at 56% 50%, #000 58%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, #000 24%, #000 77%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 17%, #000 76%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%),
+    radial-gradient(ellipse 78% 64% at 56% 50%, #000 58%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -502,6 +506,39 @@
   color: #a9a9a9;
 }
 
+/* An article or chapter with a link (content.ts): the link fills its row or
+   card, so the whole item answers a click; its label is the white small caps. */
+.pg-insights :is(.is-work--linked, .ins-book-card--linked) {
+  position: relative;
+}
+
+.pg-insights :is(.is-work-go, .ins-book-go) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--fw-label);
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.pg-insights :is(.is-work-go, .ins-book-go)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pg-insights :is(.is-work-go, .ins-book-go) > span[aria-hidden] {
+  transition: transform var(--dur-fast);
+}
+
+.pg-insights :is(.is-work--linked, .ins-book-card--linked):hover :is(.is-work-go, .ins-book-go) > span[aria-hidden] {
+  transform: translate(3px, -3px);
+}
+
+.pg-insights :is(.is-work-go, .ins-book-go):focus-visible {
+  outline-color: #fff;
+}
+
 /* ---- Podcasts ---------------------------------------------------------- */
 .pg-insights .is-podcast {
   background: var(--paper);
@@ -519,46 +556,111 @@
   color: var(--muted);
 }
 
-/* The portrait and the player panel. */
-.pg-insights .ins-listen-layout {
+/* The featured episode: the recording across the content column, its details
+   in a slim column beside it that starts and ends with the frame. */
+.pg-insights .ins-feature {
   display: grid;
-  grid-template-columns: 30% minmax(0, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-6);
   margin-top: var(--space-6);
 }
 
-.pg-insights .ins-listen-image {
-  position: relative;
-  min-height: 435px;
-  overflow: hidden;
-  background: #ddd;
+.pg-insights .ins-stage {
+  min-width: 0;
 }
 
-.pg-insights .ins-listen-image img {
+.pg-insights .ins-video-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+
+.pg-insights .ins-video-shell iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 37%;
-  filter: grayscale(1) contrast(1.06);
+  border: 0;
 }
 
-.pg-insights .ins-corner-label {
+/* The cover frame: the episode's own opening image, with the play button. */
+.pg-insights .ins-poster {
   position: absolute;
-  inset: auto 0 0;
-  padding: 15px 20px;
-  background: rgba(0, 0, 0, 0.78);
-  font-size: var(--fs-label);
-  line-height: 1.4;
-  letter-spacing: 0.16em;
-  color: #e5ded3;
+  inset: 0;
+  color: #fff;
 }
 
-.pg-insights .ins-listen-panel {
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--line);
-  background: #f9f9f8;
+.pg-insights .ins-poster[hidden] {
+  display: none;
+}
+
+.pg-insights .ins-poster img {
+  object-fit: cover;
+}
+
+/* A light veil so the button reads; it lifts on hover. */
+.pg-insights .ins-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(315deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 38%);
+  transition: opacity var(--dur-fast);
+}
+
+.pg-insights .ins-poster:focus-visible {
+  outline-offset: 4px;
+}
+
+/* The play button: the same ring as Speaking's "Watch Dr. Joy in action".
+   It sits in the frame's quiet lower corner, clear of the title lettering. */
+.pg-insights .ins-poster-play {
+  position: absolute;
+  z-index: 1;
+  right: clamp(12px, 3.4%, 36px);
+  bottom: clamp(12px, 5.6%, 36px);
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 9.2%, 80px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.46);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    transform var(--dur-fast),
+    background var(--dur-fast);
+}
+
+.pg-insights .ins-poster-play::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+}
+
+.pg-insights .ins-poster-play svg {
+  width: 30%;
+  height: 30%;
+  margin-left: 6%;
+  fill: currentColor;
+}
+
+.pg-insights .ins-poster:hover .ins-poster-play {
+  transform: scale(1.05);
+  background: rgba(11, 11, 11, 0.7);
+}
+
+/* The slim column: a rule level with the top of the frame, the button level with its foot. */
+.pg-insights .ins-episode {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ink);
 }
 
 .pg-insights .ins-listen-head {
@@ -572,11 +674,11 @@
   color: var(--gold);
 }
 
-.pg-insights .ins-listen-panel h3 {
+.pg-insights .ins-episode h3 {
   margin: var(--space-3) 0 6px;
 }
 
-.pg-insights .ins-listen-panel > p {
+.pg-insights .ins-episode-intro > p {
   font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--muted);
@@ -587,7 +689,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-block: var(--space-3);
+  margin-block: var(--space-3) 0;
 }
 
 .pg-insights .ins-wave {
@@ -690,54 +792,84 @@
   border-left: 8px solid currentColor;
 }
 
-.pg-insights .ins-video-shell {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin: var(--space-2) 0 var(--space-3);
-  border: 1px solid #5b5b5b;
-  background: #000;
-}
-
-.pg-insights .ins-video-shell iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
+/* The episode itself, at the foot of the column. */
+.pg-insights .ins-episode-detail {
+  margin-top: auto;
+  padding-top: var(--space-4);
 }
 
 .pg-insights .ins-now {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px var(--space-2);
+  flex-direction: column;
+  gap: 4px;
   line-height: 1.4;
-  color: var(--ins-gold-ink);
 }
 
 .pg-insights .ins-now span {
   font-size: var(--fs-label);
+  font-weight: var(--fw-label);
   letter-spacing: 0.15em;
   color: var(--ins-gold-ink);
 }
 
 .pg-insights .ins-now strong {
-  font-size: var(--fs-small);
+  font-size: min(21px, var(--fs-h3));
+  font-weight: var(--fw-title);
+  line-height: 1.2;
+  letter-spacing: var(--ls-h3);
 }
 
-.pg-insights .ins-now small {
-  font-size: var(--fs-small);
+.pg-insights .ins-facts {
+  margin: var(--space-3) 0 0;
+}
+
+.pg-insights .ins-facts > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
+  padding-block: 7px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.pg-insights .ins-facts dt {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-/* Podcast appearances. */
+.pg-insights .ins-facts dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.pg-insights .ins-play {
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.pg-insights .ins-play svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+/* Without scripts the frame is a link to the recording, and this button has nothing to do. */
+html:not(.js) .pg-insights .ins-play {
+  display: none;
+}
+
+/* Podcast appearances: the same open, ruled style as the column above. */
 .pg-insights .ins-episode-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: var(--space-5);
-  margin: var(--space-7) 0 var(--space-4);
+  margin: var(--space-7) 0 var(--space-3);
 }
 
 .pg-insights .ins-episode-heading p {
@@ -748,17 +880,25 @@
 
 .pg-insights .ins-podcast-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.pg-insights .ins-podcast-grid article {
+.pg-insights .ins-podcast-grid li {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 235px;
-  padding: var(--space-5);
-  border: 1px solid var(--line);
+  min-height: 196px;
+  padding: var(--space-4) 0 var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+/* The episode playing above carries the column's black rule. */
+.pg-insights .ins-podcast-grid .ins-playable {
+  border-top-color: var(--ink);
 }
 
 .pg-insights .ins-tag {
@@ -771,7 +911,7 @@
 }
 
 .pg-insights .ins-podcast-grid h3 {
-  margin: var(--space-4) 0 var(--space-1);
+  margin: var(--space-3) 0 var(--space-1);
 }
 
 .pg-insights .ins-podcast-grid p {
@@ -779,11 +919,11 @@
   color: var(--muted);
 }
 
-/* The link slot at the foot of each card: a real link where there is one,
+/* The link slot at the foot of each item: a real link where there is one,
    a quiet sentence in gold where the link is still to come. */
 .pg-insights .ins-podcast-grid :is(small, .dj-link) {
   margin-top: auto;
-  padding-top: var(--space-4);
+  padding-top: var(--space-3);
 }
 
 .pg-insights .ins-podcast-grid small {
@@ -793,9 +933,37 @@
 }
 
 .pg-insights .ins-pod-foot {
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
   font-size: var(--fs-small);
   color: var(--muted);
+}
+
+/* Narrower screens: the recording takes the full width and its details sit beneath it. */
+@media (max-width: 1100px) {
+  .pg-insights .ins-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .pg-insights .ins-episode {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .pg-insights .ins-episode-detail {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .pg-insights .ins-episode {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
 }
 
 /* ---- Newsletter (marble) --------------------------------------------- */
@@ -935,17 +1103,6 @@
     margin-top: var(--space-5);
   }
 
-  .pg-insights .ins-listen-layout {
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
-
-  .pg-insights .ins-listen-image {
-    min-height: 320px;
-  }
-
-  .pg-insights .ins-listen-panel {
-    padding: 20px;
-  }
 }
 
 @media (max-width: 720px) {
@@ -956,10 +1113,12 @@
   .pg-insights .ins-hero-photo img {
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 15%, #000 78%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, #000 15%, #000 78%, transparent 100%),
+      radial-gradient(ellipse 80% 66% at 54% 50%, #000 60%, transparent 100%);
     mask-image:
       linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 15%, #000 78%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, #000 15%, #000 78%, transparent 100%),
+      radial-gradient(ellipse 80% 66% at 54% 50%, #000 60%, transparent 100%);
   }
 
   .pg-insights .ins-book-head {
@@ -999,8 +1158,7 @@
   }
 
   .pg-insights .is-post-grid,
-  .pg-insights .ins-podcast-grid,
-  .pg-insights .ins-listen-layout {
+  .pg-insights .ins-podcast-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1015,10 +1173,6 @@
 
   .pg-insights .is-work-link {
     grid-column: 2;
-  }
-
-  .pg-insights .ins-listen-image {
-    max-height: 370px;
   }
 
   .pg-insights .ins-episode-heading {
@@ -1060,5 +1214,10 @@
   .pg-insights .is-post:hover,
   .pg-insights .ins-book-card:hover {
     translate: none;
+  }
+
+  .pg-insights :is(.is-work--linked, .ins-book-card--linked):hover :is(.is-work-go, .ins-book-go) > span[aria-hidden],
+  .pg-insights .ins-poster:hover .ins-poster-play {
+    transform: none;
   }
 }

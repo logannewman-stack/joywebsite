@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { zoomed } from "@/lib/image-sizes";
 
-/** The black opening band: the headline and two ways in, with Dr. Joy on stage at the right. */
+/**
+ * The black opening band: the headline, two ways in and a link for meeting
+ * planners, with Dr. Joy on stage at the right.
+ */
 export function Hero() {
   return (
     <section className="hero" id="speaking-top">
@@ -30,6 +33,10 @@ export function Hero() {
               Submit a speaking inquiry <span aria-hidden="true">↗</span>
             </button>
           </div>
+          {/* Meeting planners' early path: straight down to the resources, which stay in their own section below. */}
+          <Link className="dj-link hero-planner-link" href="#planner">
+            Meeting Planner Resources <span aria-hidden="true">↓</span>
+          </Link>
         </div>
         {/* First screen: loaded eagerly. The photo is sized by its height (815 / 720 / 580 / 570px). */}
         <Image
