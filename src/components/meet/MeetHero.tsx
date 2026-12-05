@@ -1,10 +1,15 @@
 import Image from "next/image";
+import { zoomed } from "@/lib/image-sizes";
 
-/** 01 / Meet Dr. Joy: the opening statement beside the staircase portrait and its gold arch. */
+/**
+ * 01 / Meet Dr. Joy: the opening statement beside the staircase portrait and its gold arch.
+ * The portrait fades softly into the page on both sides (Dr. Joy, December 5); the arch is
+ * drawn over the fade, outside the photograph's mask, so it stays crisp.
+ */
 export function MeetHero() {
   return (
     <section aria-labelledby="meet-hero-title" className="hero">
-      <div className="dj-wrap">
+      <div className="dj-wrap dj-wrap--split">
         <div className="hero-grid">
           <div className="hero-copy">
             <span className="dj-label">01 / Meet Dr. Joy</span>
@@ -30,7 +35,7 @@ export function MeetHero() {
               width={1366}
               height={2048}
               quality={90}
-              sizes="(max-width: 620px) calc(100vw - 48px), 41vw"
+              sizes={zoomed(520, "(max-width: 620px) calc(100vw - 48px), (max-width: 1280px) 41vw")}
               loading="eager"
               fetchPriority="high"
             />

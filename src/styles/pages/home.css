@@ -96,6 +96,12 @@
   gap: var(--space-2);
 }
 
+/*
+ * The portrait fades into the black on its left, under the words, and on its right, where
+ * it now stops inside the centred content area (Dr. Joy, December 5): the right fade runs
+ * through the gutter and ends at the edge of the content column, so the photograph never
+ * stops on a hard vertical edge, whatever the screen width.
+ */
 .pg-home .hero-visual {
   position: absolute;
   top: 0;
@@ -104,8 +110,24 @@
   width: 56%;
   overflow: hidden;
   isolation: isolate;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #0006 14%, #000 34%);
-  mask-image: linear-gradient(to right, transparent 0%, #0006 14%, #000 34%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #0006 14%,
+    #000 34%,
+    #000 calc(100% - 1.7 * var(--gutter)),
+    rgb(0 0 0 / 0.55) calc(100% - 0.85 * var(--gutter)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #0006 14%,
+    #000 34%,
+    #000 calc(100% - 1.7 * var(--gutter)),
+    rgb(0 0 0 / 0.55) calc(100% - 0.85 * var(--gutter)),
+    transparent 100%
+  );
 }
 
 .pg-home .hero-visual img {
@@ -1197,8 +1219,9 @@ html:not(.js) .pg-home .work-progress {
   margin: 18px 0;
 }
 
+/* The shared text column, so the sentence breaks into two even lines instead of leaving a word alone. */
 .pg-home .closing p {
-  max-width: 600px;
+  max-width: var(--measure);
   color: #d2d2d2;
 }
 

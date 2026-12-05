@@ -5,7 +5,7 @@ import { zoomed } from "@/lib/image-sizes";
 export function MeetBeyond() {
   return (
     <section className="section beyond" id="beyond">
-      <div className="dj-wrap beyond-grid">
+      <div className="dj-wrap dj-wrap--split beyond-grid">
         <div className="beyond-copy">
           <span className="dj-label">03 / A wider perspective</span>
           <h2>Beyond the operatory.</h2>
@@ -25,7 +25,7 @@ export function MeetBeyond() {
             width={1122}
             height={1402}
             quality={90}
-            sizes={zoomed(260, "(max-width: 620px) 205px")}
+            sizes={zoomed(290, "(max-width: 620px) 205px, (max-width: 1115px) 26vw")}
           />
         </div>
       </div>
