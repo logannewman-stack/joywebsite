@@ -1,20 +1,37 @@
 "use client";
 
-import { useBehaviour, type Init } from "@/lib/behaviour";
+import { useBehaviour, type Init, type Scope } from "@/lib/behaviour";
 import { initDialogs } from "./behaviour/dialogs";
 import { initExplorers } from "./behaviour/explorers";
 import { initMotion } from "./behaviour/motion";
 
 /**
+ * The hero's "Meeting Planner Resources" link moves through the router (so Back
+ * keeps working), which scrolls to the section but leaves keyboard focus in the
+ * hero. Focus follows to the section's heading, so the next Tab is in the resources.
+ */
+function followToPlanner(root: HTMLElement, scope: Scope) {
+  const heading = root.querySelector<HTMLElement>("#planner-title");
+  if (!heading) return;
+  scope.on(root.querySelector(".hero-planner-link"), "click", () => {
+    heading.tabIndex = -1;
+    scope.timeout(() => heading.focus({ preventScroll: true }), 0);
+  });
+  scope.add(() => heading.removeAttribute("tabindex"));
+}
+
+/**
  * Everything on the Speaking page that responds: the entrances, the outcomes
  * diagram and the course explorer (and how both follow the scroll), the line
- * across the delivery formats, the two ribbons, the wave, and the two dialogs.
+ * across the delivery formats, the two ribbons, the wave, the two dialogs,
+ * and the hero link that takes meeting planners to their resources.
  * A port of the scripts in Dr. Joy's approved design, without its review bar.
  */
 const init: Init = (root, scope) => {
   const follow = initExplorers(root, scope);
   const formats = initMotion(root, scope);
   initDialogs(root, scope);
+  followToPlanner(root, scope);
   // One pass per frame while scrolling or resizing, and one now.
   scope.onScroll(() => {
     follow();

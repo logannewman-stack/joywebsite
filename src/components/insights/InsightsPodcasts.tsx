@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { zoomed } from "@/lib/image-sizes";
+import { featuredEpisode as episode, podcastAppearances } from "./content";
 
 /** The 26 bars of the panel's waveform, as designed. */
 const WAVE_BARS = Array.from({ length: 26 }, (_, index) => index);
@@ -16,7 +18,25 @@ function WaveToggle() {
   );
 }
 
-/** Podcast conversations: the featured recording beside Dr. Joy's portrait, then six appearances. */
+/** The play triangle, drawn so it looks the same on every device. */
+function PlayIcon() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20">
+      <path d="M5 2.5v15l13-7.5z" />
+    </svg>
+  );
+}
+
+/**
+ * Podcast conversations.
+ *
+ * The featured episode is the section's centrepiece: the recording across the
+ * content column with its details in a slim column beside it (beneath it on
+ * smaller screens). Until the visitor presses play it shows the episode's own
+ * cover frame; pressing play puts the player in its place (InsightsBehaviour).
+ * Without scripts the cover frame links to the recording. The six appearances
+ * follow in the same ruled, open style. All of it comes from content.ts.
+ */
 export function InsightsPodcasts() {
   return (
     <section className="is-section is-podcast" id="podcasts">
@@ -34,96 +54,100 @@ export function InsightsPodcasts() {
             A selection of podcast conversations on clinical care, education, professional growth, and the business of dental hygiene.
           </p>
         </div>
-        <div className="ins-listen-layout">
-          <div className="ins-listen-image img-reveal">
-            <Image
-              alt="Dr. Joy Void-Holmes, DHSc, RDH, in a reflective portrait"
-              src="/media/insights/podcast-dr-joy-portrait.jpg"
-              width={680}
-              height={1020}
-              quality={90}
-              sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 860px) 240px, 30vw"
-            />
-            <span className="ins-corner-label">DR. JOY / IN CONVERSATION</span>
+
+        <div className="ins-feature" id="featured-episode">
+          {/* The recording wipes in from the top, as the portrait it replaces did. */}
+          <div className="ins-stage img-reveal">
+            <div className="ins-video-shell" data-player={episode.embed} data-player-title={episode.playerTitle}>
+              <a className="ins-poster" data-play-episode href={episode.watch} rel="noopener noreferrer" target="_blank">
+                <Image
+                  alt=""
+                  src={episode.poster}
+                  fill
+                  quality={90}
+                  sizes={zoomed(872, "(max-width: 1100px) 100vw")}
+                />
+                <span aria-hidden="true" className="ins-poster-play">
+                  <PlayIcon />
+                </span>
+                <span className="dj-visually-hidden">{`Play episode: ${episode.episode}`}</span>
+              </a>
+            </div>
           </div>
-          <div className="ins-listen-panel reveal">
-            <div className="ins-listen-head">
-              <span className="dj-label">{"Listen & learn"}</span>
-              <span aria-hidden="true" className="ins-episode-icon">
-                ◉
-              </span>
-            </div>
-            <h3>Stay for the conversation.</h3>
-            <p>Select the featured episode below and watch the recording right here.</p>
-            <div className="ins-wave-row">
-              <div aria-hidden="true" className="ins-wave">
-                {WAVE_BARS.map((bar) => (
-                  <i key={bar} />
-                ))}
+
+          <div className="ins-episode reveal">
+            <div className="ins-episode-intro">
+              <div className="ins-listen-head">
+                <span className="dj-label">{"Listen & learn"}</span>
+                <span aria-hidden="true" className="ins-episode-icon">
+                  ◉
+                </span>
               </div>
-              <WaveToggle />
+              <h3>Stay for the conversation.</h3>
+              <p>Select the featured episode below and watch the recording right here.</p>
+              <div className="ins-wave-row">
+                <div aria-hidden="true" className="ins-wave">
+                  {WAVE_BARS.map((bar) => (
+                    <i key={bar} />
+                  ))}
+                </div>
+                <WaveToggle />
+              </div>
             </div>
-            <div className="ins-video-shell">
-              <iframe
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                src="https://www.youtube-nocookie.com/embed/n4wiHVzLPgg"
-                title="Profitable Hygiene with Dr. Joy Void-Holmes and Dr. Glenn Vo"
-              />
-            </div>
-            <div className="ins-now">
-              <span>NOW FEATURED</span>
-              <strong>Profitable Hygiene</strong>
-              <small>Nifty Thrifty Dentists · January 2026 · Playable video episode</small>
+            <div className="ins-episode-detail">
+              <div className="ins-now">
+                <span>NOW FEATURED</span>
+                <strong>{episode.episode}</strong>
+              </div>
+              <dl className="ins-facts">
+                <div>
+                  <dt>Show</dt>
+                  <dd>{episode.show}</dd>
+                </div>
+                <div>
+                  <dt>Date</dt>
+                  <dd>{episode.date}</dd>
+                </div>
+                <div>
+                  <dt>With</dt>
+                  <dd>{episode.with}</dd>
+                </div>
+                <div>
+                  <dt>Format</dt>
+                  <dd>{episode.format}</dd>
+                </div>
+              </dl>
+              {/* Plays the recording in the frame; shown only when scripts run (the frame itself is a link without them). */}
+              <button className="dj-btn dj-btn--dark ins-play" data-play-episode type="button">
+                Play episode
+                <span className="dj-visually-hidden">{`: ${episode.episode}`}</span>
+                <PlayIcon />
+              </button>
             </div>
           </div>
         </div>
+
         <div className="ins-episode-heading reveal">
           <span className="dj-label">Podcast appearances</span>
           <p>Selected conversations across the profession.</p>
         </div>
-        <div className="ins-podcast-grid">
-          <article className="reveal">
-            <span className="ins-tag">JULY 2026</span>
-            <h3>The Dental Handoff</h3>
-            <p>With Dr. Kelly Tanner.</p>
-            <small data-review-note>Episode link not yet available</small>
-          </article>
-          <article className="reveal">
-            <span className="ins-tag">JULY 2026</span>
-            <h3>Tooth or Dare Podcast</h3>
-            <p>Recorded at RDH Under One Roof.</p>
-            <small data-review-note>Episode link not yet available</small>
-          </article>
-          <article className="reveal">
-            <span className="ins-tag">JUNE 2026</span>
-            <h3>Dental Office Rescue Podcast</h3>
-            <p>With Linda Kane.</p>
-            <small data-review-note>Episode link not yet available</small>
-          </article>
-          <article className="reveal">
-            <span className="ins-tag">FEBRUARY 2026</span>
-            <h3>The Dr. Phil Klein Dental Podcast</h3>
-            <p>Viva Learning.</p>
-            <small data-review-note>Episode link not yet available</small>
-          </article>
-          <article className="reveal ins-playable">
-            <span className="ins-tag">JANUARY 2026 · WATCH HERE</span>
-            <h3>Nifty Thrifty Dentists</h3>
-            <p>“Profitable Hygiene,” with Dr. Glenn Vo.</p>
-            <a className="dj-link" href="https://www.youtube.com/watch?v=n4wiHVzLPgg" rel="noopener noreferrer" target="_blank">
-              Open recording <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-          <article className="reveal">
-            <span className="ins-tag">OCTOBER 2025</span>
-            <h3>Brush with Britt Podcast</h3>
-            <p>100th episode.</p>
-            <small data-review-note>Episode link not yet available</small>
-          </article>
-        </div>
+        <ul className="ins-podcast-grid" role="list">
+          {podcastAppearances.map((item) => (
+            <li className={item.featured ? "reveal ins-playable" : "reveal"} key={`${item.show}-${item.date}`}>
+              <span className="ins-tag">{item.featured ? `${item.date} · Watch here` : item.date}</span>
+              <h3>{item.show}</h3>
+              <p>{item.line}</p>
+              {item.href ? (
+                <a className="dj-link" href={item.href} rel="noopener noreferrer" target="_blank">
+                  Open recording
+                  <span className="dj-visually-hidden">{`: ${item.show} (opens in a new tab)`}</span> <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <small data-review-note>Episode link not yet available</small>
+              )}
+            </li>
+          ))}
+        </ul>
         <p className="ins-pod-foot">Explore the featured recording and selected podcast appearances.</p>
       </div>
     </section>

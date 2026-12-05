@@ -45,8 +45,8 @@ function wire(scope: Scope, dialog: HTMLDialogElement) {
  * send fails, it says plainly that nothing was sent and opens an email draft
  * to Dr. Joy's address with the details instead.
  *
- * The reel dialog opens from the play button and holds the placeholder until
- * the video is supplied.
+ * The reel dialog opens from the play button: the player once `speakerReel`
+ * is set in content.ts, the placeholder until then.
  */
 export function initDialogs(root: HTMLElement, scope: Scope) {
   const availability = root.querySelector<HTMLDialogElement>("#sp-availability");
@@ -132,9 +132,20 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
     scope.add(() => setText(message, ""));
   }
 
+  // The reel: the player starts as the dialog opens (the visitor pressed play) and stops when it closes.
   const reel = root.querySelector<HTMLDialogElement>("#sp-reel");
   if (reel) {
     const open = wire(scope, reel);
-    scope.on(root.querySelector("[data-open-reel]"), "click", open);
+    const video = reel.querySelector("video");
+    scope.on(root.querySelector("[data-open-reel]"), "click", () => {
+      open();
+      video?.play().catch(() => {
+        // Refused (or no file yet): the player's own controls are there to start it.
+      });
+    });
+    if (video) {
+      scope.on(reel, "close", () => video.pause());
+      scope.add(() => video.pause());
+    }
   }
 }

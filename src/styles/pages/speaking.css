@@ -120,10 +120,11 @@
 }
 
 /* ---- Hero: the black stage, Dr. Joy in the light at the right ---- */
+/* 680px: the design's 645 plus room for the meeting planners' link under the buttons. */
 .pg-speaking .hero {
   position: relative;
   isolation: isolate;
-  min-height: 645px;
+  min-height: 680px;
   overflow: hidden;
   background: var(--ink);
   color: #fff;
@@ -135,7 +136,8 @@
   position: absolute;
   z-index: 0;
   top: -88px;
-  right: 12px;
+  /* Behind her on every width: it follows the centred column on wide screens. */
+  right: max(12px, calc((100% - var(--content-split)) / 2 - 75px));
   width: 690px;
   height: 730px;
   background: radial-gradient(
@@ -158,12 +160,15 @@
   pointer-events: none;
 }
 
+/* A photograph beside its text: the shared split width (--content-split), so
+   Dr. Joy stands nearer the words and further from the screen's edge. */
 .pg-speaking .hero-grid {
   position: relative;
+  width: min(100% - 2 * var(--gutter), var(--content-split));
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  min-height: 645px;
+  min-height: 680px;
 }
 
 .pg-speaking .hero-text {
@@ -194,6 +199,26 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-5);
+}
+
+/* Meeting planners' early path to the resources further down. */
+.pg-speaking .hero-planner-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 22px;
+  color: #d2d2d2;
+}
+
+.pg-speaking .hero-planner-link:hover {
+  color: #fff;
+}
+
+.pg-speaking .hero-planner-link:hover > span[aria-hidden] {
+  transform: translateY(3px);
+}
+
+.pg-speaking .hero :is(a, button):focus-visible {
+  outline-color: #fff;
 }
 
 /* The photograph is sized by its height and hangs 200px below the band, as designed. */
@@ -279,7 +304,7 @@
 
   /* The words end above her: if they run long, the band grows instead of the buttons covering her face. */
   .pg-speaking .hero-text {
-    padding: 42px 0 350px;
+    padding: 42px 0 374px;
   }
 
   .pg-speaking .hero p {
@@ -316,7 +341,7 @@
 /* The two buttons stack once they no longer fit side by side. */
 @media (max-width: 520px) {
   .pg-speaking .hero-text {
-    padding-bottom: 285px;
+    padding-bottom: 317px;
   }
 
   .pg-speaking .hero-actions {
@@ -327,7 +352,7 @@
 
 @media (max-width: 425px) {
   .pg-speaking .hero-text {
-    padding-bottom: 255px;
+    padding-bottom: 287px;
   }
 
   .pg-speaking .hero-photo {
@@ -1544,22 +1569,13 @@
   }
 }
 
-/* ---- Planner: two ways to start ---- */
+/* ---- Planner: the resources, then the availability form ---- */
 .pg-speaking .planner {
   padding-block: var(--section-y);
   background: var(--paper);
 }
 
-.pg-speaking .planner-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
-}
-
 .pg-speaking .planner-panel {
-  display: flex;
-  flex-direction: column;
-  min-height: 210px;
   padding: var(--space-5);
   border: 1px solid var(--gold);
   background: var(--paper);
@@ -1571,23 +1587,241 @@
 
 .pg-speaking .planner-panel p {
   max-width: 480px;
-  margin-bottom: 22px;
   color: var(--muted);
   font-size: var(--fs-small);
 }
 
-.pg-speaking .planner-panel .dj-btn {
-  align-self: start;
-  margin-top: auto;
+/* Meeting Planner Resources: what it is and the one request on the left, the list on the right. */
+.pg-speaking .planner-kit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* It stays in view while an opened list scrolls past, as Insights' Published Work does. */
+.pg-speaking .planner-kit-intro {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+}
+
+.pg-speaking .planner-kit-intro p {
+  margin-bottom: 22px;
+}
+
+.pg-speaking .planner-kit-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.pg-speaking .kit-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.pg-speaking .kit-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 56px;
+  padding-block: 10px;
+}
+
+.pg-speaking .kit-index {
+  color: var(--sp-gold-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: var(--ls-label);
+}
+
+.pg-speaking .kit-title {
+  font-weight: var(--fw-strong);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+/* The right-hand column: small capitals, as the page's text links. */
+.pg-speaking :is(.kit-on-request, .kit-download, .kit-count) {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pg-speaking .kit-on-request {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pg-speaking :is(.kit-download, .kit-file) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* A download keeps a 44px tall touch area without changing the row. */
+.pg-speaking .kit-download::after {
+  content: "";
+  position: absolute;
+  inset: -13px -6px;
+}
+
+.pg-speaking .kit-meta {
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.pg-speaking .kit-arrow {
+  transition: transform var(--dur-fast);
+}
+
+.pg-speaking :is(.kit-download, .kit-file):hover .kit-arrow {
+  transform: translateY(3px);
+}
+
+/* A group of files (the course descriptions): the row opens to list them. */
+.pg-speaking .kit-group > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.pg-speaking .kit-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pg-speaking .kit-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-speaking .kit-chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast);
+}
+
+.pg-speaking .kit-group[open] .kit-chevron {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.pg-speaking .kit-files {
+  margin: 0 0 var(--space-3);
+  padding: 0 0 0 calc(34px + var(--space-3));
+  list-style: none;
+}
+
+.pg-speaking .kit-files li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.pg-speaking .kit-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  width: 100%;
+  min-height: 44px;
+  padding-block: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+.pg-speaking .kit-file .kit-meta {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pg-speaking .kit-file:hover .kit-file-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Planning an Event?: one line across, its button at the end. */
+.pg-speaking .planner-event {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.pg-speaking .planner-event .dj-btn {
+  flex: none;
+}
+
+@media (max-width: 980px) {
+  .pg-speaking .planner-kit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .pg-speaking .planner-kit-intro {
+    position: static;
+  }
 }
 
 @media (max-width: 720px) {
-  .pg-speaking .planner-grid {
-    grid-template-columns: 1fr;
-  }
-
   .pg-speaking .planner-panel {
     padding: 22px;
+  }
+
+  .pg-speaking .planner-event {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .pg-speaking .planner-event p {
+    margin-bottom: 4px;
+  }
+
+  .pg-speaking .kit-row {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: var(--space-2);
+  }
+
+  .pg-speaking .kit-files {
+    padding-left: calc(26px + var(--space-2));
+  }
+}
+
+/* A phone: the download or note goes under its title. */
+@media (max-width: 480px) {
+  .pg-speaking .kit-row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .pg-speaking :is(.kit-on-request, .kit-download, .kit-count) {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .pg-speaking .kit-file {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+
+  .pg-speaking .kit-file .kit-meta {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .pg-speaking .kit-file .kit-arrow {
+    grid-row: 1 / span 2;
+    grid-column: 2;
   }
 }
 
@@ -1639,6 +1873,28 @@ html:has(.pg-speaking .modal[open]) {
   overscroll-behavior: contain;
   background: #fff;
   box-shadow: 0 20px 100px rgba(0, 0, 0, 0.47);
+}
+
+/* The speaker reel's player: a wider sheet, the video at its full width. */
+.pg-speaking .modal--video .modal-content {
+  width: min(1040px, 100%);
+  padding: 22px 24px 24px;
+}
+
+/* Its title is the small label above the video. */
+.pg-speaking .modal--video h2.dj-label {
+  margin: 0;
+  padding-right: 44px;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+}
+
+.pg-speaking .reel-video {
+  width: 100%;
+  max-height: calc(var(--screen-d) - 150px);
+  margin-top: 16px;
+  aspect-ratio: 16 / 9;
+  background: #000;
 }
 
 .pg-speaking .close-modal {
@@ -1788,6 +2044,10 @@ html:has(.pg-speaking .modal[open]) {
 
   html.js .pg-speaking .hero-text .hero-actions {
     animation-delay: 0.54s;
+  }
+
+  html.js .pg-speaking .hero-text .hero-planner-link {
+    animation-delay: 0.64s;
   }
 
   html.js .pg-speaking .hero .dj-label::before {
@@ -2009,8 +2269,13 @@ html:not(.js) .pg-speaking .format-motion-rule {
     width: 100%;
   }
 
-  .pg-speaking :is(.outcome, .course-row, .feature-progress i) {
+  .pg-speaking :is(.outcome, .course-row, .feature-progress i, .kit-chevron) {
     transition: none;
+  }
+
+  .pg-speaking :is(.kit-download, .kit-file):hover .kit-arrow,
+  .pg-speaking .hero-planner-link:hover > span[aria-hidden] {
+    transform: none;
   }
 }
 
