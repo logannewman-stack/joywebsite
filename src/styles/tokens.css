@@ -52,11 +52,28 @@
   --fw-label: 700; /* small capitals labels */
   --fw-btn: 700;
 
-  /* Layout: Home's gutters and one maximum content width (1,290px of content
-     at 1440, as in Home V9). Wider screens: see "Large monitors" below. */
-  --gutter: clamp(24px, 5.2vw, 90px);
-  --maxw: 1500px;
+  /* Layout (Dr. Joy, December 5): backgrounds run the full width of the
+     screen, content sits in a centred, constrained area. Black bands, marble,
+     ribbons, decorative graphics and the footer's background still run edge
+     to edge; what they hold uses these widths.
+       --content        the main container (1,200 to 1,280 asked)
+       --content-split  two-column editorial sections, photograph beside text
+       --measure        one column of text beside something else (480 to 580)
+       --measure-read   long-form reading (650 to 750)
+       --split-gap      the space between a photograph and its text */
+  --gutter: clamp(24px, 5.2vw, 80px);
+  --content: 1240px;
+  --content-split: 1160px;
+  --measure: 540px;
+  --measure-read: 700px;
+  --split-gap: clamp(40px, 5.6vw, 88px);
+  /* The wrapper's outer width: the content plus a gutter each side. */
+  --maxw: calc(var(--content) + 2 * var(--gutter));
+  --maxw-split: calc(var(--content-split) + 2 * var(--gutter));
   --header-h: 82px;
+
+  /* Soft photographic edges: how far a feathered edge fades (.dj-feather). */
+  --feather: 14%;
 
   /* The page's zoom on large monitors (base.css sets it with html's zoom).
      Viewport units do not shrink with zoom, so a full-screen height is
@@ -90,17 +107,5 @@
 @media (max-width: 720px) {
   :root {
     --header-h: 72px;
-  }
-}
-
-/* Large monitors: past a laptop's width the content column keeps growing with
-   the screen, and from 1760px the whole page scales up (base.css), so it fills
-   the screen. The zoom keeps the page between about 1,600 and 1,830 layout
-   pixels wide; this maximum is above that, so the column (and anything a page
-   anchors to its edge, like Home's hero portrait) always reaches the gutters
-   instead of leaving a strip at the side. */
-@media (min-width: 1500px) {
-  :root {
-    --maxw: 1840px;
   }
 }

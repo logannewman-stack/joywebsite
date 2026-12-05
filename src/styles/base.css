@@ -12,60 +12,49 @@ html {
 }
 
 /*
- * Large monitors: above a laptop's width the whole page scales up in steps, so
- * a 1920 or 2560 screen is filled the way a laptop is (about 1,600 layout
- * pixels across) instead of the page sitting small in the middle. The same
- * steps as the consulting and JELL-Ed sites. --zoom follows html's zoom, for
- * full-screen heights (var(--screen) in tokens.css). Written on :root, the
- * same weight as the tokens, so the later rule wins. Image `sizes` follow the
- * same steps (zoomed() in src/lib/image-sizes.ts): change both together.
+ * Large monitors: the content keeps its centred width (tokens.css) and, above
+ * a laptop's width, the page scales up gently in steps so type and photographs
+ * stay comfortable to read from a desk. The steps are deliberately small: on a
+ * 1920 screen the content fills about 70% of the width and on a 2560 screen
+ * about 64%, with the backgrounds running to the edges (Dr. Joy, December 5:
+ * "full-width background with a more centered, constrained content area").
+ * --zoom follows html's zoom, for full-screen heights (var(--screen) in
+ * tokens.css). Written on :root, the same weight as the tokens, so the later
+ * rule wins. Image `sizes` follow the same steps (zoomed() in
+ * src/lib/image-sizes.ts): change both together.
  */
-@media (min-width: 1760px) {
+@media (min-width: 1920px) {
   :root {
     zoom: 1.1;
     --zoom: 1.1;
   }
 }
 
-@media (min-width: 1920px) {
+@media (min-width: 2240px) {
   :root {
     zoom: 1.2;
     --zoom: 1.2;
   }
 }
 
-@media (min-width: 2100px) {
+@media (min-width: 2560px) {
   :root {
-    zoom: 1.3;
-    --zoom: 1.3;
+    zoom: 1.32;
+    --zoom: 1.32;
   }
 }
 
-@media (min-width: 2300px) {
+@media (min-width: 3000px) {
   :root {
-    zoom: 1.42;
-    --zoom: 1.42;
+    zoom: 1.5;
+    --zoom: 1.5;
   }
 }
 
-@media (min-width: 2500px) {
-  :root {
-    zoom: 1.55;
-    --zoom: 1.55;
-  }
-}
-
-@media (min-width: 2800px) {
+@media (min-width: 3400px) {
   :root {
     zoom: 1.75;
     --zoom: 1.75;
-  }
-}
-
-@media (min-width: 3200px) {
-  :root {
-    zoom: 2;
-    --zoom: 2;
   }
 }
 
@@ -175,6 +164,65 @@ body {
   max-width: var(--maxw);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* Two-column editorial sections (a photograph beside its text) sit a little
+   narrower than the main container, so the pair reads as one composition. */
+.dj-wrap--split {
+  max-width: var(--maxw-split);
+}
+
+/* Long-form reading: a centred column of comfortable line length. */
+.dj-wrap--read {
+  max-width: calc(var(--measure-read) + 2 * var(--gutter));
+}
+
+/*
+ * Soft photographic edges (Dr. Joy, December 5): a photograph fades into the
+ * page instead of sitting as a hard rectangle. Put the class on the element
+ * that holds the image (or on the image itself). --feather sets how far each
+ * edge fades.
+ *   .dj-feather        every edge, softly
+ *   .dj-feather--x     left and right only
+ *   .dj-feather--l / --r / --b   one edge
+ */
+.dj-feather,
+.dj-feather--x,
+.dj-feather--l,
+.dj-feather--r,
+.dj-feather--b {
+  --fx: var(--feather);
+}
+
+.dj-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(to bottom, transparent, #000 calc(var(--fx) * 0.8), #000 calc(100% - var(--fx) * 0.8), transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(to bottom, transparent, #000 calc(var(--fx) * 0.8), #000 calc(100% - var(--fx) * 0.8), transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.dj-feather--x {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent);
+}
+
+.dj-feather--l {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fx));
+  mask-image: linear-gradient(to right, transparent, #000 var(--fx));
+}
+
+.dj-feather--r {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--fx));
+  mask-image: linear-gradient(to left, transparent, #000 var(--fx));
+}
+
+.dj-feather--b {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--fx));
+  mask-image: linear-gradient(to top, transparent, #000 var(--fx));
 }
 
 /* Small capitals label with the short gold rule (Home's "tiny"). */
