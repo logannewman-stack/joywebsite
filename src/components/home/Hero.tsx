@@ -29,7 +29,7 @@ export function Hero() {
             width={1367}
             height={2048}
             quality={90}
-            sizes="(max-width: 720px) 114vw, (max-width: 1500px) 64vw, 960px"
+            sizes="(max-width: 720px) 114vw, 64vw"
             loading="eager"
             fetchPriority="high"
           />

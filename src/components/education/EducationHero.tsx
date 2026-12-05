@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { zoomed } from "@/lib/image-sizes";
 
 /** The ribbon's photographs, in order, with the focal point each frame keeps in view. */
 const FRAMES = [
@@ -31,7 +32,7 @@ function RibbonSet({ copy }: { copy?: boolean }) {
             width={frame.width}
             height={frame.height}
             quality={90}
-            sizes="(max-width: 820px) 220px, 285px"
+            sizes={zoomed(285, "(max-width: 820px) 220px")}
             loading="eager"
           />
         </div>
@@ -74,7 +75,7 @@ export function EducationHero() {
           width={1800}
           height={1201}
           quality={90}
-          sizes="(max-width: 820px) 100vw, (max-width: 1500px) 52vw, 780px"
+          sizes="(max-width: 820px) 102vw, 53vw"
           loading="eager"
           fetchPriority="high"
         />

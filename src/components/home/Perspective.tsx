@@ -14,7 +14,7 @@ export function Perspective() {
               width={1850}
               height={1235}
               quality={90}
-              sizes="(max-width: 720px) 470px, 570px"
+              sizes="(max-width: 720px) 100vw, 33vw"
             />
           </div>
         </div>

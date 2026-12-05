@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { links, nav } from "@/content/site";
 import { InquiryButton } from "@/components/inquiry/InquiryProvider";
 import logo from "@/assets/dr-joy-rdh-logo.png";
+import { zoomed } from "@/lib/image-sizes";
 
 /**
  * The one header for all six pages (Home V9, as approved): the script logo,
@@ -56,7 +57,7 @@ export function Header() {
     <header className="dj-header" ref={headerRef}>
       <div className="dj-wrap dj-header-inner">
         <Link className="dj-brand" href="/" aria-label="Dr. Joy RDH Home" onClick={close}>
-          <Image src={logo} alt="Dr. Joy RDH" width={304} height={98} sizes="152px" loading="eager" fetchPriority="high" />
+          <Image src={logo} alt="Dr. Joy RDH" width={304} height={98} sizes={zoomed(152)} loading="eager" fetchPriority="high" />
         </Link>
         <nav aria-label="Main" className={open ? "dj-nav is-open" : "dj-nav"} id="site-nav">
           {nav.map((item) => (

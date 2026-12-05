@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { zoomed } from "@/lib/image-sizes";
 
 /** The pivot quote: a black band that fades out at both ends, the staircase portrait on its left. */
 export function MeetPivot() {
@@ -13,7 +14,7 @@ export function MeetPivot() {
               width={1366}
               height={2048}
               quality={90}
-              sizes="(max-width: 700px) 36vw, 340px"
+              sizes={zoomed(340, "(max-width: 700px) 36vw")}
             />
           </figure>
           <div className="pivot-copy">

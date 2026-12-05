@@ -26,7 +26,7 @@ export function Closing() {
             width={1122}
             height={1402}
             quality={90}
-            sizes="(max-width: 720px) 250px, 300px"
+            sizes="(max-width: 720px) 88vw, 40vw"
           />
         </div>
       </div>

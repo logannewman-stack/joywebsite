@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { zoomed } from "@/lib/image-sizes";
 
 /**
  * How P3 has grown: the first group photograph with two pinned cards, then the horizontal
@@ -29,7 +30,7 @@ export function EducationEvolution() {
                   width={1200}
                   height={460}
                   quality={90}
-                  sizes="(max-width: 1100px) 100vw, 1040px"
+                  sizes={zoomed(1040, "(max-width: 1100px) 100vw")}
                 />
               </div>
             </figure>
@@ -40,7 +41,7 @@ export function EducationEvolution() {
                 width={440}
                 height={440}
                 quality={90}
-                sizes="(max-width: 900px) 46vw, 200px"
+                sizes={zoomed(200, "(max-width: 900px) 46vw")}
               />
               <figcaption>As it grew</figcaption>
             </figure>
@@ -51,7 +52,7 @@ export function EducationEvolution() {
                 width={850}
                 height={638}
                 quality={90}
-                sizes="(max-width: 900px) 46vw, 200px"
+                sizes={zoomed(200, "(max-width: 900px) 46vw")}
               />
               <figcaption>2026</figcaption>
             </figure>

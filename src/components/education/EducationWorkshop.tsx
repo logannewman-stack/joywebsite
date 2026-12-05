@@ -61,7 +61,7 @@ export function EducationWorkshop() {
               width={1080}
               height={1350}
               quality={90}
-              sizes="(max-width: 760px) 100vw, (max-width: 1500px) 50vw, 750px"
+              sizes="(max-width: 760px) 100vw, 50vw"
             />
             <Image
               className="v22-photo"
@@ -71,7 +71,7 @@ export function EducationWorkshop() {
               width={990}
               height={650}
               quality={90}
-              sizes="(max-width: 760px) 100vw, (max-width: 1500px) 60vw, 900px"
+              sizes="(max-width: 760px) 100vw, 59vw"
             />
             <Image
               className="v22-photo"
@@ -81,7 +81,7 @@ export function EducationWorkshop() {
               width={1400}
               height={583}
               quality={90}
-              sizes="(max-width: 760px) 100vw, (max-width: 1500px) 60vw, 900px"
+              sizes="(max-width: 760px) 100vw, 59vw"
             />
           </div>
         </div>

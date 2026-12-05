@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { zoomed } from "@/lib/image-sizes";
 
 /** The black opening band: the headline and two ways in, with Dr. Joy on stage at the right. */
 export function Hero() {
@@ -38,7 +39,7 @@ export function Hero() {
           width={793}
           height={1200}
           quality={90}
-          sizes="(max-width: 720px) 384px, (max-width: 980px) 476px, 539px"
+          sizes={zoomed(539, "(max-width: 720px) 384px, (max-width: 980px) 476px")}
           loading="eager"
           fetchPriority="high"
         />

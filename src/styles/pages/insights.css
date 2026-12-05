@@ -404,9 +404,9 @@
   color: #999;
 }
 
-/* Book chapters: a full-width block under both columns. */
+/* Book chapters: a full-width block under both columns (outside their grid, so the pinned
+   introduction above stops before it instead of sliding over the cards). */
 .pg-insights .ins-book-feature {
-  grid-column: 1 / -1;
   min-width: 0;
   margin-top: var(--space-8);
   padding-top: var(--space-6);

@@ -17,7 +17,8 @@ html {
  * pixels across) instead of the page sitting small in the middle. The same
  * steps as the consulting and JELL-Ed sites. --zoom follows html's zoom, for
  * full-screen heights (var(--screen) in tokens.css). Written on :root, the
- * same weight as the tokens, so the later rule wins.
+ * same weight as the tokens, so the later rule wins. Image `sizes` follow the
+ * same steps (zoomed() in src/lib/image-sizes.ts): change both together.
  */
 @media (min-width: 1760px) {
   :root {
@@ -322,5 +323,44 @@ body {
   .dj-btn:hover,
   .dj-link:hover > span[aria-hidden] {
     transform: none;
+  }
+}
+
+/*
+ * Touch screens: the small text links (header links on iPad landscape, the
+ * arrow links, the footer lists) get a larger, invisible touch area without
+ * changing how they look. Each area reaches half-way to its neighbour, so two
+ * never overlap.
+ */
+@media (pointer: coarse) {
+  .dj-link,
+  .signature-finale .sf-links a,
+  .signature-finale .sf-links .inq-trigger {
+    position: relative;
+  }
+
+  .dj-link::before,
+  .signature-finale .sf-links a::before,
+  .signature-finale .sf-links .inq-trigger::before {
+    content: "";
+    position: absolute;
+    inset: -11px -6px;
+  }
+
+  .signature-finale .sf-links a::before,
+  .signature-finale .sf-links .inq-trigger::before {
+    inset: -5px -6px;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 961px) {
+  .dj-nav a:not(.dj-pill) {
+    position: relative;
+  }
+
+  .dj-nav a:not(.dj-pill)::before {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
   }
 }

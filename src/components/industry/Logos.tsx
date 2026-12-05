@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { LOGO_ROWS, type Logo } from "./logos";
+import { zoomed } from "@/lib/image-sizes";
 
 const LOGO_FOLDER = "/media/industry/logos/";
 
@@ -16,7 +17,7 @@ function LogoImage({ logo, decorative = false }: { logo: Logo; decorative?: bool
       src={LOGO_FOLDER + logo.file}
       width={logo.width}
       height={logo.height}
-      sizes={vector ? undefined : "(max-width: 600px) 118px, 144px"}
+      sizes={vector ? undefined : zoomed(144, "(max-width: 600px) 118px")}
       unoptimized={vector}
       loading="eager"
     />

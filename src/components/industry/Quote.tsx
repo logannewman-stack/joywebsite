@@ -11,7 +11,7 @@ export function Quote() {
             src="/media/industry/dr-joy-guiding-clinician-typodont.jpg"
             width={1270}
             height={1160}
-            sizes="(max-width: 820px) 100vw, (min-width: 1500px) 600px, 41vw"
+            sizes="(max-width: 820px) 100vw, 41vw"
             quality={90}
           />
         </figure>

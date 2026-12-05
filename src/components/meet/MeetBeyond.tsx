@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { zoomed } from "@/lib/image-sizes";
 
 /** 03 / A wider perspective: the large quotation on marble, beside the seated portrait in its gold frame. */
 export function MeetBeyond() {
@@ -24,7 +25,7 @@ export function MeetBeyond() {
             width={1122}
             height={1402}
             quality={90}
-            sizes="(max-width: 620px) 205px, 260px"
+            sizes={zoomed(260, "(max-width: 620px) 205px")}
           />
         </div>
       </div>

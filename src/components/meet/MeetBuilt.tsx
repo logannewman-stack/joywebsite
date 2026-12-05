@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { links } from "@/content/site";
+import { zoomed } from "@/lib/image-sizes";
 
 /**
  * 05 / From ideas to reality: the five ventures. Instrumental and the P3 Growth
@@ -25,7 +26,7 @@ export function MeetBuilt() {
             <span className="venture-role">Founder</span>
             <div className="venture-brand">
               <span className="venture-logo">
-                <Image src="/media/meet/dr-joy-rdh-logo.png" alt="" className="venture-logo-art" width={1400} height={453} sizes="104px" />
+                <Image src="/media/meet/dr-joy-rdh-logo.png" alt="" className="venture-logo-art" width={1400} height={453} sizes={zoomed(104)} />
               </span>
               <span className="venture-connector" aria-hidden="true" />
               <h3>Dr. Joy RDH</h3>
@@ -36,7 +37,7 @@ export function MeetBuilt() {
             <span className="venture-role">Co-founder</span>
             <div className="venture-brand">
               <span className="venture-logo">
-                <Image src="/media/meet/jell-ed-logo.png" alt="" className="venture-logo-art" width={600} height={360} sizes="104px" />
+                <Image src="/media/meet/jell-ed-logo.png" alt="" className="venture-logo-art" width={600} height={360} sizes={zoomed(104)} />
               </span>
               <span className="venture-connector" aria-hidden="true" />
               <h3>Jell-Ed</h3>
@@ -56,7 +57,7 @@ export function MeetBuilt() {
             <span className="venture-role">Creator</span>
             <div className="venture-brand">
               <span className="venture-logo">
-                <Image src="/media/meet/p3-logo.png" alt="" className="p3" width={199} height={99} sizes="49px" />
+                <Image src="/media/meet/p3-logo.png" alt="" className="p3" width={199} height={99} sizes={zoomed(49)} />
               </span>
               <span className="venture-connector" aria-hidden="true" />
               <h3>
@@ -69,7 +70,7 @@ export function MeetBuilt() {
             <span className="venture-role">Creator</span>
             <div className="venture-brand">
               <span className="venture-logo">
-                <Image src="/media/meet/student-planner-logo.png" alt="" className="venture-logo-art" width={629} height={360} sizes="104px" />
+                <Image src="/media/meet/student-planner-logo.png" alt="" className="venture-logo-art" width={629} height={360} sizes={zoomed(104)} />
               </span>
               <span className="venture-connector" aria-hidden="true" />
               <h3>Dental Hygiene Student Planner</h3>

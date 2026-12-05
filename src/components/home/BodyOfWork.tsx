@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { zoomed } from "@/lib/image-sizes";
 
 /**
  * "Experience with purpose": four figures roll in, lines draw them toward the
@@ -49,7 +50,7 @@ export function BodyOfWork() {
             </div>
             <div className="purpose-center">
               <div className="purpose-center-badge">
-                <Image alt="P3 Growth System logo" src="/media/home/p3-growth-system-logo.png" width={199} height={99} sizes="112px" />
+                <Image alt="P3 Growth System logo" src="/media/home/p3-growth-system-logo.png" width={199} height={99} sizes={zoomed(112)} />
               </div>
               <small>Creator of the P3 Growth System</small>
             </div>

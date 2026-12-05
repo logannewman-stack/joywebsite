@@ -400,8 +400,9 @@
     margin-top: 25px;
   }
 
+  /* 11px, as on desktop: the design's 10px is too small to read on a phone. */
   .signature-finale .sf-bottom {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .signature-finale h2 {

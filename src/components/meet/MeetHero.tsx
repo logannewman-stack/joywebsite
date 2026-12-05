@@ -30,7 +30,7 @@ export function MeetHero() {
               width={1366}
               height={2048}
               quality={90}
-              sizes="(max-width: 620px) calc(100vw - 48px), (max-width: 1500px) 45vw, 640px"
+              sizes="(max-width: 620px) calc(100vw - 48px), 41vw"
               loading="eager"
               fetchPriority="high"
             />

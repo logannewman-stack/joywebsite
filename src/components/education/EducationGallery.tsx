@@ -144,7 +144,7 @@ export function EducationGallery() {
             <div className={`mz-col ${column.drift}`} key={column.tiles[0].src} style={{ "--mz-offset": column.offset } as CSSProperties}>
               {column.tiles.map((tile) => (
                 <div className="mz-tile" key={tile.src}>
-                  <Image alt={tile.alt} src={tile.src} width={tile.size ?? 440} height={tile.size ?? 440} quality={90} sizes="(max-width: 900px) 50vw, 130px" />
+                  <Image alt={tile.alt} src={tile.src} width={tile.size ?? 440} height={tile.size ?? 440} quality={90} sizes="(max-width: 900px) 50vw, 9vw" />
                 </div>
               ))}
             </div>

@@ -5,6 +5,7 @@ import logo from "@/assets/dr-joy-rdh-logo.png";
 import { InquiryButton } from "@/components/inquiry/InquiryProvider";
 import { FooterFinale } from "./FooterFinale";
 import { Newsletter } from "./Newsletter";
+import { zoomed } from "@/lib/image-sizes";
 
 /**
  * The one footer for all six pages: the Signature Finale (approved December 3).
@@ -61,7 +62,7 @@ export function Footer() {
         </div>
         <div className="sf-finale">
           <div className="sf-logo">
-            <Image src={logo} alt="Dr. Joy RDH" sizes="(max-width: 800px) 72vw, 650px" />
+            <Image src={logo} alt="Dr. Joy RDH" sizes={zoomed(650, "(max-width: 800px) 72vw")} />
             <span className="sf-light" aria-hidden="true" />
           </div>
           <a className="sf-up" href="#top" aria-label="Back to top">
