@@ -1,7 +1,9 @@
 /**
  * Logan's design proposals for Dr. Joy ("If this were your website, what
- * would you do differently?"). Each is her call, so each ships switched off:
- * with every `enabled` false the site is exactly the approved site.
+ * would you do differently?"). Each was her call. She approved all five on
+ * December 7, 2026, and sent a mockup for the Home ones (the looping
+ * "Published in" row, the slim row to the next page): all five are on. With
+ * every `enabled` false the site is exactly her originally approved site.
  *
  *   enabled: true     the proposal is part of the site, for everyone (set it
  *                     once Dr. Joy says yes).
@@ -22,27 +24,27 @@
 export const proposals = {
   /** 1. Every page ends with the same quiet link to the next page (src/components/proposals/ContinueTo.tsx). */
   continue: {
-    enabled: false,
+    enabled: true,
     description: "Each page ends with a quiet link to the next: Home, Meet Dr. Joy, Speaking, Hands-On Education, Industry Collaborations, Insights, and back to Home.",
   },
   /** 2. Under Home's opening, one line naming the publications Dr. Joy has written for (src/components/proposals/PublishedIn.tsx). */
   publications: {
-    enabled: false,
+    enabled: true,
     description: "A single line under Home's opening names the publications Dr. Joy has written for and leads to Insights.",
   },
   /** 3. One photography rule: every page opens in colour; black and white is kept for the record of the work and for logos. */
   colour: {
-    enabled: false,
+    enabled: true,
     description: "Every page opens in colour; black and white stays for documentary photographs of the work and for logos.",
   },
   /** 4. Meet Dr. Joy: the gold arch around the opening portrait draws itself in once, as the page opens. */
   arch: {
-    enabled: false,
+    enabled: true,
     description: "On Meet Dr. Joy, the gold arch around the opening portrait draws itself in as the page opens.",
   },
   /** 5. Hands-On Education: choosing a year on the timeline shows a photograph from that year beside it. */
   timeline: {
-    enabled: false,
+    enabled: true,
     description: "On Hands-On Education, choosing a year on the timeline shows a photograph from that year beside it.",
   },
 } satisfies Record<string, { enabled: boolean; description: string }>;

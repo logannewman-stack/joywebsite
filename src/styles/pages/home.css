@@ -1193,6 +1193,82 @@ html:not(.js) .pg-home .work-progress {
   margin-top: 9px;
 }
 
+/* Dr. Joy's book chapters (her December 7 mockup): the text on the left, the cover on the right. */
+.pg-home .book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  column-gap: var(--space-4);
+  align-items: start;
+}
+
+.pg-home .insights .book p {
+  max-width: none;
+}
+
+.pg-home .book-sub {
+  margin-top: 6px;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.pg-home .book-chapter {
+  margin-top: var(--space-2);
+  line-height: 1.45;
+}
+
+.pg-home .book-chapter strong {
+  display: block;
+  color: var(--ink);
+  font-weight: var(--fw-strong);
+}
+
+.pg-home .book-note {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.pg-home .book-status {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pg-home .book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.1);
+}
+
+/* Until The Full Arch Edge's cover is released: a black cover with its title and "Coming soon". */
+.pg-home .book-cover-soon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 3 / 4.2;
+  padding: 12px 10px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+}
+
+.pg-home .book-cover-soon b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.pg-home .book-cover-soon small {
+  font-size: 8px;
+  font-weight: var(--fw-label);
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 /* ---- Closing: the invitation, and Dr. Joy seated beside it ---- */
 .pg-home .closing {
   overflow: hidden;
@@ -1468,6 +1544,11 @@ html:not(.js) .pg-home .work-progress {
 @media (max-width: 600px) {
   .pg-home .article {
     padding-left: 28px;
+  }
+
+  .pg-home .book {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    column-gap: var(--space-3);
   }
 
   .pg-home .article::before {

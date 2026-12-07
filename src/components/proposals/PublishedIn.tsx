@@ -1,41 +1,62 @@
-import Link from "next/link";
-import { Fragment } from "react";
-import { articles } from "@/components/insights/content";
+"use client";
 
-/** The order the names are set in: the profession's journals first, then the trade titles. */
-const ORDER = ["RDH Magazine", "Dimensions of Dental Hygiene", "Journal of Dental Hygiene", "Inside Dental Hygiene", "Dental Economics", "Dentaltown"];
+import { Fragment, useState } from "react";
 
-/** Only publications the Insights page lists an article in (the name before " · " in an article's meta line). */
-const listed = new Set(articles.map((article) => article.meta.split(" · ")[0]));
-const publications = ORDER.filter((name) => listed.has(name));
+/** The publications, in the order of Dr. Joy's December 7 mockup (the row loops, so it has no first or last). */
+const publications = [
+  "RDH Magazine",
+  "Compendium of Continuing Education in Dentistry",
+  "Inside Dentistry",
+  "Inside Dental Hygiene",
+  "Dental Product Shopper",
+  "Dimensions of Dental Hygiene",
+  "Journal of Dental Hygiene",
+  "Dental Economics",
+  "Dentaltown",
+  "Infection Control in the Dental Office in the Era of COVID-19",
+];
+
+function Names({ hidden }: { hidden?: boolean }) {
+  return (
+    <ul className="pz-pub-names" aria-hidden={hidden || undefined}>
+      {publications.map((name) => (
+        <Fragment key={name}>
+          <li>{name}</li>
+          <li className="pz-pub-mark" aria-hidden="true" />
+        </Fragment>
+      ))}
+    </ul>
+  );
+}
 
 /**
- * Proposal "publications" (src/content/proposals.ts): one quiet line under Home's opening naming
- * the publications Dr. Joy has written for, set as type (no logos), leading to her published work
- * on Insights. Hidden until the proposal is on (src/styles/proposals.css).
+ * Proposal "publications" (src/content/proposals.ts), as Dr. Joy's mockup sets it: under Home's
+ * opening band, the publications she has written for run slowly past in a loop, with a Pause button.
+ * With reduced motion the names stand still and wrap. Hidden until the proposal is on
+ * (src/styles/proposals.css).
  */
 export function PublishedIn() {
+  const [paused, setPaused] = useState(false);
   return (
-    <div className="pz-pub">
+    <section className="pz-pub" aria-labelledby="pz-pub-label">
       <div className="dj-wrap">
-        <Link className="pz-pub-link" href="/insights#published">
-          <span className="dj-label pz-pub-label">Published in</span>
-          <span className="pz-pub-names">
-            {publications.map((name, i) => (
-              <Fragment key={name}>
-                {i > 0 && " "}
-                <span>
-                  {i > 0 && <i aria-hidden="true" />}
-                  {name}
-                </span>
-              </Fragment>
-            ))}
-          </span>
-          <span className="pz-pub-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </Link>
+        <div className="pz-pub-head">
+          <p className="dj-label pz-pub-label" id="pz-pub-label">
+            Published in
+          </p>
+          <button type="button" className="pz-pub-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+            {paused ? "Play" : "Pause"}
+          </button>
+        </div>
+        <div className="pz-pub-track" data-paused={paused || undefined}>
+          <div className="pz-pub-window">
+            <div className="pz-pub-run">
+              <Names />
+              <Names hidden />
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

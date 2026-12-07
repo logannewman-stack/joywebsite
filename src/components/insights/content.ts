@@ -49,7 +49,7 @@ export type BookChapter = {
 export const bookChapters: BookChapter[] = [
   { title: "Dental Exit Blueprint", icon: "▤", detail: "2026 · Chapter on hygiene and practice value", detailNote: "Publication status to confirm" },
   { title: "Raving Patients Supercharged", icon: "✧", detail: "2026 · “The Reputation Built in the Hygiene Chair”", detailNote: "Status to confirm" },
-  { title: "The Full Arch Edge", icon: "◈", detail: "2026 · “The Unprotected Asset”", detailNote: "Status to confirm" },
+  { title: "The Full Arch Edge", icon: "◈", detail: "Forthcoming · January 2027 · “The Unprotected Asset”" },
   { title: "Infection Control in the Dental Office in the Era of COVID-19", icon: "✦", detail: "Springer Nature · 2024 · Chapter three with D. Cartee" },
 ];
 
