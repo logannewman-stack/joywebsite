@@ -64,6 +64,20 @@ export const inquiryTypes = {
     // The footer's approved line.
     intro: "Clinical perspectives, upcoming education, and news from my work.",
   },
+  // Hands-On Education: the one interest form every button on that page opens (Dr. Joy, December 7).
+  p3_handson: {
+    tag: "hands-on-education-interest",
+    label: "Hands-On Education interest",
+    title: "Hands-On Education Interest Form",
+    intro: "",
+  },
+  // Industry Collaborations: the form on the page, under "What are you building next?" (Dr. Joy, December 7).
+  industry_collaboration: {
+    tag: "industry-collaboration",
+    label: "Industry collaboration",
+    title: "Discuss a Collaboration",
+    intro: "Developing a product, preparing for launch, or trying to improve clinical uptake? Tell me about the challenge.",
+  },
 } as const;
 
 export type InquiryType = keyof typeof inquiryTypes;
@@ -119,3 +133,30 @@ export const optInsVersion = "draft-2026-11-21";
 
 /** Inquiry types whose form shows the opt-ins above. */
 export const optInTypes: readonly InquiryType[] = ["p3_interest"];
+
+/**
+ * Hands-On Education interest form: "Which P3 experience?", the six choices in
+ * Dr. Joy's order (December 7). Sent to GoHighLevel as `experience`.
+ * Keep in step with the Hands-On Education page's buttons.
+ */
+export const handsOnExperiences = [
+  "P3 Annual Conference",
+  "P3 Interactive",
+  "P3 Mini",
+  "P3 In-Office Team Training",
+  "P3 Scale by the Sea",
+  "P3 Certificate Course",
+] as const;
+
+/** Inquiry types whose form asks for no phone number (Dr. Joy's field lists name none). */
+export const noPhoneTypes: readonly InquiryType[] = ["p3_handson", "industry_collaboration"];
+
+/**
+ * Industry Collaborations form: "I am interested in", the three ways to work
+ * together on that page, in order. Sent to GoHighLevel as `interest`.
+ */
+export const collaborationInterests = [
+  "Fractional Clinical Strategy Advisory",
+  "Contracted Strategic Projects",
+  "Sponsored Education & Speaking",
+] as const;

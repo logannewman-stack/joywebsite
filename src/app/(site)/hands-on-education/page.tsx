@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EducationBehaviour } from "@/components/education/EducationBehaviour";
 import { EducationCommunity } from "@/components/education/EducationCommunity";
 import { EducationCurriculum } from "@/components/education/EducationCurriculum";
+import { EducationDentists } from "@/components/education/EducationDentists";
 import { EducationEvolution } from "@/components/education/EducationEvolution";
 import { EducationFormats } from "@/components/education/EducationFormats";
 import { EducationGallery } from "@/components/education/EducationGallery";
@@ -39,6 +40,7 @@ export default function HandsOnEducationPage() {
       <EducationCommunity />
       <EducationFormats />
       <EducationVoices />
+      <EducationDentists />
       <EducationInvite />
       <EducationPaths />
       <ContinueTo from="/hands-on-education" />

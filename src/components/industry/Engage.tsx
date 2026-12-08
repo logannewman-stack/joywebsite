@@ -1,3 +1,11 @@
+import Link from "next/link";
+
+/**
+ * "The right relationship for the work.": the three ways of working together. Each card has a thin
+ * gold line across its top, lifts a little under the pointer, and ends on a link down to the form
+ * at the foot of the page that fills in "I am interested in" with the card's choice
+ * (CollaborationForm; Dr. Joy, December 7).
+ */
 export function Engage() {
   return (
     <section className="ic-engage" id="work-together">
@@ -33,6 +41,9 @@ export function Engage() {
               Defined monthly access to strategy and clinical guidance, with larger projects contracted separately. Useful when priorities
               evolve across a product portfolio or launch cycle.
             </p>
+            <Link className="ic-engage-link" href="#industry-form" data-interest="Fractional Clinical Strategy Advisory">
+              Discuss advisory <span aria-hidden="true">↓</span>
+            </Link>
           </article>
           <article className="ic-engagement reveal delay1">
             <div className="num">02 / DEFINED SCOPE</div>
@@ -58,6 +69,9 @@ export function Engage() {
               An agreed problem, scope, timeline, and deliverables. Useful for a product assessment, curriculum build, clinical requirements
               review, or launch planning project.
             </p>
+            <Link className="ic-engage-link" href="#industry-form" data-interest="Contracted Strategic Projects">
+              Discuss a project <span aria-hidden="true">↓</span>
+            </Link>
           </article>
           <article className="ic-engagement reveal delay2">
             <div className="num">03 / EDUCATION</div>
@@ -84,6 +98,9 @@ export function Engage() {
               A focused education or professional engagement collaboration, with clear roles, content review, and appropriate disclosure of
               sponsorship.
             </p>
+            <Link className="ic-engage-link" href="#industry-form" data-interest="Sponsored Education & Speaking">
+              Discuss education <span aria-hidden="true">↓</span>
+            </Link>
           </article>
         </div>
       </div>

@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { links } from "@/content/site";
 
 /**
  * The next chapter (#consulting): one origin, two paths. The branch draws itself when it
- * comes into view. P3 education leads to the formats above; the P3 Growth System leads to
+ * comes into view. P3 education leads back up to the formats (an up arrow); the P3 Growth System leads to
  * Instrumental, Dr. Joy's separate consulting brand.
  */
 export function EducationPaths() {
@@ -22,7 +23,10 @@ export function EducationPaths() {
           </p>
         </header>
         <div className="v30-branch" aria-label="P3 education and consulting paths">
-          <div className="v30-origin">P3</div>
+          <div className="v30-origin">
+            {/* Dr. Joy's P3 mark (December 7), served as it is, like the site's other vector marks. */}
+            <Image className="v30-origin-mark" src="/media/shared/p3/p3-mark-black.svg" alt="P3" width={200} height={124} unoptimized />
+          </div>
           <svg className="v30-branch-svg" viewBox="0 0 800 68" preserveAspectRatio="none" aria-hidden="true">
             <path
               className="v30-track"
@@ -55,7 +59,7 @@ export function EducationPaths() {
               <h3>P3 Hands-On Experience</h3>
               <p>Clinician education, clinical skills development and professional growth.</p>
               <a className="dj-link" href="#formats">
-                Explore P3 education <span aria-hidden="true">↗</span>
+                Explore P3 education <span aria-hidden="true">↑</span>
               </a>
             </article>
             <article>

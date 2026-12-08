@@ -10,8 +10,8 @@ export function Scenarios() {
             Different kinds of work.
           </h2>
           <p className="reveal delay1">
-            These illustrative scenarios connect a company’s challenge with the work I can deliver. They do not describe or identify a
-            particular client engagement.
+            These three illustrative scenarios show how I approach different product challenges and what each engagement could deliver.
+            They do not describe or identify a particular client engagement.
           </p>
         </div>
         <div className="ic-scenarios-list">
@@ -23,8 +23,8 @@ export function Scenarios() {
             </div>
             <div>
               <p>
-                Review the proposed experience against actual periodontal assessment and documentation workflows. Identify missing
-                decisions, confusing terminology, and moments where additional clinician input is necessary.
+                I compare the prototype with how hygienists assess and document periodontal findings. That helps identify unclear terms,
+                missing steps, and decisions that need more clinician input.
               </p>
               <strong>Possible output</strong>
               <p>Clinical requirements and prioritized prototype feedback.</p>
@@ -38,9 +38,8 @@ export function Scenarios() {
             </div>
             <div>
               <p>
-                {
-                  "Compare the company's lead message with the needs and purchasing considerations of the intended clinician. Evaluate whether clinical benefits are sufficiently clear."
-                }
+                I compare the product message with what clinicians need and consider when buying, then identify which clinical benefits
+                need to come through more clearly.
               </p>
               <strong>Possible output</strong>
               <p>Positioning recommendations and a revised education brief.</p>
@@ -54,8 +53,8 @@ export function Scenarios() {
             </div>
             <div>
               <p>
-                Align launch communication, educator readiness, practice use cases, and conference activities so that awareness is
-                accompanied by useful professional education.
+                I align launch messaging, educator training, and conference activities around practical examples of when and how
+                clinicians would use the product.
               </p>
               <strong>Possible output</strong>
               <p>Clinical launch plan, training outline, and engagement priorities.</p>

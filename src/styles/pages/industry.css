@@ -13,8 +13,13 @@
 .pg-industry {
   /* The page's text accent: a dark gold that stays readable at label size on white. */
   --ic-bronze: #8b6327;
-  /* Body copy of the intro and the capability rows, a step darker than --muted. */
-  --ic-copy: #454545;
+  /*
+   * Paragraph text. Dr. Joy, December 7: the page should read black, white and gold, not grey,
+   * so the copy is near-black rather than the shared grey (--muted).
+   */
+  --ic-text: #262626;
+  /* Body copy of the intro and the capability rows. */
+  --ic-copy: #262626;
   /* Off-white panels (capabilities, scenarios, card hover). */
   --ic-wash: #f9f9f9;
   /* Captions on the black panels. */
@@ -75,7 +80,7 @@
 
 .pg-industry :is(.ic-problems-intro, .ic-method-top, .ic-scenarios-heading, .ic-engage-top, .ic-cap-heading, .v10-insight-head) > p {
   max-width: 460px;
-  color: var(--muted);
+  color: var(--ic-text);
 }
 
 /*
@@ -131,7 +136,7 @@
 .pg-industry .ic-lead {
   max-width: 590px;
   margin-bottom: var(--space-4);
-  color: var(--muted);
+  color: var(--ic-text);
   font-size: var(--fs-lead);
   line-height: 1.6;
 }
@@ -159,7 +164,7 @@
   margin-top: 28px;
   padding-top: 4px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--ic-text);
   font-size: var(--fs-btn);
   line-height: 1.3;
 }
@@ -202,7 +207,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 42%;
-  filter: grayscale(1) contrast(1.06);
+  /* In colour (Dr. Joy, December 7): no filter. The photograph shows in colour once a colour file replaces this one. */
 }
 
 .pg-industry .ic-hero-veil {
@@ -351,8 +356,9 @@
   text-wrap: pretty;
 }
 
+/* The second line in the colour of the first (Dr. Joy, December 7). */
 .pg-industry .ic-intro h2 span {
-  color: #aaa;
+  color: inherit;
 }
 
 .pg-industry .ic-intro h2::after {
@@ -422,7 +428,7 @@
 .pg-industry .ic-logos-head p {
   max-width: 330px;
   margin-bottom: 6px;
-  color: var(--muted);
+  color: var(--ic-text);
 }
 
 .pg-industry .v18-logo-marquee {
@@ -481,8 +487,12 @@
   width: 100%;
   height: 45px;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.94;
+  /*
+   * Darker than before, so the logos read black rather than grey (Dr. Joy, December 7). Not solid
+   * black: several logo files carry their own background panel, which would turn into a black block.
+   */
+  filter: grayscale(1) contrast(1.3);
+  opacity: 1;
   mix-blend-mode: multiply;
   transition:
     filter var(--dur-fast) ease,
@@ -514,7 +524,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--muted);
+  color: var(--ic-text);
   font-size: var(--fs-label);
   line-height: 1.3;
   transition: color var(--dur-fast);
@@ -707,7 +717,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
 
 .pg-industry .ic-question p {
   max-width: 450px;
-  color: var(--muted);
+  color: var(--ic-text);
   font-size: var(--fs-small);
   line-height: 1.55;
 }
@@ -774,7 +784,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
   }
 }
 
-/* ---------- Capabilities ("Five ways I support innovation"): the stepper and its five rows ---------- */
+/* ---------- Capabilities ("Five ways I support innovation"): the black bar, then one capability at a time ---------- */
 .pg-industry .ic-capabilities {
   padding-block: var(--section-y);
   border-top: 1px solid var(--line-soft);
@@ -813,13 +823,6 @@ html:not(.js) .pg-industry .v18-logo-controls {
   font-size: var(--fs-small);
   line-height: 1.3;
   letter-spacing: 0.01em;
-}
-
-.pg-industry :is(.ic-story-kicker, .ic-story-num, .ic-story-status, .ic-story-hint) {
-  font-size: var(--fs-label);
-  line-height: 1.3;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .pg-industry .ic-story-kicker {
@@ -980,198 +983,8 @@ html:not(.js) .pg-industry .v18-logo-controls {
   color: var(--ic-caption-on-dark);
 }
 
-.pg-industry .ic-story-status b {
-  font-weight: inherit;
-}
-
 .pg-industry .ic-story-hint {
   text-align: right;
-}
-
-/* The five rows. */
-.pg-industry .ic-services {
-  border-top: 1px solid var(--ink);
-}
-
-.pg-industry .ic-service {
-  /* Where the pathway's dot sits: level with the row's "01 / 05". */
-  --ic-dot-y: 40px;
-  position: relative;
-  display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
-  align-items: start;
-  gap: 13px 24px;
-  /* The extra room on the left is the pathway's, on the content edge. */
-  padding: 33px 10px 35px var(--space-4);
-  border-bottom: 1px solid #cfcfcf;
-  /* A node's link lands its row in the band the stepper watches (19% to 23% down the window). */
-  scroll-margin-top: calc(21vh - var(--header-h) - 24px);
-  transition:
-    background 0.3s ease,
-    box-shadow 0.4s ease;
-}
-
-.pg-industry .ic-service:hover {
-  background: var(--paper);
-}
-
-/* The row in play: reached by its link, under the pointer, or passing the stepper's band. */
-.pg-industry .ic-service:is(:target, .is-focus, .is-current) {
-  background: var(--paper);
-  box-shadow: inset 3px 0 var(--gold);
-}
-
-/*
- * The pathway: down the rows' left edge, a dot level with each row's number and a hairline from
- * each dot to the next, so the five capabilities read as one connected path. With motion, a gold
- * line fills it as the visitor reads down (the script sets --ic-path, 0 to 1, for each row's
- * stretch) and each dot turns gold as the reading line reaches it; scrolling back empties it.
- */
-.pg-industry .ic-service:not(:last-child)::before,
-.pg-industry .ic-service:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: var(--ic-dot-y);
-  left: 0;
-  width: 1px;
-  /* The padding box stops above the row's 1px rule; the next dot is just past it. */
-  height: calc(100% + 1px);
-  pointer-events: none;
-}
-
-.pg-industry .ic-service:not(:last-child)::before {
-  background: #d4d4d4;
-}
-
-.pg-industry .ic-service:not(:last-child)::after {
-  left: -0.5px;
-  width: 2px;
-  background: var(--gold);
-  transform: scaleY(0);
-  transform-origin: top;
-}
-
-.pg-industry .ic-services.is-tracking .ic-service::after {
-  transform: scaleY(var(--ic-path, 0));
-}
-
-.pg-industry .ic-path-dot {
-  position: absolute;
-  top: calc(var(--ic-dot-y) - 4px);
-  left: -4px;
-  z-index: 1;
-  width: 9px;
-  height: 9px;
-  border: 1px solid #bdbdbd;
-  border-radius: 50%;
-  background: var(--ic-wash);
-  pointer-events: none;
-}
-
-/* The gold centre that fills a dot once the reading line has reached it. */
-.pg-industry .ic-path-dot::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: 50%;
-  background: var(--gold);
-  transform: scale(0);
-  transition: transform 0.45s var(--ic-ease);
-}
-
-.pg-industry .ic-service.is-reached .ic-path-dot::after {
-  transform: scale(1);
-}
-
-.pg-industry .ic-service .ic-index {
-  grid-row: 1 / 3;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
-  color: var(--ic-bronze);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-label);
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-.pg-industry .ic-service .v10-line-art {
-  width: 51px;
-  height: 51px;
-  transition:
-    transform 0.5s,
-    color 0.5s;
-}
-
-.pg-industry .ic-service:hover .v10-line-art {
-  color: var(--ink);
-}
-
-.pg-industry .ic-service.is-current .v10-line-art {
-  color: var(--ic-bronze);
-  transform: translateY(-3px);
-}
-
-.pg-industry .ic-service h3 {
-  margin-bottom: var(--space-1);
-}
-
-.pg-industry .ic-service > div:last-child {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: 1.3fr 1.05fr 0.85fr;
-  gap: var(--space-3) var(--space-4);
-}
-
-.pg-industry .service-label {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--ic-bronze);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-label);
-  line-height: 1.3;
-  letter-spacing: 0.1em;
-}
-
-.pg-industry .ic-service p {
-  color: var(--ic-copy);
-  font-size: var(--fs-small);
-}
-
-.pg-industry .service-detail {
-  padding-left: 18px;
-  border-left: 1px solid var(--line);
-}
-
-.pg-industry .service-outcome {
-  padding-left: 18px;
-  border-left: 1px solid #d8d4ce;
-}
-
-.pg-industry .service-outcome p {
-  font-weight: 550;
-}
-
-@media (max-width: 1050px) {
-  .pg-industry .ic-service > div:last-child {
-    grid-template-columns: 1fr 1fr;
-    gap: 13px 20px;
-  }
-
-  .pg-industry .service-body {
-    grid-column: 1 / -1;
-  }
-
-  .pg-industry .service-detail {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .pg-industry .service-outcome {
-    padding-left: var(--space-3);
-  }
 }
 
 @media (max-width: 850px) {
@@ -1187,140 +1000,180 @@ html:not(.js) .pg-industry .v18-logo-controls {
   .pg-industry .ic-story-nodes {
     --ic-node-gap: 4px;
   }
-
-  .pg-industry .ic-service {
-    --ic-dot-y: 36px;
-    grid-template-columns: 50px minmax(0, 1fr);
-    padding: 29px 8px 29px 20px;
-  }
 }
 
-/* Phones: the rail runs down the panel, and each row stacks. */
+/*
+ * Under the black bar, one capability at a time (Dr. Joy, December 7: Option B, horizontal). The
+ * five sit side by side in a track that slides to the one chosen; the counter and the arrows
+ * follow. Without scripts they stand one under the other.
+ */
+.pg-industry .ic-story-node {
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pg-industry .ic-story-bottom {
+  justify-content: flex-end;
+}
+
+.pg-industry .ic-cap-window {
+  overflow: clip;
+  border-top: 1px solid var(--ink);
+}
+
+html.js .pg-industry .ic-cap-track {
+  display: flex;
+  transform: translateX(calc(var(--ic-slide, 0) * -100%));
+  transition: transform 0.38s cubic-bezier(0.2, 0.75, 0.35, 1);
+}
+
+.pg-industry .ic-cap {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  padding: 30px 10px 30px 0;
+}
+
+html.js .pg-industry .ic-cap {
+  flex: 0 0 100%;
+}
+
+html:not(.js) .pg-industry .ic-cap + .ic-cap {
+  border-top: 1px solid var(--line);
+}
+
+.pg-industry .ic-cap-index {
+  padding-top: 5px;
+  color: var(--ic-bronze);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.13em;
+}
+
+.pg-industry .ic-cap h3 {
+  margin: 0 0 8px;
+}
+
+.pg-industry .ic-cap p {
+  max-width: 760px;
+  margin: 0 0 8px;
+  color: var(--ic-copy);
+}
+
+.pg-industry .ic-cap p:last-child {
+  margin-bottom: 0;
+}
+
+.pg-industry .ic-cap-deliverables strong {
+  margin-right: 6px;
+  color: var(--ic-bronze);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.pg-industry .ic-cap-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+}
+
+html:not(.js) .pg-industry .ic-cap-controls,
+html:not(.js) .pg-industry .ic-story-bottom {
+  display: none;
+}
+
+.pg-industry .ic-cap-position {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-industry .ic-cap-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.pg-industry .ic-cap-arrows button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast),
+    background var(--dur-fast);
+}
+
+.pg-industry .ic-cap-arrows button:hover:not([aria-disabled="true"]) {
+  border-color: var(--ink);
+}
+
+.pg-industry .ic-cap-arrows button[aria-disabled="true"] {
+  color: #aaa;
+  cursor: default;
+}
+
+/* Phones: the five names stay in one row, smaller; each capability stacks its number over its text. */
 @media (max-width: 600px) {
   .pg-industry .ic-story {
-    padding: 22px 17px;
+    padding: 18px 12px 12px;
   }
 
-  /* Five rows of one height, so the rail (four fifths of the column) ends on the last dot. */
+  .pg-industry .ic-story-top {
+    padding-bottom: 20px;
+  }
+
   .pg-industry .ic-story-nodes {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 1fr;
-    gap: 0;
-  }
-
-  .pg-industry .ic-story-rail {
-    top: 7px;
-    left: 7px;
-    width: 1px;
-    height: 80%;
-  }
-
-  .pg-industry .ic-story-rail-fill {
-    transform: scaleY(calc(var(--ic-step) / 4));
-    transform-origin: top;
+    --ic-node-gap: 2px;
   }
 
   .pg-industry .ic-story-node {
-    display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 4px;
-    min-height: 75px;
-    padding: 4px 0 18px 30px;
-  }
-
-  .pg-industry .ic-story-dot {
-    left: 1px;
+    gap: 6px;
+    padding: 24px 2px 8px 0;
   }
 
   .pg-industry .ic-story-node .v10-line-art {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    align-self: center;
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
   }
 
-  .pg-industry .ic-story-node :is(.ic-story-num, strong, small) {
-    grid-column: 2;
+  .pg-industry .ic-story-node strong {
+    font-size: 13px;
   }
 
-  .pg-industry .ic-story-bottom {
-    flex-direction: column;
-    gap: 7px;
+  .pg-industry .ic-story-node small {
+    display: none;
   }
 
-  .pg-industry .ic-story-hint {
-    text-align: left;
-  }
-
-  .pg-industry .ic-service {
-    /* Level with the number, centred beside the 41px drawing. */
-    --ic-dot-y: 49px;
+  .pg-industry .ic-cap {
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 29px 0;
-  }
-
-  /* The pathway moves into the gutter, on the line of the current row's gold bar. */
-  .pg-industry .ic-service:not(:last-child)::before {
-    left: -14px;
-  }
-
-  .pg-industry .ic-service:not(:last-child)::after {
-    left: -14.5px;
-  }
-
-  .pg-industry .ic-path-dot {
-    left: -18px;
-  }
-
-  /* The row has no side padding here, so its white band and gold bar reach into the gutter. */
-  .pg-industry .ic-service:hover {
-    box-shadow:
-      -12px 0 var(--paper),
-      12px 0 var(--paper);
-  }
-
-  .pg-industry .ic-service:is(:target, .is-focus, .is-current) {
-    box-shadow:
-      -12px 0 var(--paper),
-      12px 0 var(--paper),
-      -15px 0 var(--gold);
-  }
-
-  .pg-industry .ic-service .ic-index {
-    grid-row: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .pg-industry .ic-service .v10-line-art {
-    width: 41px;
-    height: 41px;
-  }
-
-  .pg-industry .ic-service > div:last-child {
-    grid-column: 1;
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-
-  .pg-industry .ic-service p {
-    font-size: var(--fs-body);
-  }
-
-  .pg-industry .service-detail {
-    padding: 0;
-  }
-
-  .pg-industry .service-outcome {
-    padding: 0 0 0 12px;
-    border-left: 2px solid var(--gold);
+    gap: 6px;
+    padding: 22px 4px 22px 0;
   }
 }
 
-/* ---------- Insight ("Clinical insight. Strategic application."): the branching diagram ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .pg-industry .ic-cap-track {
+    transition: none;
+  }
+}
+
+/* ---------- Insight ("Clinical insight. Strategic application."): Dr. Joy's graphic ---------- */
 .pg-industry .v10-insight {
   padding-block: var(--section-y);
   border-top: 1px solid var(--line);
@@ -1342,348 +1195,259 @@ html:not(.js) .pg-industry .v18-logo-controls {
 }
 
 .pg-industry .v10-insight h2 span {
-  color: #777;
-}
-
-.pg-industry .v10-diagram {
-  position: relative;
-  display: grid;
-  grid-template-columns: 32% 10% 58%;
-  align-items: center;
-  padding: 34px 36px 0;
-  border: 1px solid var(--ic-diagram-line);
-  background: #fcfbfa;
-}
-
-/* The black source box, with two faint rings in its corner. */
-.pg-industry .v10-source {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 12px;
-  min-height: 255px;
-  padding: 24px;
-  background: var(--ink);
-  color: #fff;
-}
-
-.pg-industry .v10-source::after {
-  content: "";
-  position: absolute;
-  right: -45px;
-  bottom: -60px;
-  z-index: -1;
-  width: 200px;
-  height: 200px;
-  border: 1px solid rgb(255 255 255 / 0.15);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 23px rgb(255 255 255 / 0.04),
-    0 0 0 46px rgb(255 255 255 / 0.03);
-}
-
-.pg-industry .v10-diagram-kicker {
-  color: #ccc;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-label);
-  line-height: 1.3;
-  letter-spacing: 0.18em;
-}
-
-.pg-industry .v10-source .v10-line-art {
-  width: 60px;
-  height: 60px;
-  margin: 8px 0;
-  color: #fff;
-}
-
-.pg-industry .v10-source .v10-line-art .rose {
-  stroke: #ddd;
-}
-
-/* The diagram's focal lettering: larger than a card title, kept under the section headings. */
-.pg-industry .v10-source h3 {
-  font-size: clamp(24px, 2.1vw, 30px);
-  letter-spacing: var(--ls-h2);
-}
-
-.pg-industry .v10-source p {
-  color: #ccc;
-  font-size: var(--fs-small);
-  line-height: 1.6;
+  color: inherit;
 }
 
 /*
- * The connector: a line from the source to a junction, a spine, and a branch to the middle of
- * each path (the paths are four rows of one height, so the branches sit at 12.5%, 37.5%, 62.5%
- * and 87.5%). Drawn as lines of one even weight, so each can draw on its own as the diagram plays.
+ * Dr. Joy's "Clinical Insight Graphic" (December 7): the hub, six boxes around it, and gold lines
+ * from the hub to each, with gold marks travelling along them.
  */
-.pg-industry .v10-connector {
-  --ic-wire: 1.5px;
+.pg-industry .ci-figure {
+  --ci-gold: #92733c;
+  --ci-gold-light: #d9c6a0;
+  --ci-line: #e4dbc8;
   position: relative;
-  align-self: stretch;
-  min-height: 210px;
+  margin: 0;
+  padding: 39px clamp(0px, 3vw, 28px) 21px;
+  border-block: 1px solid var(--ci-line);
+  background: #fff;
 }
 
-.pg-industry .v10-wire {
+.pg-industry .ci-motion {
   position: absolute;
-  background: var(--ic-bronze);
-}
-
-.pg-industry .v10-trunk {
-  top: calc(50% - var(--ic-wire) / 2);
-  left: 0;
-  width: 48%;
-  height: var(--ic-wire);
-  transform-origin: left;
-}
-
-.pg-industry .v10-spine {
-  left: calc(48% - var(--ic-wire) / 2);
-  width: var(--ic-wire);
-  height: 37.5%;
-}
-
-.pg-industry .v10-spine--up {
-  top: 12.5%;
-  transform-origin: bottom;
-}
-
-.pg-industry .v10-spine--down {
-  top: 50%;
-  transform-origin: top;
-}
-
-.pg-industry .v10-branch {
-  --ic-row: 0;
-  top: calc(12.5% + var(--ic-row) * 25% - var(--ic-wire) / 2);
-  left: 48%;
+  top: 0;
   right: 0;
-  height: var(--ic-wire);
-  transform-origin: left;
-}
-
-.pg-industry .v10-branch:nth-of-type(5) {
-  --ic-row: 1;
-}
-
-.pg-industry .v10-branch:nth-of-type(6) {
-  --ic-row: 2;
-}
-
-.pg-industry .v10-branch:nth-of-type(7) {
-  --ic-row: 3;
-}
-
-.pg-industry .v10-junction {
-  position: absolute;
-  top: calc(50% - 3.5px);
-  left: calc(48% - 3.5px);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ic-bronze);
-}
-
-/* Stretched to the row, its four paths share the height evenly: each branch meets a path's middle. */
-.pg-industry .v10-paths {
-  display: grid;
-  grid-auto-rows: 1fr;
-  align-self: stretch;
-  border: 1px solid var(--ic-diagram-line);
-  background: var(--paper);
-}
-
-.pg-industry .v10-path {
-  position: relative;
-  display: grid;
-  grid-template-columns: 32px 48px 1fr;
-  align-items: center;
-  gap: 15px;
-  min-height: 83px;
-  padding: 10px 18px;
-  transition:
-    background 0.5s,
-    box-shadow 0.5s;
-}
-
-.pg-industry .v10-path + .v10-path {
-  border-top: 1px solid var(--ic-diagram-line-soft);
-}
-
-.pg-industry .v10-path-num {
+  min-height: 36px;
+  padding: 7px 2px;
+  border: 0;
+  background: #fff;
   color: var(--ic-bronze);
   font-size: var(--fs-label);
-  font-weight: var(--fw-label);
+  font-weight: 650;
   line-height: 1.3;
-  letter-spacing: 0.12em;
+  cursor: pointer;
 }
 
-.pg-industry .v10-path .v10-line-art {
-  width: 43px;
-  height: 43px;
-  transition:
-    transform 0.5s,
-    color 0.5s;
+.pg-industry .ci-motion:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.pg-industry .v10-path h3 {
-  margin-bottom: 5px;
+.pg-industry .ci-motion:focus-visible {
+  outline: 2px solid var(--ci-gold);
+  outline-offset: 2px;
 }
 
-.pg-industry .v10-path p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
+html:not(.js) .pg-industry .ci-motion {
+  display: none;
 }
 
-.pg-industry .v10-path.is-lit {
-  background: #f7f4ee;
-  box-shadow: inset 3px 0 var(--gold);
+.pg-industry .ci-map {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 16.02% 63.54% 20.44%;
+  grid-template-areas:
+    "strategy commercialization education"
+    ". hub ."
+    "adoption company feedback";
+  align-items: center;
+  justify-items: center;
+  height: 362px;
 }
 
-.pg-industry .v10-path.is-lit .v10-line-art {
-  color: var(--ic-bronze);
-  transform: translateX(2px);
-}
-
-/* Where a branch arrives: a small bronze dot on the paths' border, at each path's middle. */
-@media (min-width: 851px) {
-  .pg-industry .v10-path::after {
-    content: "";
-    position: absolute;
-    top: calc(50% - 3.5px);
-    left: -4px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ic-bronze);
-    transition: transform 0.4s var(--ic-ease);
-  }
-}
-
-/* The loop back: with motion, a bronze line returns along the feedback rule, from practice to the source. */
-.pg-industry .v10-feedback::before {
-  content: "";
+.pg-industry .ci-lines {
   position: absolute;
-  top: -1px;
-  left: 0;
+  inset: 0;
+  z-index: -1;
   width: 100%;
-  height: 1px;
-  background: var(--ic-bronze);
-  opacity: 0;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
 }
 
-.pg-industry .v10-feedback {
-  position: relative;
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 27px;
-  padding: 19px 0;
-  border-top: 1px solid var(--ic-diagram-line);
+.pg-industry .ci-lines path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.35;
+  vector-effect: non-scaling-stroke;
 }
 
-.pg-industry .v10-feedback-mark {
-  display: inline-block;
-  color: var(--ic-bronze);
-  font-size: 28px;
-  line-height: 1;
+.pg-industry .ci-base {
+  color: var(--ci-gold-light);
 }
 
-.pg-industry .v10-feedback p {
-  flex: 1;
-  color: #444;
-  font-size: 13px;
-  line-height: 1.3;
+.pg-industry .ci-travel {
+  color: var(--ci-gold);
 }
 
-.pg-industry .v10-feedback > span:last-child {
-  color: var(--ic-bronze);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-label);
-  line-height: 1.3;
-  letter-spacing: 0.14em;
+.pg-industry .ci-travel path {
+  stroke-width: 2.35;
+  stroke-dasharray: 0.1 10;
 }
 
-@media (max-width: 1200px) {
-  .pg-industry .v10-path {
-    gap: 10px;
+.pg-industry .ci-node {
+  width: min(173px, calc(100% - 10px));
+  padding: 10px 3px;
+  border: 1px solid var(--ci-line);
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(11px, 1.7vw, 14.5px);
+  font-weight: 690;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.pg-industry .ci-strategy {
+  grid-area: strategy;
+}
+
+.pg-industry .ci-commercialization {
+  grid-area: commercialization;
+}
+
+.pg-industry .ci-education {
+  grid-area: education;
+}
+
+.pg-industry .ci-adoption {
+  grid-area: adoption;
+}
+
+.pg-industry .ci-feedback {
+  grid-area: feedback;
+}
+
+.pg-industry .ci-company {
+  grid-area: company;
+  width: min(215px, calc(100% - 10px));
+  padding-inline: 6px;
+  border-color: #b69860;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 4px #ece2ce;
+}
+
+.pg-industry .ci-hub {
+  grid-area: hub;
+  z-index: 1;
+  width: clamp(154px, 29vw, 220px);
+  padding: 13px 8px 16px;
+  border: 1px solid #b4975c;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 5px var(--ci-gold-light);
+  color: var(--ink);
+  text-align: center;
+}
+
+.pg-industry .ci-hub-logo {
+  display: block;
+  width: 40px;
+  height: auto;
+  margin: 2px auto 0;
+  filter: brightness(0);
+}
+
+.pg-industry .ci-hub-line {
+  display: block;
+  width: 2px;
+  height: 19px;
+  margin: 6px auto 3px;
+  background: repeating-linear-gradient(to bottom, var(--ci-gold) 0 2px, transparent 2px 6px);
+}
+
+.pg-industry .ci-hub-insight {
+  display: block;
+  font-size: clamp(16px, 2.7vw, 20px);
+  letter-spacing: -0.02em;
+}
+
+/* Phones: a shorter map, and boxes that use their whole column. */
+@media (max-width: 580px) {
+  .pg-industry .ci-figure {
+    padding-top: 42px;
+  }
+
+  .pg-industry .ci-map {
+    height: 320px;
+  }
+
+  .pg-industry .ci-node {
+    width: calc(100% - 6px);
+    padding-inline: 2px;
+  }
+
+  .pg-industry .ci-company {
+    padding-inline: 4px;
   }
 }
 
-/* One column: the connector becomes a short stem between the source and the paths. */
-@media (max-width: 850px) {
-  .pg-industry .v10-diagram {
-    grid-template-columns: 1fr;
-    padding: 24px 24px 0;
+@media (max-width: 390px) {
+  .pg-industry .ci-commercialization {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* The marks travel only when motion is welcome; Pause animation holds them. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-industry .ci-travel path {
+    animation: industry-ci-travel 1.35s linear infinite;
   }
 
-  .pg-industry .v10-source {
-    min-height: 190px;
+  .pg-industry .ci-travel path:nth-child(even) {
+    animation-direction: reverse;
+    animation-delay: -0.45s;
   }
 
-  .pg-industry .v10-connector {
+  .pg-industry .ci-travel path:last-child {
+    animation-duration: 1.55s;
+  }
+
+  .pg-industry .ci-hub-line {
+    animation: industry-ci-connect 0.75s linear infinite;
+  }
+
+  .pg-industry .ci-figure.is-paused :is(.ci-travel path, .ci-hub-line) {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-industry .ci-motion {
     display: none;
   }
+}
 
-  .pg-industry .v10-paths {
-    position: relative;
-    margin-top: 20px;
-  }
-
-  .pg-industry .v10-paths::before {
-    content: "";
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    width: 1px;
-    height: 20px;
-    background: var(--ic-bronze);
-  }
-
-  .pg-industry .v10-feedback > span:last-child {
-    display: none;
+@keyframes industry-ci-travel {
+  to {
+    stroke-dashoffset: -10.1;
   }
 }
 
-@media (max-width: 600px) {
-  .pg-industry .v10-diagram {
-    padding: 16px 16px 0;
-  }
-
-  .pg-industry .v10-source {
-    min-height: 180px;
-  }
-
-  .pg-industry .v10-path {
-    grid-template-columns: 22px 32px 1fr;
-    gap: 8px;
-    min-height: 76px;
-    padding: 12px 9px;
-  }
-
-  .pg-industry .v10-path .v10-line-art {
-    width: 30px;
-    height: 30px;
+@keyframes industry-ci-connect {
+  to {
+    background-position: 0 6px;
   }
 }
 
 /* ---------- Method ("Insight matters. So does what happens next."): four steps on black ---------- */
+/* True black, and its grey text in white (Dr. Joy, December 7). */
 .pg-industry .ic-method {
+  --muted-on-dark: #fff;
+  --ic-caption-on-dark: #fff;
   padding-block: var(--section-y);
-  background: var(--ink);
+  background: #000;
   color: #fff;
 }
 
 .pg-industry .ic-method h2 em {
-  color: #888;
+  color: inherit;
   font-style: normal;
 }
 
@@ -1866,10 +1630,25 @@ html:not(.js) .pg-industry .v18-logo-controls {
   aspect-ratio: 1.6 / 1;
 }
 
+/*
+ * Dr. Joy, December 7: less fade at the foot, so the hands and the instrument read clearly. The
+ * sides and top keep the shared feather; the foot fades over the last 3% only, and the crop sits a
+ * little lower so the hands are not cut. The photograph stays black and white.
+ */
+.pg-industry .v11-quote-photo.dj-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(to bottom, transparent, #000 calc(var(--fx) * 0.8), #000 97%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(to bottom, transparent, #000 calc(var(--fx) * 0.8), #000 97%, transparent);
+}
+
 .pg-industry .v11-quote-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 64%;
   filter: grayscale(1) contrast(1.05);
 }
 
@@ -1988,7 +1767,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
 }
 
 .pg-industry .ic-scenario p {
-  color: var(--muted);
+  color: var(--ic-text);
   font-size: var(--fs-small);
   line-height: 1.58;
 }
@@ -2108,7 +1887,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
 }
 
 .pg-industry .ic-engagement p {
-  color: var(--muted);
+  color: var(--ic-text);
   font-size: var(--fs-small);
 }
 
@@ -2139,10 +1918,71 @@ html:not(.js) .pg-industry .v18-logo-controls {
   }
 }
 
+
+/*
+ * Dr. Joy, December 7: a thin gold line across the top of each card, and a link at the foot of
+ * each, down to the form with the card's choice filled in. The card already lifts on hover.
+ */
+.pg-industry .ic-engagement {
+  display: flex;
+  flex-direction: column;
+}
+
+.pg-industry .ic-engagement::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+}
+
+.pg-industry .ic-engagement p {
+  flex: 1;
+}
+
+.pg-industry .ic-engage-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--dur-fast);
+}
+
+.pg-industry .ic-engage-link:hover {
+  color: var(--ic-bronze);
+}
+
+.pg-industry .ic-engage-link > span {
+  transition: transform var(--dur-fast);
+}
+
+.pg-industry .ic-engage-link:hover > span {
+  transform: translateY(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-industry .ic-engage-link:hover > span {
+    transform: none;
+  }
+}
 /* ---------- Commitments ("Four commitments. One standard of care."), on black ---------- */
+/* True black, and its grey text in white (Dr. Joy, December 7). */
 .pg-industry .ic-principles {
+  --muted-on-dark: #fff;
+  --ic-caption-on-dark: #fff;
   padding-block: var(--section-y);
-  background: var(--ink);
+  background: #000;
   color: #fff;
 }
 
@@ -2152,7 +1992,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
 }
 
 .pg-industry .ic-principles h2 span {
-  color: #999;
+  color: inherit;
 }
 
 /* The rule along the top is its own line, so it can draw across before the commitments follow. */
@@ -2188,7 +2028,7 @@ html:not(.js) .pg-industry .v18-logo-controls {
 }
 
 .pg-industry .ic-principle .pnum {
-  color: #ccc;
+  color: #fff;
   font-size: var(--fs-label);
   line-height: 1.3;
 }
@@ -2249,38 +2089,43 @@ html:not(.js) .pg-industry .v18-logo-controls {
   margin: var(--space-3) 0 20px;
 }
 
-.pg-industry .ic-contact p {
+.pg-industry .ic-contact-inner > p {
   max-width: var(--measure-read);
   margin: 0 auto var(--space-4);
-  color: var(--muted);
+  color: var(--ic-text);
 }
 
-/* What a first message might cover: four quiet tags. */
-.pg-industry .ic-brief-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1);
-  margin-bottom: var(--space-4);
+/* The form (Dr. Joy, December 7): the inquiry panel's fields, left-aligned in a column under the paragraph. */
+.pg-industry .ic-form-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left;
 }
 
-.pg-industry .ic-brief-tags span {
-  padding: 8px 13px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  color: var(--muted);
-  font-size: var(--fs-label);
-  line-height: 1.3;
+.pg-industry .ic-form {
+  scroll-margin-top: 110px;
+}
+
+.pg-industry .ic-form .inq-control {
+  transition: background-color 0.4s ease;
+}
+
+/* Filled in by a card's link: a brief warm highlight, so the choice is seen. */
+.pg-industry .ic-form-interest.is-prefilled .inq-control {
+  background-color: #f4ecd8;
+}
+
+.pg-industry .ic-form-done {
+  text-align: center;
 }
 
 .pg-industry .ic-contact .dj-btn {
-  margin: var(--space-1);
+  margin: 0;
 }
 
 @media (max-width: 600px) {
   .pg-industry .ic-contact .dj-btn {
     width: 100%;
-    margin-inline: 0;
     justify-content: space-between;
   }
 }

@@ -13,7 +13,7 @@ export function Hero() {
     <section className="ic-hero" id="industry">
       <div className="ic-hero-copy">
         <span className="dj-label ic-eyebrow reveal">04 / Industry Collaborations</span>
-        <h1 className="reveal delay1">Clinical strategy and education for dental manufacturers and technology companies.</h1>
+        <h1 className="reveal delay1">Clinical strategy and education.</h1>
         <p className="ic-lead reveal delay2">
           I help dental manufacturers and technology companies connect innovation with clinical practice through product strategy,
           commercialization, provider education, and ongoing advisory relationships.
@@ -21,7 +21,7 @@ export function Hero() {
         <div className="reveal delay3">
           <div className="v14-hero-actions">
             <Link className="dj-btn dj-btn--dark" href="#industry-contact">
-              Discuss a Collaboration <span className="dj-arrow" aria-hidden="true">↗</span>
+              Discuss a Collaboration <span aria-hidden="true">↓</span>
             </Link>
             <Link className="dj-link" href="#capabilities">
               Explore capabilities <span aria-hidden="true">↓</span>

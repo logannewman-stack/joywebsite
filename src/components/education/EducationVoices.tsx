@@ -1,4 +1,22 @@
 /**
+ * The nine participant videos, in the approved order. `captions` takes an English WebVTT file
+ * (e.g. "/media/education/testimonial-3-oct-2026.en.vtt"), shown as the video's captions; none
+ * exist yet, so each is null until the caption files are supplied. The two dentists have their
+ * own section ("What dentists say.", EducationDentists) and are not in this gallery.
+ */
+const PARTICIPANT_VIDEOS: { file: string; number: number; date: string; length: string; captions: string | null }[] = [
+  { file: "testimonial-3-oct-2026", number: 3, date: "October 2026", length: "0:55", captions: null },
+  { file: "testimonial-5-apr-2025", number: 5, date: "April 2025", length: "0:23", captions: null },
+  { file: "testimonial-7-jun-2025", number: 7, date: "June 2025", length: "0:41", captions: null },
+  { file: "testimonial-9-nov-2025", number: 9, date: "November 2025", length: "0:50", captions: null },
+  { file: "testimonial-8-nov-2025", number: 8, date: "November 2025", length: "1:18", captions: null },
+  { file: "testimonial-6-jun-2025", number: 6, date: "June 2025", length: "0:30", captions: null },
+  { file: "testimonial-1-oct-2026", number: 1, date: "October 2026", length: "0:23", captions: null },
+  { file: "testimonial-4-apr-2025", number: 4, date: "April 2025", length: "0:17", captions: null },
+  { file: "testimonial-2-oct-2026", number: 2, date: "October 2026", length: "0:30", captions: null },
+];
+
+/**
  * Voices of P3 on marble: four written testimonials, then the nine video testimonials in a
  * strip that scrolls slowly by itself (Pause, previous and next controls; it also stops on
  * hover, focus and while a video plays). The videos load only when played.
@@ -34,7 +52,7 @@ export function EducationVoices() {
               This is a conference like no other. The hands-on component was like no other. This is what hygiene continuing education has
               been missing.
             </blockquote>
-            <figcaption>Amanda Hill</figcaption>
+            <figcaption>Amanda Hill, RDH</figcaption>
           </figure>
           <figure className="v6-q">
             <div aria-hidden="true" className="v6-mark">
@@ -42,7 +60,7 @@ export function EducationVoices() {
             </div>
             <blockquote>
               For someone who has been in dental hygiene for years, this was an amazing refresher for my instrumentation skills and gave me
-              new insight into the new world of digital scanning in the Hygiene workflow.
+              new insight into the new world of digital scanning in the hygiene workflow.
             </blockquote>
             <figcaption>{"India Chance | P3 Participant & Trainer"}</figcaption>
           </figure>
@@ -84,222 +102,33 @@ export function EducationVoices() {
         id="p13-video-carousel"
         tabIndex={0}
       >
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 3, October 2026"
-              controls
-              playsInline
-              poster="/media/education/testimonial-3-oct-2026-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-3-oct-2026.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>October 2026</small>
+        {PARTICIPANT_VIDEOS.map((v) => (
+          <figure className="p12-video" key={v.file}>
+            <div className="p12-frame">
+              <video
+                aria-label={`P3 participant testimonial ${v.number}, ${v.date}`}
+                controls
+                playsInline
+                poster={`/media/education/${v.file}-poster.webp`}
+                preload="none"
+              >
+                <source src={`/media/education/${v.file}.mp4`} type="video/mp4" />
+                {v.captions && <track kind="captions" src={v.captions} srcLang="en" label="English" default />}
+                Your browser does not support embedded video.
+              </video>
+              <button aria-label="Play participant testimonial" className="p14-play" type="button">
+                <span aria-hidden="true">▶</span>
+              </button>
             </div>
-            <span>0:55</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 5, April 2025"
-              controls
-              playsInline
-              poster="/media/education/testimonial-5-apr-2025-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-5-apr-2025.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>April 2025</small>
-            </div>
-            <span>0:23</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 7, June 2025"
-              controls
-              playsInline
-              poster="/media/education/testimonial-7-jun-2025-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-7-jun-2025.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>June 2025</small>
-            </div>
-            <span>0:41</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 9, November 2025"
-              controls
-              playsInline
-              poster="/media/education/testimonial-9-nov-2025-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-9-nov-2025.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>November 2025</small>
-            </div>
-            <span>0:50</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 8, November 2025"
-              controls
-              playsInline
-              poster="/media/education/testimonial-8-nov-2025-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-8-nov-2025.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>November 2025</small>
-            </div>
-            <span>1:18</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 6, June 2025"
-              controls
-              playsInline
-              poster="/media/education/testimonial-6-jun-2025-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-6-jun-2025.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>June 2025</small>
-            </div>
-            <span>0:30</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 1, October 2026"
-              controls
-              playsInline
-              poster="/media/education/testimonial-1-oct-2026-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-1-oct-2026.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>October 2026</small>
-            </div>
-            <span>0:23</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 4, April 2025"
-              controls
-              playsInline
-              poster="/media/education/testimonial-4-apr-2025-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-4-apr-2025.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>April 2025</small>
-            </div>
-            <span>0:17</span>
-          </figcaption>
-        </figure>
-        <figure className="p12-video">
-          <div className="p12-frame">
-            <video
-              aria-label="P3 participant testimonial 2, October 2026"
-              controls
-              playsInline
-              poster="/media/education/testimonial-2-oct-2026-poster.webp"
-              preload="none"
-            >
-              <source src="/media/education/testimonial-2-oct-2026.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-            <button aria-label="Play participant testimonial" className="p14-play" type="button">
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
-          <figcaption>
-            <div>
-              <strong>P3 Participant</strong>
-              <small>October 2026</small>
-            </div>
-            <span>0:30</span>
-          </figcaption>
-        </figure>
+            <figcaption>
+              <div>
+                <strong>P3 Participant</strong>
+                <small>{v.date}</small>
+              </div>
+              <span>{v.length}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );

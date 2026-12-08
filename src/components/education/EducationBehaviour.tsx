@@ -18,6 +18,7 @@ const init: Init = (root, scope) => {
   curriculum(root, scope);
   workshopStepper(root, scope);
   pauseControl(scope, root.querySelector(".gallery .mz"), root.querySelector(".mz-pause"), "photos");
+  mosaicColour(root, scope);
   pauseControl(scope, root.querySelector(".v34-pathway"), root.querySelector(".v34-pause"), "motion");
   videoCarousel(root, scope);
   timelinePhotos(root, scope);
@@ -38,6 +39,8 @@ function entrances(root: HTMLElement, scope: Scope) {
   scope.reveal(root.querySelectorAll("#why .v19-journey"), "v19-in", { threshold: 0.18 });
   scope.reveal(root.querySelectorAll(".t36-rail"), "go", { threshold: 0.01 });
   scope.reveal(root.querySelectorAll(".v30-branch"), "v30-start", { threshold: 0.2 });
+  // "What dentists say.": the gold line draws across the top of the block.
+  scope.reveal(root.querySelectorAll(".dent-box"), "dent-in", { threshold: 0.15 });
 }
 
 /**
@@ -96,8 +99,19 @@ function curriculum(root: HTMLElement, scope: Scope) {
     void detail.offsetWidth;
     detail.classList.add("v20-change");
   };
+  // On a phone the description sits under all nine topics: after a tap, bring it into view if it
+  // is not already (Dr. Joy, December 7).
+  const reveal = () => {
+    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    const rect = detail.getBoundingClientRect();
+    if (rect.top >= 0 && rect.bottom <= window.innerHeight) return;
+    detail.scrollIntoView({ block: "nearest", behavior: scope.reduced() ? "auto" : "smooth" });
+  };
   topics.forEach((topic) => {
-    scope.on(topic, "click", () => select(topic));
+    scope.on(topic, "click", () => {
+      select(topic);
+      reveal();
+    });
     scope.on(topic, "pointerenter", (event: PointerEvent) => {
       if (event.pointerType === "mouse") select(topic);
     });
@@ -128,5 +142,39 @@ function pauseControl(scope: Scope, target: Element | null, button: HTMLButtonEl
   scope.add(() => {
     target.classList.remove("is-paused");
     button.setAttribute("aria-pressed", "false");
+  });
+}
+
+/**
+ * The mosaic's photographs turn to colour on a tap and with the keyboard, as they do under the
+ * pointer (Dr. Joy, December 7). Each photograph is a button: choosing it keeps it in colour
+ * (aria-pressed) until another is chosen or it is chosen again. The mosaic is a single Tab stop;
+ * the arrow keys, Home and End move between the photographs, and focus shows each in colour.
+ */
+function mosaicColour(root: HTMLElement, scope: Scope) {
+  const tiles = [...root.querySelectorAll<HTMLButtonElement>(".gallery .mz-tile")];
+  if (!tiles.length) return;
+  const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+  const press = (chosen: HTMLButtonElement | null) => tiles.forEach((tile) => tile.setAttribute("aria-pressed", String(tile === chosen)));
+  const rove = (current: HTMLButtonElement) => tiles.forEach((tile) => (tile.tabIndex = tile === current ? 0 : -1));
+  const moveTo = (index: number) => {
+    const next = tiles[(index + tiles.length) % tiles.length];
+    rove(next);
+    next.focus();
+  };
+  tiles.forEach((tile, index) => {
+    scope.on(tile, "click", () => press(tile.getAttribute("aria-pressed") === "true" ? null : tile));
+    scope.on(tile, "focus", () => rove(tile));
+    scope.on(tile, "keydown", (event: KeyboardEvent) => {
+      if (event.key in keys) moveTo(index + keys[event.key]);
+      else if (event.key === "Home") moveTo(0);
+      else if (event.key === "End") moveTo(tiles.length - 1);
+      else return;
+      event.preventDefault();
+    });
+  });
+  scope.add(() => {
+    press(null);
+    rove(tiles[0]);
   });
 }

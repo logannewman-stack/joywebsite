@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { inquiryTypes, optIns, programChoices, type InquiryType } from "@/content/integrations";
+import { handsOnExperiences, inquiryTypes, noPhoneTypes, optIns, programChoices, type InquiryType } from "@/content/integrations";
 import { CheckGroup, Consent, Field, Select, TextArea } from "./fields";
 import { useInlineValidation } from "./validation";
 import {
@@ -92,6 +92,8 @@ function TypeFields({ type, preset, draft, programFirst }: { type: InquiryType; 
           />
         </>
       );
+    case "p3_handson":
+      return <Select label="Which P3 experience?" name="experience" options={[...handsOnExperiences]} defaultValue={preset.experience} />;
     case "general":
       return <Field label="Organization" name="organization" autoComplete="organization" defaultValue={preset.organization} />;
     default:
@@ -145,6 +147,7 @@ export function InquiryForm({
   const formRef = useInlineValidation();
   const meta = inquiryTypes[type];
   const isInterest = type === "p3_interest";
+  const askPhone = !noPhoneTypes.includes(type);
 
   // A failed send moves focus to the message, so it is read out and in view.
   useEffect(() => {
@@ -199,8 +202,9 @@ export function InquiryForm({
         <Field label="First name" name="first_name" required autoComplete="given-name" defaultValue={seed.first_name} />
         <Field label="Last name" name="last_name" required autoComplete="family-name" defaultValue={seed.last_name} />
       </div>
-      <div className="inq-pair">
+      <div className={askPhone ? "inq-pair" : undefined}>
         <Field label="Email" name="email" type="email" required autoComplete="email" defaultValue={seed.email} inputProps={emailInputProps} />
+        {askPhone && (
         <Field
           label={isInterest ? "Mobile phone" : "Phone"}
           name="phone"
@@ -217,6 +221,7 @@ export function InquiryForm({
             onInput: (e) => e.currentTarget.setCustomValidity(""),
           }}
         />
+        )}
       </div>
 
       <TypeFields type={type} preset={seed} draft={draft} programFirst={programFirst} />
