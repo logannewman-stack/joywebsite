@@ -1,5 +1,7 @@
+import { InterestLink } from "./interest";
+
 /**
- * The P3 formats: four rows (each a whole-row email inquiry that turns black on hover and
+ * The P3 formats: four rows (each a whole-row link to the interest form, with its experience chosen, that turns black on hover and
  * focus) and the two special editions.
  */
 export function EducationFormats() {
@@ -22,7 +24,7 @@ export function EducationFormats() {
           </p>
         </div>
         <div className="format-list">
-          <a className="format-row v27-row" href="mailto:info@drjoyrdh.com?subject=P3%20Annual%20Conference%20attendance%20inquiry">
+          <InterestLink className="format-row v27-row" experience="P3 Annual Conference">
             <span className="v27-index">01</span>
             <div className="v27-name">
               <span className="v27-audience">Attend the experience</span>
@@ -52,8 +54,8 @@ export function EducationFormats() {
                 <path d="M8 3v6m8-6v6M4 11h16m-11 5h2m3 0h2" />
               </svg>
             </span>
-          </a>
-          <a className="format-row v27-row" href="mailto:info@drjoyrdh.com?subject=Bring%20P3%20Interactive%20to%20a%20conference">
+          </InterestLink>
+          <InterestLink className="format-row v27-row" experience="P3 Interactive">
             <span className="v27-index">02</span>
             <div className="v27-name">
               <span className="v27-audience">Large-group conference education</span>
@@ -62,7 +64,7 @@ export function EducationFormats() {
             <div className="v27-details">
               <p>
                 A large-group conference experience combining clinical discussion, demonstrations, guided activities, and selected hands-on
-                learning. Designed to engage groups of up to 150, depending on the setting.
+                learning. Designed to engage groups of 50 to 200, depending on the setting.
               </p>
               <span className="v27-cta">
                 Bring P3 Interactive to your conference <span aria-hidden="true">↗</span>
@@ -83,8 +85,8 @@ export function EducationFormats() {
                 <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1" />
               </svg>
             </span>
-          </a>
-          <a className="format-row v27-row" href="mailto:info@drjoyrdh.com?subject=Bring%20P3%20Mini%20to%20a%20conference">
+          </InterestLink>
+          <InterestLink className="format-row v27-row" experience="P3 Mini">
             <span className="v27-index">03</span>
             <div className="v27-name">
               <span className="v27-audience">Focused conference workshops</span>
@@ -113,8 +115,8 @@ export function EducationFormats() {
                 <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v8" />
               </svg>
             </span>
-          </a>
-          <a className="format-row v27-row" href="mailto:info@drjoyrdh.com?subject=P3%20In-Office%20Team%20Training%20inquiry">
+          </InterestLink>
+          <InterestLink className="format-row v27-row" experience="P3 In-Office Team Training">
             <span className="v27-index">04</span>
             <div className="v27-name">
               <span className="v27-audience">Private dental team education</span>
@@ -143,14 +145,14 @@ export function EducationFormats() {
                 <path d="M4 21V3h12v18M2 21h20m-6-10h4v10M8 7h4m-4 4h4m-4 4h4" />
               </svg>
             </span>
-          </a>
+          </InterestLink>
         </div>
         <div className="v27-special">
           <div className="v27-special-label">
             <span className="dj-label dj-label--plain">Special editions</span>
           </div>
           <div className="v27-special-grid">
-            <a className="v27-edition" href="mailto:info@drjoyrdh.com?subject=P3%20Scale%20by%20the%20Sea%20interest%20list">
+            <InterestLink className="v27-edition" experience="P3 Scale by the Sea">
               <svg
                 className="v27-icon"
                 viewBox="0 0 24 24"
@@ -168,8 +170,8 @@ export function EducationFormats() {
                 <p>A destination edition of P3, planned for spring 2027. Details are announced separately.</p>
                 <span className="v27-cta">Join the interest list ↗</span>
               </div>
-            </a>
-            <a className="v27-edition" href="mailto:info@drjoyrdh.com?subject=P3%20Certificate%20Course%20inquiry">
+            </InterestLink>
+            <InterestLink className="v27-edition" experience="P3 Certificate Course">
               <svg
                 className="v27-icon"
                 viewBox="0 0 24 24"
@@ -188,7 +190,7 @@ export function EducationFormats() {
                 <p>A two-day, assessment-based course in selected clinical skills. The first cohort met in October 2026.</p>
                 <span className="v27-cta">Ask about the next cohort ↗</span>
               </div>
-            </a>
+            </InterestLink>
           </div>
         </div>
       </div>

@@ -63,7 +63,7 @@ export function EducationHero() {
           </p>
           <div className="hero-actions">
             <a className="dj-btn dj-btn--dark" href="#in-the-room">
-              Explore the experience <span aria-hidden="true">↗</span>
+              See P3 in Action <span aria-hidden="true">↗</span>
             </a>
             <a className="dj-btn dj-btn--light" href="#why">
               Why I created P3 <span aria-hidden="true">↓</span>

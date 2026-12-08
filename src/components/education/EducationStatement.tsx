@@ -7,7 +7,10 @@ export function EducationStatement() {
           Clinical skills <span className="statement-sep">/</span> New technology <span className="statement-sep">/</span> Professional
           confidence
         </p>
-        <p className="statement-detail">Created by Dr. Joy Void-Holmes, DHSc, RDH</p>
+        {/* The line is set in capitals; the credential keeps its own lowercase c (Dr. Joy, December 7). */}
+        <p className="statement-detail">
+          Created by Dr. Joy Void-Holmes, <span className="statement-credential">DHSc</span>, RDH
+        </p>
       </div>
     </div>
   );

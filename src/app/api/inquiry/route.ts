@@ -1,4 +1,13 @@
-import { inquiryTypes, optIns, optInsVersion, optInTypes, programChoices, type InquiryType } from "@/content/integrations";
+import {
+  collaborationInterests,
+  handsOnExperiences,
+  inquiryTypes,
+  optIns,
+  optInsVersion,
+  optInTypes,
+  programChoices,
+  type InquiryType,
+} from "@/content/integrations";
 
 /**
  * Receives every form on the site and forwards it to GoHighLevel.
@@ -12,6 +21,9 @@ import { inquiryTypes, optIns, optInsVersion, optInTypes, programChoices, type I
  * The payload carries `tags` (one per inquiry type) so the GoHighLevel workflow can
  * apply the right tag and route the lead. Other fields:
  *   program                    Speaking form: the program a planner picked (or "Not sure yet")
+ *   experience                 Hands-On Education interest form: the P3 experience chosen
+ *   interest                   Industry Collaborations form: the way of working together chosen
+ *   company, product, audience, challenge, timeline   Industry Collaborations form fields
  *   sponsor_opt_in, sms_opt_in Booleans; false unless the box was checked
  *   sponsor_consent_text,      The exact opt-in wording the person agreed to,
  *   sms_consent_text           present only when that box was checked,
@@ -84,6 +96,14 @@ export async function POST(request: Request) {
   if (fields.program !== undefined && (typeof fields.program !== "string" || !programChoices.includes(fields.program))) {
     delete fields.program;
   }
+
+  // The Hands-On Education experience and the Industry Collaborations interest must be one of the page's own choices.
+  const oneOf = (key: string, choices: readonly string[]) => {
+    const value = fields[key];
+    if (value !== undefined && (typeof value !== "string" || !choices.includes(value))) delete fields[key];
+  };
+  oneOf("experience", handsOnExperiences);
+  oneOf("interest", collaborationInterests);
 
   // The newsletter opens only with its own webhook, once the email service and sending schedule are
   // approved (Dr. Joy's guide): the shared inquiry webhook never subscribes anyone.

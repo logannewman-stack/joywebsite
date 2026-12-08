@@ -1,6 +1,8 @@
+import { InterestLink } from "./interest";
+
 /**
  * The invitation on black: three ways in (attend, bring P3 to a conference, bring it to a
- * team), each an email inquiry, strung on the dotted pathway that drifts across the band.
+ * team), each opening the interest form with its experience chosen, strung on the dotted pathway that drifts across the band.
  * The pathway moves for as long as the page is open, so it has a pause control (not in the
  * design; added for visitors who need the motion to stop).
  */
@@ -22,7 +24,7 @@ export function EducationInvite() {
         </header>
         <div className="v30-choices v34-pathway">
           <span className="v34-dots" aria-hidden="true" />
-          <a className="v30-choice" href="mailto:info@drjoyrdh.com?subject=P3%20event%20attendance%20inquiry">
+          <InterestLink className="v30-choice" experience="P3 Annual Conference">
             <span className="v34-node">
               <svg
                 className="v30-icon"
@@ -43,8 +45,8 @@ export function EducationInvite() {
             <span className="v30-arrow" aria-hidden="true">
               ↗
             </span>
-          </a>
-          <a className="v30-choice" href="mailto:info@drjoyrdh.com?subject=Bring%20P3%20to%20my%20conference">
+          </InterestLink>
+          <InterestLink className="v30-choice" experience="P3 Interactive">
             <span className="v34-node">
               <svg
                 className="v30-icon"
@@ -65,8 +67,8 @@ export function EducationInvite() {
             <span className="v30-arrow" aria-hidden="true">
               ↗
             </span>
-          </a>
-          <a className="v30-choice" href="mailto:info@drjoyrdh.com?subject=P3%20In-Office%20Team%20Training%20inquiry">
+          </InterestLink>
+          <InterestLink className="v30-choice" experience="P3 In-Office Team Training">
             <span className="v34-node">
               <svg
                 className="v30-icon"
@@ -87,7 +89,7 @@ export function EducationInvite() {
             <span className="v30-arrow" aria-hidden="true">
               ↗
             </span>
-          </a>
+          </InterestLink>
         </div>
         <button className="v34-pause" type="button" aria-pressed="false">
           Pause motion <span aria-hidden="true">❚❚</span>

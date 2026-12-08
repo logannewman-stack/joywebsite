@@ -91,9 +91,11 @@ export function EducationWorkshop() {
             <figure className="p13-inline-quote reveal">
               <blockquote>
                 “One of my main takeaways is that everyone, whether they were an attendee, staff, lecturer, or proctor worked in unison with
-                each other to provide a “safe space” for all.”
+                each other to provide a ‘safe space’ for all.”
               </blockquote>
-              <figcaption>Dovetta Johnson | P3 Exhibitor</figcaption>
+              <figcaption>
+                <span className="p14-name">Dovetta Johnson</span> | P3 Exhibitor
+              </figcaption>
             </figure>
           </div>
         </div>

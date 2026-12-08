@@ -1,5 +1,22 @@
-import { LineArt } from "./LineArt";
+import Image from "next/image";
 
+/** The six connections drawn from the hub, in the graphic's 1000 x 362 frame. */
+const ROUTES = [
+  "M500 173.4 C444 108 322 29 166.7 29",
+  "M500 173.4 L500 29",
+  "M500 173.4 C556 108 678 29 833.3 29",
+  "M500 173.4 C444 242 322 325 166.7 325",
+  "M500 173.4 L500 325",
+  "M500 173.4 C556 242 678 325 833.3 325",
+];
+
+/**
+ * "Clinical insight. Strategic application.": the label, heading and paragraph as approved, and
+ * Dr. Joy's graphic ("Clinical Insight Graphic", December 7). Clinical insight sits at the centre;
+ * gold lines run from it to the six boxes, with small gold marks travelling along them. That motion
+ * runs on its own, so it has a Pause animation control (IndustryBehaviour), and it stands still for
+ * visitors who ask for reduced motion.
+ */
 export function Insight() {
   return (
     <section className="v10-insight" id="clinical-to-market">
@@ -17,70 +34,43 @@ export function Insight() {
             The clinical perspective connects what companies build, how they introduce it, and how professionals use it in practice.
           </p>
         </div>
-        <div
-          aria-label="Clinical insight connects to product strategy, commercialization, education, and adoption in practice"
-          className="v10-diagram reveal"
-          role="group"
+        <figure
+          className="ci-figure reveal"
+          aria-label="Dr. Joy’s clinical insight connects directly to product strategy, commercialization, education, adoption in practice, feedback from practice, and the dental manufacturer or technology company."
         >
-          <div className="v10-source">
-            <span className="v10-diagram-kicker">THE FOUNDATION</span>
-            <LineArt name="develop" />
-            <h3>Clinical insight</h3>
-            <p>{"Evidence, workflow, and the clinician's perspective."}</p>
-          </div>
-          {/* The connector: one line from the source to a junction, then a branch to each path. */}
-          <div aria-hidden="true" className="v10-connector">
-            <span className="v10-wire v10-trunk" />
-            <span className="v10-wire v10-spine v10-spine--up" />
-            <span className="v10-wire v10-spine v10-spine--down" />
-            <span className="v10-wire v10-branch" />
-            <span className="v10-wire v10-branch" />
-            <span className="v10-wire v10-branch" />
-            <span className="v10-wire v10-branch" />
-            <span className="v10-junction" />
-          </div>
-          <div className="v10-paths">
-            <div className="v10-path">
-              <span className="v10-path-num">01</span>
-              <LineArt name="position" />
-              <div>
-                <h3>Product strategy</h3>
-                <p>Clinical relevance and market positioning</p>
-              </div>
+          <button className="ci-motion" type="button">
+            Pause animation
+          </button>
+          <div className="ci-map">
+            <svg className="ci-lines" viewBox="0 0 1000 362" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <g className="ci-base">
+                {ROUTES.map((d) => (
+                  <path key={d} d={d} />
+                ))}
+              </g>
+              <g className="ci-travel">
+                {ROUTES.map((d) => (
+                  <path key={d} d={d} />
+                ))}
+              </g>
+            </svg>
+            <div className="ci-hub">
+              <Image className="ci-hub-logo" src="/media/industry/dj-monogram.png" alt="Dr. Joy RDH monogram" width={280} height={300} />
+              <span className="ci-hub-line" aria-hidden="true" />
+              <strong className="ci-hub-insight">Clinical Insight</strong>
             </div>
-            <div className="v10-path">
-              <span className="v10-path-num">02</span>
-              <LineArt name="introduce" />
-              <div>
-                <h3>Commercialization</h3>
-                <p>Launch planning and professional engagement</p>
-              </div>
-            </div>
-            <div className="v10-path">
-              <span className="v10-path-num">03</span>
-              <LineArt name="educate" />
-              <div>
-                <h3>Education</h3>
-                <p>Clinical protocols and provider confidence</p>
-              </div>
-            </div>
-            <div className="v10-path">
-              <span className="v10-path-num">04</span>
-              <LineArt name="engage" />
-              <div>
-                <h3>Adoption in practice</h3>
-                <p>Workflow fit and feedback from the field</p>
-              </div>
+            <div className="ci-node ci-strategy">Product Strategy</div>
+            <div className="ci-node ci-commercialization">Commercialization</div>
+            <div className="ci-node ci-education">Education</div>
+            <div className="ci-node ci-adoption">Adoption in Practice</div>
+            <div className="ci-node ci-feedback">Feedback from practice</div>
+            <div className="ci-node ci-company">
+              Dental manufacturer
+              <br />
+              or technology company
             </div>
           </div>
-          <div className="v10-feedback">
-            <span aria-hidden="true" className="v10-feedback-mark">
-              ↺
-            </span>
-            <p>Feedback from practice informs the next decision.</p>
-            <span>CONTINUOUS CLINICAL PERSPECTIVE</span>
-          </div>
-        </div>
+        </figure>
       </div>
     </section>
   );

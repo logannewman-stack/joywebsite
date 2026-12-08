@@ -121,7 +121,7 @@ const COLUMNS: { drift: string; offset: string; tiles: { alt: string; src: strin
 
 /**
  * Real people, real participation: the black-and-white mosaic of P3 events. A photograph turns
- * to colour under the pointer. The columns drift on wide screens; "Pause photos" (an addition
+ * to colour under the pointer, on a tap and with the keyboard (focus, or Enter / Space). The columns drift on wide screens; "Pause photos" (an addition
  * to the design, which had no control) stops them, as do hover, focus and reduced motion.
  * The heading sits in the centred container; the mosaic runs the full width of the screen.
  */
@@ -138,18 +138,20 @@ export function EducationGallery() {
               Real participation.
             </h2>
           </div>
-          <p>Moments from P3 events since 2022. Hover over a photograph to see it in color.</p>
+          <p>Moments from P3 events since 2022. Hover over or tap a photograph to see it in color.</p>
         </div>
       </div>
       {/* The mosaic runs the full width of the screen, fading out at both sides. */}
       <div className="mz-band">
-        <div className="mz">
-          {COLUMNS.map((column) => (
+        <div className="mz" role="group" aria-label="Photographs from P3 events">
+          {COLUMNS.map((column, c) => (
             <div className={`mz-col ${column.drift}`} key={column.tiles[0].src} style={{ "--mz-offset": column.offset } as CSSProperties}>
-              {column.tiles.map((tile) => (
-                <div className="mz-tile" key={tile.src}>
+              {column.tiles.map((tile, t) => (
+                // A button, so a tap or a key shows the photograph in colour as hovering does (Dr. Joy,
+                // December 7). The mosaic is one stop for Tab; the arrow keys move between photographs.
+                <button className="mz-tile" type="button" aria-pressed="false" tabIndex={c === 0 && t === 0 ? 0 : -1} key={tile.src}>
                   <Image alt={tile.alt} src={tile.src} width={tile.size ?? 440} height={tile.size ?? 440} quality={90} sizes="(max-width: 900px) 50vw, 10vw" />
-                </div>
+                </button>
               ))}
             </div>
           ))}

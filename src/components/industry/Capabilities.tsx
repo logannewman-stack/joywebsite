@@ -1,13 +1,84 @@
-import Link from "next/link";
+"use client";
+
+import { useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { LineArt } from "./LineArt";
 
+/** The five capabilities: the black bar's names, and Dr. Joy's shorter wording (December 7). */
+const CAPABILITIES = [
+  {
+    art: "develop",
+    name: "Develop",
+    hint: "Clinical requirements",
+    title: "Clinical Product Development & Innovation Advisory",
+    text: "I help product teams identify where a proposed feature fits into clinical workflow and what needs to change before development moves forward.",
+    deliverables: "Workflow mapping, prototype feedback, and prioritized clinical requirements.",
+  },
+  {
+    art: "position",
+    name: "Position",
+    hint: "Market relevance",
+    title: "Product Positioning & Market Strategy",
+    text: "I help companies identify what clinicians value, where a product stands apart, and how to communicate its benefits accurately.",
+    deliverables: "Clinician needs analysis, competitive review, and positioning recommendations.",
+  },
+  {
+    art: "introduce",
+    name: "Introduce",
+    hint: "Launch support",
+    title: "Product Commercialization & Launch Support",
+    text: "I help companies align clinical education, sales readiness, and professional engagement for a product launch.",
+    deliverables: "Clinical launch plan, educator and sales training, and conference activation plans.",
+  },
+  {
+    art: "educate",
+    name: "Educate",
+    hint: "Clinical protocols",
+    title: "Clinical Education & Protocol Development",
+    text: "I develop training and practical protocols that show clinicians when and how to use a product appropriately.",
+    deliverables: "Continuing education curricula, hands-on training, and clinical protocols.",
+  },
+  {
+    art: "engage",
+    name: "Engage",
+    hint: "Professional networks",
+    title: "KOL Development & Professional Engagement",
+    text: "I serve as a clinical key opinion leader and help companies define, recruit for, and support their own advocate programs.",
+    deliverables: "Clinical KOL engagements, advocate recruitment support, and educator onboarding.",
+  },
+] as const;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const total = pad(CAPABILITIES.length);
+
 /**
- * "Five ways I support innovation": the stepper (five nodes that jump to their rows, through
- * next/link like every in-page link here) and the five capability rows. A pathway runs down the
- * rows' left edge from one row's dot to the next, and fills as the visitor reads down
- * (IndustryBehaviour; the line itself is drawn in CSS).
+ * "Five ways I support innovation", in the horizontal layout (Dr. Joy, December 7: Option B of
+ * "Five Capabilities Layout"). The black bar keeps the five names; under it one capability shows
+ * at a time, chosen from the bar, with the arrows and the "01 / 05" counter, or on a phone by a
+ * swipe. It never advances by itself. Without scripts the five capabilities stand one under the
+ * other.
  */
 export function Capabilities() {
+  const [current, setCurrent] = useState(0);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+
+  const show = (index: number) => {
+    if (index < 0 || index >= CAPABILITIES.length) return;
+    setCurrent(index);
+  };
+
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(t.clientY - start.y) * 1.5) return;
+    show(current + (dx < 0 ? 1 : -1));
+  };
+
   return (
     <section className="ic-capabilities" id="capabilities">
       <div className="dj-wrap">
@@ -23,199 +94,79 @@ export function Capabilities() {
             choices.
           </p>
         </div>
-        <div aria-label="Five connected areas of clinical strategy expertise" className="ic-story reveal">
-          <div className="ic-story-top">
-            <span className="ic-story-kicker">THE CONNECTED PERSPECTIVE</span>
-            <p>Different entry points. One clinical perspective.</p>
+        <div className="ic-capability-box reveal">
+          <div aria-label="Five connected areas of clinical strategy expertise" className="ic-story" role="group">
+            <div className="ic-story-top">
+              <span className="ic-story-kicker">THE CONNECTED PERSPECTIVE</span>
+              <p>Different entry points. One clinical perspective.</p>
+            </div>
+            <div className="ic-story-nodes" data-step={current}>
+              <span aria-hidden="true" className="ic-story-rail">
+                <span className="ic-story-rail-fill" />
+              </span>
+              {CAPABILITIES.map((c, i) => (
+                <button
+                  key={c.name}
+                  type="button"
+                  className={i === current ? "ic-story-node is-active" : "ic-story-node"}
+                  aria-pressed={i === current}
+                  aria-controls={`expertise-${i + 1}`}
+                  onClick={() => show(i)}
+                >
+                  <span aria-hidden="true" className="ic-story-dot" />
+                  <span className="ic-story-num">{pad(i + 1)}</span>
+                  <LineArt name={c.art} />
+                  <strong>{c.name}</strong>
+                  <small>{c.hint}</small>
+                </button>
+              ))}
+            </div>
+            <div className="ic-story-bottom">
+              <span className="ic-story-hint">Select a capability to see the details</span>
+            </div>
           </div>
-          <div aria-label="Explore the five areas of expertise" className="ic-story-nodes" role="navigation">
-            <span aria-hidden="true" className="ic-story-rail">
-              <span className="ic-story-rail-fill" />
+
+          <div className="ic-cap-window" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div className="ic-cap-track" style={{ "--ic-slide": current } as CSSProperties}>
+              {CAPABILITIES.map((c, i) => (
+                <article
+                  key={c.title}
+                  className={i === current ? "ic-cap is-on" : "ic-cap"}
+                  id={`expertise-${i + 1}`}
+                  aria-hidden={i !== current}
+                  inert={i !== current}
+                >
+                  <span className="ic-cap-index">
+                    {pad(i + 1)} / {total}
+                  </span>
+                  <div>
+                    <h3>{c.title}</h3>
+                    <p>{c.text}</p>
+                    <p className="ic-cap-deliverables">
+                      <strong>Example deliverables</strong> {c.deliverables}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="ic-cap-controls">
+            <span className="ic-cap-position" role="status">
+              {pad(current + 1)} / {total} · {CAPABILITIES[current].name}
             </span>
-            <Link className="ic-story-node is-active" href="#expertise-1">
-              <span aria-hidden="true" className="ic-story-dot" />
-              <span className="ic-story-num">01</span>
-              <LineArt name="develop" />
-              <strong>Develop</strong>
-              <small>Clinical requirements</small>
-            </Link>
-            <Link className="ic-story-node" href="#expertise-2">
-              <span aria-hidden="true" className="ic-story-dot" />
-              <span className="ic-story-num">02</span>
-              <LineArt name="position" />
-              <strong>Position</strong>
-              <small>Market relevance</small>
-            </Link>
-            <Link className="ic-story-node" href="#expertise-3">
-              <span aria-hidden="true" className="ic-story-dot" />
-              <span className="ic-story-num">03</span>
-              <LineArt name="introduce" />
-              <strong>Introduce</strong>
-              <small>Launch support</small>
-            </Link>
-            <Link className="ic-story-node" href="#expertise-4">
-              <span aria-hidden="true" className="ic-story-dot" />
-              <span className="ic-story-num">04</span>
-              <LineArt name="educate" />
-              <strong>Educate</strong>
-              <small>Clinical protocols</small>
-            </Link>
-            <Link className="ic-story-node" href="#expertise-5">
-              <span aria-hidden="true" className="ic-story-dot" />
-              <span className="ic-story-num">05</span>
-              <LineArt name="engage" />
-              <strong>Engage</strong>
-              <small>Professional networks</small>
-            </Link>
-          </div>
-          <div className="ic-story-bottom">
-            <span aria-live="polite" className="ic-story-status">
-              01 / 05 <b>Clinical Product Development</b>
-            </span>
-            <span className="ic-story-hint">
-              Select a capability or scroll to explore <span aria-hidden="true">↓</span>
-            </span>
-          </div>
-        </div>
-        <div className="ic-services">
-          <div className="ic-service reveal" id="expertise-1">
-            <span aria-hidden="true" className="ic-path-dot" />
-            <div className="ic-index">
-              01 / 05
-              <LineArt name="develop" />
-            </div>
-            <h3>{"Clinical Product Development & Innovation Advisory"}</h3>
-            <div>
-              <div className="service-body">
-                <span className="service-label">THE WORK</span>
-                <p>
-                  I help product teams assess how proposed features and workflows fit everyday dental hygiene practice, identify gaps in
-                  clinical assumptions, and clarify requirements before decisions are finalized.
-                </p>
-              </div>
-              <div className="service-detail">
-                <span className="service-label">POSSIBLE DELIVERABLES</span>
-                <p>
-                  Clinical requirements review; periodontal and hygiene workflow mapping; prototype feedback; prioritized recommendations
-                  for product teams.
-                </p>
-              </div>
-              <div className="service-outcome">
-                <span className="service-label">THE VALUE</span>
-                <p>A prioritized set of clinical requirements and workflow considerations the product team can act on.</p>
-              </div>
-            </div>
-          </div>
-          <div className="ic-service reveal" id="expertise-2">
-            <span aria-hidden="true" className="ic-path-dot" />
-            <div className="ic-index">
-              02 / 05
-              <LineArt name="position" />
-            </div>
-            <h3>{"Product Positioning & Market Strategy"}</h3>
-            <div>
-              <div className="service-body">
-                <span className="service-label">THE WORK</span>
-                <p>
-                  I evaluate the clinical problem a product solves, the benefits clinicians notice, competitive alternatives, and adoption
-                  barriers. Then I help refine the message without sacrificing clinical accuracy.
-                </p>
-              </div>
-              <div className="service-detail">
-                <span className="service-label">POSSIBLE DELIVERABLES</span>
-                <p>
-                  Clinician pain-point analysis; competitive landscape review; product differentiation; positioning and messaging
-                  recommendations.
-                </p>
-              </div>
-              <div className="service-outcome">
-                <span className="service-label">THE VALUE</span>
-                <p>Clearer product messaging aligned with the benefits and concerns clinicians consider.</p>
-              </div>
-            </div>
-          </div>
-          <div className="ic-service reveal" id="expertise-3">
-            <span aria-hidden="true" className="ic-path-dot" />
-            <div className="ic-index">
-              03 / 05
-              <LineArt name="introduce" />
-            </div>
-            <h3>{"Product Commercialization & Launch Support"}</h3>
-            <div>
-              <div className="service-body">
-                <span className="service-label">THE WORK</span>
-                <p>
-                  I help align clinical education, marketing, events, and sales for product introduction, including adapting existing
-                  offerings to U.S. professional expectations when appropriate.
-                </p>
-              </div>
-              <div className="service-detail">
-                <span className="service-label">POSSIBLE DELIVERABLES</span>
-                <p>
-                  Clinical launch recommendations; U.S. education and workflow adaptation; booth and event activation planning; sales and
-                  educator readiness.
-                </p>
-              </div>
-              <div className="service-outcome">
-                <span className="service-label">THE VALUE</span>
-                <p>A clinical launch plan with clearer education priorities and professional engagement activities.</p>
-              </div>
-            </div>
-          </div>
-          <div className="ic-service reveal" id="expertise-4">
-            <span aria-hidden="true" className="ic-path-dot" />
-            <div className="ic-index">
-              04 / 05
-              <LineArt name="educate" />
-            </div>
-            <h3>{"Clinical Education & Protocol Development"}</h3>
-            <div>
-              <div className="service-body">
-                <span className="service-label">THE WORK</span>
-                <p>
-                  I translate clinical evidence and product information into education and practical protocols that help clinicians
-                  understand when, why, and how to use an innovation appropriately.
-                </p>
-              </div>
-              <div className="service-detail">
-                <span className="service-label">POSSIBLE DELIVERABLES</span>
-                <p>CE curriculum; hands-on training; webinars; product application guidance; clinical protocols; trainer education.</p>
-              </div>
-              <div className="service-outcome">
-                <span className="service-label">THE VALUE</span>
-                <p>Training and clinical resources that connect product knowledge with appropriate patient care.</p>
-              </div>
-            </div>
-          </div>
-          <div className="ic-service reveal" id="expertise-5">
-            <span aria-hidden="true" className="ic-path-dot" />
-            <div className="ic-index">
-              05 / 05
-              <LineArt name="engage" />
-            </div>
-            <h3>{"KOL Development & Professional Engagement"}</h3>
-            <div>
-              <div className="service-body">
-                <span className="service-label">THE WORK</span>
-                <p>
-                  I serve as a clinical KOL and educator and help companies define, prepare, and support effective advocate programs.
-                  Professional engagement should create relevant conversation and communicate clinical information responsibly.
-                </p>
-              </div>
-              <div className="service-detail">
-                <span className="service-label">POSSIBLE DELIVERABLES</span>
-                <p>
-                  Direct KOL engagements; KOL role definition and recruitment support; educator onboarding and training; conference
-                  collaboration; professional engagement initiatives.
-                </p>
-              </div>
-              <div className="service-outcome">
-                <span className="service-label">THE VALUE</span>
-                <p>
-                  Credible professional engagement and clearer clinical messages, with defined roles and appropriate education for
-                  advocates.
-                </p>
-              </div>
+            <div className="ic-cap-arrows">
+              <button type="button" aria-label="Previous capability" aria-disabled={current === 0} onClick={() => show(current - 1)}>
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Next capability"
+                aria-disabled={current === CAPABILITIES.length - 1}
+                onClick={() => show(current + 1)}
+              >
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
         </div>
