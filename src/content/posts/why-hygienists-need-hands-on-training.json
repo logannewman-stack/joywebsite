@@ -1,0 +1,664 @@
+{
+  "_id": "post-why-hygienists-need-hands-on-training",
+  "_type": "post",
+  "title": "Why Hygienists Need Hands-On Training",
+  "slug": {
+    "_type": "slug",
+    "current": "why-hygienists-need-hands-on-training"
+  },
+  "subtitle": "What the Evidence Says About Learning and Keeping a Clinical Skill",
+  "excerpt": "We renew CPR every two years. Why not our instrumentation skills?",
+  "categories": [
+    "Clinical Care",
+    "Education"
+  ],
+  "sortDate": "2026-12-02T12:00:00Z",
+  "body": [
+    {
+      "_type": "block",
+      "_key": "b001",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b001s0",
+          "text": "How much does one continuing education course change what we do on Monday morning?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b002",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b002s0",
+          "text": "The evidence gives a clear answer. A Cochrane systematic review, widely regarded as a gold standard for summarizing health care research, examined 215 studies of continuing education meetings for health professionals, from lectures to workshops. Its conclusion was measured. Attending probably does improve what clinicians do in practice, and the improvement is small. In the typical study, about four more clinicians out of every 100 changed what they did. The overall estimate was closer to seven.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b003",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b003s0",
+          "text": "Attending informs. On its own, it rarely changes what the hand does.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b004",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b004s0",
+          "text": "The review could not say which format works best. Motor learning research can.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b005",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b005s0",
+          "text": "Instrumentation is a psychomotor skill, and psychomotor skills follow their own rules. The motor learning literature in dentistry distinguishes two sources of feedback: intrinsic feedback, which the clinician's own senses supply during a movement, and augmented feedback, which arrives from an external source. A scoping review of psychomotor teaching in dental education adds the third requirement, which is constant practice before clinical care.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b006",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b006s0",
+          "text": "A lecture supplies none of the three.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b007",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b007s0",
+          "text": "Here is the part we skip. A license does not change how the hand learns. A clinician with 20 years in practice acquires a new skill the same way a first-year student does: hands on the instrument, feedback from a trained observer, and repetition.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b008",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b008s0",
+          "text": "The CPR Question",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b009",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b009s0",
+          "text": "Let me ask you what I ask every room I teach.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b010",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b010s0",
+          "text": "How many times have you renewed your CPR?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b011",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b011s0",
+          "text": "I started dental hygiene school in 1995. Every two years since, I have renewed mine. That is about 15 times.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b012",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b012s0",
+          "text": "Now the second question. How many times have you performed CPR in a clinical setting?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b013",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b013s0",
+          "text": "For most of us, the answer is never.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b014",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b014s0",
+          "text": "We renew it anyway, and we should. It is a skill we must keep ready.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b015",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b015s0",
+          "text": "Now consider instrumentation. We place a sharp instrument in a patient's mouth. Depending on the clinical scenario, we can do a great deal of good. We can also do harm. That skill takes about two years of supervised clinic to build. Many of us then use it every working day, on six or seven patients, if not more.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b016",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b016s0",
+          "text": "In all my years of license renewal, no one has asked me to demonstrate that I still have it.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b017",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b017s0",
+          "text": "Let that sink in.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b018",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b018s0",
+          "text": "Daily use is not verification. Repetition without external feedback does not make a skill correct. It makes it permanent.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b019",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b019s0",
+          "text": "I advocate for skills assessment at license renewal. We already accept the principle for CPR, a skill most of us will never use. I see no reason to hold instrumentation, a skill we use on every patient, to a lower standard.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b020",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b020s0",
+          "text": "Technology Moves Faster Than Training",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b021",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b021s0",
+          "text": "The need grows because the technology does not stand still.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b022",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b022s0",
+          "text": "One study compared two dental hygiene cohorts taught under different ultrasonic instrumentation curricula. Its premise was that the technology has evolved while it remains unclear whether programs have kept pace, and its authors called for further standardization across programs.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b023",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b023s0",
+          "text": "What school does not teach, practice has to. Here is how practice usually teaches it.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b024",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b024s0",
+          "text": "New technology is purchased. The representative provides one day of training. The next morning, the hygienist is expected to operate it proficiently on a full schedule.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b025",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b025s0",
+          "text": "One day can introduce a skill. It cannot build one.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b026",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b026s0",
+          "text": "What Deeper Learning Requires",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b027",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b027s0",
+          "text": "Hands-on training is not a longer lecture with a device on the table. It has four parts.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b028",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b028s0",
+          "text": "Rationale.",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "b028s1",
+          "text": " Why this tip, this angle, this sequence. A clinician who understands the reasoning can adjust when the patient in the chair does not match the demonstration.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b029",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b029s0",
+          "text": "Transfer.",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "b029s1",
+          "text": " New technique is tied to what the clinician already knows. Adaptation, pressure, and stroke do not disappear. They carry forward.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b030",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b030s0",
+          "text": "Clinical scenarios.",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "b030s1",
+          "text": " The implant. The deep pocket. The patient with sensitivity. Hard and soft tissue that does not respond the way the brochure described.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b031",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b031s0",
+          "text": "Supervised practice.",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "b031s1",
+          "text": " Time to attempt, to be corrected, and to attempt again while a trained observer is still watching.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b032",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b032s0",
+          "text": "That is how a skill moves from something a clinician has seen to something a clinician owns.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b033",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b033s0",
+          "text": "Ask for It",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b034",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b034s0",
+          "text": "Manufacturers, the sale is the start of the education. The clinician who masters your technology becomes its strongest voice.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b035",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b035s0",
+          "text": "Practice owners, you purchased the technology. Budget for the skill. The return on that purchase is in your hygienist's hands.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b036",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b036s0",
+          "text": "Hygienists, stop apologizing for needing more than one day. Every clinical skill you have was built through practice and feedback. This one is no different.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b037",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b037s0",
+          "text": "Before your next course or your next purchase, ask three questions.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b038",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b038s0",
+          "text": "Will the instrument be in my hands?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b039",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b039s0",
+          "text": "Will a trained observer watch me and correct me?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b040",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b040s0",
+          "text": "Can I return with questions after I have used it on patients?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b041",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b041s0",
+          "text": "If the answer is no, you are buying an introduction. Ask for the training.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b042",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "b042s0",
+          "text": "Knowing about a skill is not the same as owning it. Our patients can feel the difference.",
+          "marks": []
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "_type": "source",
+      "_key": "s01",
+      "text": "1. Forsetlund L, O'Brien MA, Forsén L, et al. Continuing education meetings and workshops: effects on professional practice and healthcare outcomes. Cochrane Database of Systematic Reviews. 2021;(9):CD003030.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441047"
+    },
+    {
+      "_type": "source",
+      "_key": "s02",
+      "text": "2. El-Kishawi M, Khalaf K, Winning T. Understanding Motor Skill Learning as Related to Dentistry. Dentistry Journal. 2021;9(6):68.",
+      "url": "https://doi.org/10.3390/dj9060068"
+    },
+    {
+      "_type": "source",
+      "_key": "s03",
+      "text": "3. Ossa G, Jelicic-Mayor M, Ramos-Salinas E, Vidal F, Bäumle R. Teaching strategies and assessment of psychomotor skills in dental education: Scoping Review. Revista Española de Educación Médica. 2025.",
+      "url": "https://revistas.um.es/edumed/article/download/653081/379561/2536071"
+    },
+    {
+      "_type": "source",
+      "_key": "s04",
+      "text": "4. Asadoorian J, Botbyl D, Goulding MJ. Evaluating ultrasonic instrumentation curricular change: an observational comparison study. Canadian Journal of Dental Hygiene. 2022;56(3):115-122.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9674003"
+    }
+  ]
+}

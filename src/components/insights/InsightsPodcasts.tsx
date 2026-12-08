@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { zoomed } from "@/lib/image-sizes";
-import { featuredEpisode as episode, podcastAppearances } from "./content";
+import { featuredEpisode as episode, podcastAppearances, podcastQuote as quote } from "./content";
 
 /** The 26 bars of the panel's waveform, as designed. */
 const WAVE_BARS = Array.from({ length: 26 }, (_, index) => index);
@@ -34,8 +34,9 @@ function PlayIcon() {
  * content column with its details in a slim column beside it (beneath it on
  * smaller screens). Until the visitor presses play it shows the episode's own
  * cover frame; pressing play puts the player in its place (InsightsBehaviour).
- * Without scripts the cover frame links to the recording. The six appearances
- * follow in the same ruled, open style. All of it comes from content.ts.
+ * Without scripts the cover frame links to the recording. The nine appearances
+ * follow in the same ruled, open style, three rows of three. All of it comes
+ * from content.ts.
  */
 export function InsightsPodcasts() {
   return (
@@ -84,6 +85,19 @@ export function InsightsPodcasts() {
                 </span>
               </div>
               <h3>Stay for the conversation.</h3>
+              <figure className="ins-quote">
+                <blockquote>
+                  <p>{`“${quote.text}”`}</p>
+                </blockquote>
+                <figcaption>
+                  {`${quote.by}, `}
+                  <a href={quote.href} rel="noopener noreferrer" target="_blank">
+                    {quote.source}
+                    <span className="dj-visually-hidden"> (opens the recording at this moment, in a new tab)</span>
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                </figcaption>
+              </figure>
               <p>Select the featured episode below and watch the recording right here.</p>
               <div className="ins-wave-row">
                 <div aria-hidden="true" className="ins-wave">
@@ -133,18 +147,14 @@ export function InsightsPodcasts() {
         </div>
         <ul className="ins-podcast-grid" role="list">
           {podcastAppearances.map((item) => (
-            <li className={item.featured ? "reveal ins-playable" : "reveal"} key={`${item.show}-${item.date}`}>
-              <span className="ins-tag">{item.featured ? `${item.date} · Watch here` : item.date}</span>
+            <li className="reveal" key={item.href}>
+              <span className="ins-tag">{item.date}</span>
               <h3>{item.show}</h3>
-              <p>{item.line}</p>
-              {item.href ? (
-                <a className="dj-link" href={item.href} rel="noopener noreferrer" target="_blank">
-                  Open recording
-                  <span className="dj-visually-hidden">{`: ${item.show} (opens in a new tab)`}</span> <span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <small data-review-note>Episode link not yet available</small>
-              )}
+              <p>{item.episode}</p>
+              <a className="dj-link" href={item.href} rel="noopener noreferrer" target="_blank">
+                Open recording
+                <span className="dj-visually-hidden">{`: ${item.show}, ${item.episode} (opens in a new tab)`}</span> <span aria-hidden="true">↗</span>
+              </a>
             </li>
           ))}
         </ul>

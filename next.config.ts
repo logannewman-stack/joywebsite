@@ -85,7 +85,8 @@ const nextConfig: NextConfig = {
       // The course PDFs still carry the old logo and the speaker packet's page counters ("01 of 15").
       // Keep them out of search results until the final versions are in, then remove this rule.
       { source: "/pdfs/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
-    ];
+      // The Sanity Studio, where Dr. Joy edits posts and events (src/lib/cms/README.md), is never indexed.
+      { source: "/studio/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },    ];
   },
 };
 

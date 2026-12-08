@@ -1,61 +1,62 @@
-/** "From Dr. Joy" on marble: the three forthcoming posts. */
-export function InsightsJournal() {
+import Link from "next/link";
+import { categoryLine } from "@/lib/cms/categories";
+import { getLatestPosts } from "@/lib/cms/posts";
+
+/**
+ * The small symbol on each card, by position. None is an arrow (Dr. Joy,
+ * December 7: an arrow there reads as a link of its own).
+ */
+const SYMBOLS = ["✦", "◇", "◎"];
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * "Perspectives", Dr. Joy's blog, on marble: the three newest posts, each card
+ * leading to its post (src/lib/cms/posts.ts; she adds posts in the Studio).
+ * When the blog has more than three posts, a "See all posts" link goes under
+ * the cards (Dr. Joy: not needed for launch).
+ */
+export async function InsightsJournal() {
+  const posts = await getLatestPosts(3);
   return (
     <section className="is-section is-journal" id="journal">
       <div className="dj-wrap">
         <div className="is-head-row reveal">
           <div>
-            <span className="dj-label">01 / From Dr. Joy</span>
-            <h2>From Dr. Joy</h2>
+            <span className="dj-label">01 / The Blog</span>
+            <h2>Perspectives</h2>
+            <p className="ins-byline">by Dr. Joy</p>
           </div>
           <p>
-            My perspectives on clinical practice, education, and the evolving landscape of dental hygiene. A space to examine the evidence,
-            challenge conventional thinking, and continue conversations that matter to our profession.
+            Clinical practice, education, and the evolving landscape of dental hygiene. A space to examine the evidence, challenge
+            conventional thinking, and continue conversations that matter to our profession.
           </p>
         </div>
         <div className="ins-editorial-bar reveal">
-          <span className="dj-label dj-label--plain ins-editorial-mark">A NOTE FROM THE OPERATORY AND BEYOND</span>
-          <p>Clinical questions. Professional perspectives. Practical conversations worth continuing.</p>
+          <span className="dj-label dj-label--plain ins-editorial-mark">What I write about</span>
+          <p>Clinical care. Education. The profession. Mindset.</p>
         </div>
-        <div className="is-post-grid">
-          <article className="is-post reveal">
-            <span aria-hidden="true" className="ins-post-symbol">✦</span>
-            <div className="post-meta">
-              <span>Clinical care</span>
-              <span>01</span>
-            </div>
-            <h3>Peri-Implant Mishaps: Where Treatment Starts</h3>
-            <p>What two guidelines agree on, and where air polishing fits.</p>
-            <div className="post-bottom">FORTHCOMING</div>
-          </article>
-          <article className="is-post reveal">
-            <span aria-hidden="true" className="ins-post-symbol">↗</span>
-            <div className="post-meta">
-              <span>Education</span>
-              <span>02</span>
-            </div>
-            <h3>Why Hygienists Need Hands-On Training</h3>
-            <p>What the research says about learning a clinical skill.</p>
-            <div className="post-bottom">FORTHCOMING</div>
-          </article>
-          <article className="is-post reveal">
-            <span aria-hidden="true" className="ins-post-symbol">◎</span>
-            <div className="post-meta">
-              <span>The profession</span>
-              <span>03</span>
-            </div>
-            <h3>The State of Dental Hygiene: Who Will Be Allowed to Scale</h3>
-            <p>Dental assistant scaling laws, the accreditation proposal, and what hygienists can do now.</p>
-            <div className="post-bottom">FORTHCOMING</div>
-          </article>
-        </div>
-        <div className="ins-journal-end">
-          {/* Hidden in the approved design (its stylesheet sets display: none); kept, hidden, for the client's decision. */}
-          <p className="is-draft-note" data-review-note hidden>The first three posts are in development. Full articles will appear here when published.</p>
-          <a className="dj-link" href="#published">
-            EXPLORE PUBLISHED WORK <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <ul className="is-post-grid" role="list">
+          {posts.map((post, i) => (
+            <li className="is-post reveal" key={post.slug}>
+              <span aria-hidden="true" className="ins-post-symbol">
+                {SYMBOLS[i % SYMBOLS.length]}
+              </span>
+              <div className="post-meta">
+                <span>{categoryLine(post.categories)}</span>
+                <span>{two(i + 1)}</span>
+              </div>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+              <div className="post-bottom">
+                {/* The link covers the whole card (insights.css), so the card answers a click anywhere. */}
+                <Link className="is-post-link" href={`/insights/${post.slug}`}>
+                  Read the post<span className="dj-visually-hidden">{`: ${post.title}`}</span> <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

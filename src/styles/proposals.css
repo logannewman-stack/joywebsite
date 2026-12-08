@@ -8,8 +8,7 @@
 .pz-next,
 .pz-pub,
 .pg-education #evolution .pz-tl-year,
-.pg-education #evolution .pz-tl-photo,
-.pg-insights .ins-hero-photo img.pz-colour {
+.pg-education #evolution .pz-tl-photo {
   display: none;
 }
 
@@ -274,17 +273,9 @@ html[data-proposals~="publications"] .pz-pub {
 /*
  * ---------- 3. One photography rule ----------
  * Every page opens in colour; black and white is kept for the record of the work (workshop and
- * event photographs) and for logos. Insights' opening portrait is shown from Dr. Joy's own colour
- * original of the same frame, with the light grade its black-and-white version had.
+ * event photographs) and for logos. (Insights' opening is now Dr. Joy's own colour photograph,
+ * December 7, so it needs nothing from here.)
  */
-html[data-proposals~="colour"] .pg-insights .ins-hero-photo img:not(.pz-colour) {
-  display: none;
-}
-
-html[data-proposals~="colour"] .pg-insights .ins-hero-photo img.pz-colour {
-  display: block;
-  filter: contrast(1.03) brightness(0.96);
-}
 
 /*
  * ---------- 4. Meet Dr. Joy: the gold arch draws itself ----------

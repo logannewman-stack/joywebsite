@@ -3,9 +3,10 @@
  *
  * Everything is scoped to .pg-insights. Type, gutters, buttons, labels and
  * colour come from tokens.css / base.css; what stays here is the page's own
- * composition: the black hero with the feathered portrait, "From Dr. Joy" on
- * marble, Published Work on black, the podcast player and cards, and the
- * newsletter band on marble.
+ * composition: the true-black hero beside Dr. Joy's colour photograph, the
+ * blog ("Perspectives") on marble, Published Work on true black, the podcast
+ * player and cards, the newsletter band on marble, and the blog post page
+ * (.pg-post, /insights/<slug>).
  *
  * Gold sits on white only. Where the design put gold on black (numbers, icons,
  * rules, the large arrow) it is white or a light grey here.
@@ -68,25 +69,78 @@
   line-height: 1.7;
 }
 
-/* ---- Hero -------------------------------------------------------------- */
+/* ---- Hero ---------------------------------------------------------------- */
+/* Dr. Joy's preview (December 7): her colour photograph on the left, a true-black
+   panel with the text on the right. The photograph runs to the screen's left
+   edge and fades into the black at its inner and lower edges. */
 .pg-insights .is-hero {
-  padding-block: var(--section-y);
-  background: var(--ink);
+  background: #000;
   color: #fff;
   overflow: hidden;
 }
 
-/* A photograph beside its text (.dj-wrap--split): the shared photo-to-text gap. */
 .pg-insights .is-hero-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  gap: var(--split-gap);
+  grid-template-columns: minmax(0, 48%) minmax(0, 52%);
+  align-items: stretch;
+  width: min(100%, 1660px);
+  min-height: clamp(560px, calc(var(--screen) * 0.76), 695px);
+  margin-inline: auto;
+}
+
+.pg-insights .ins-hero-photo {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Anchored to the photograph's right edge, so the frame shows the wall to the
+   left of her and her face sits well clear of the heading. */
+.pg-insights .ins-hero-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 30%;
+}
+
+.pg-insights .ins-hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, #000 0%, rgb(0 0 0 / 0.89) 8%, rgb(0 0 0 / 0.3) 23%, transparent 38%),
+    linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.18) 13%, transparent 26%);
+  pointer-events: none;
+}
+
+/* Wider than the photograph's frame: its outer edge fades into the black as well. */
+@media (min-width: 1661px) {
+  .pg-insights .ins-hero-photo::after {
+    background:
+      linear-gradient(270deg, #000 0%, rgb(0 0 0 / 0.89) 8%, rgb(0 0 0 / 0.3) 23%, transparent 38%, transparent 88%, #000 100%),
+      linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.18) 13%, transparent 26%);
+  }
+}
+
+.pg-insights .is-hero-panel {
+  display: flex;
   align-items: center;
+  min-width: 0;
+  padding: var(--space-8) var(--gutter) var(--space-8) clamp(24px, 3.8vw, 65px);
+}
+
+.pg-insights .is-hero-copy {
+  width: 100%;
+  max-width: 650px;
 }
 
 .pg-insights .is-hero h1 {
   max-width: 17em;
-  margin: var(--space-4) 0 var(--space-5);
+  margin: var(--space-4) 0 var(--space-4);
 }
 
 .pg-insights .is-hero-copy > p {
@@ -100,40 +154,43 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 
-/* The photograph dissolves into the black on all four edges, and an oval
-   around Dr. Joy rounds the corners off, so no rectangle is left to see. */
-.pg-insights .ins-hero-photo {
-  position: relative;
-  justify-self: end;
-  width: 100%;
-  max-width: 360px;
-  height: 590px;
-  min-width: 0;
-  isolation: isolate;
+/* A phone (and a narrow tablet): the text first, the photograph under it, cropped
+   so her face stays whole. */
+@media (max-width: 860px) {
+  .pg-insights .is-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .pg-insights .is-hero-panel {
+    grid-row: 1;
+    padding: var(--space-6) var(--gutter) var(--space-3);
+  }
+
+  .pg-insights .is-hero-copy {
+    max-width: none;
+  }
+
+  .pg-insights .ins-hero-photo {
+    grid-row: 2;
+    height: clamp(300px, 92vw, 560px);
+  }
+
+  .pg-insights .ins-hero-photo img {
+    object-position: 68% 22%;
+  }
+
+  .pg-insights .ins-hero-photo::after {
+    background:
+      linear-gradient(180deg, #000 0%, transparent 22%),
+      linear-gradient(0deg, #000 0%, transparent 16%);
+  }
 }
 
-.pg-insights .ins-hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 36%;
-  filter: grayscale(1) contrast(1.03) brightness(0.96);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%),
-    radial-gradient(ellipse 78% 64% at 56% 50%, #000 58%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%),
-    radial-gradient(ellipse 78% 64% at 56% 50%, #000 58%, transparent 100%);
-  mask-composite: intersect;
-}
-
-/* ---- From Dr. Joy (marble) ------------------------------------------- */
+/* ---- Perspectives, the blog (marble) --------------------------------- */
 .pg-insights .is-journal,
 .pg-insights .is-news {
   background: #faf9f7 url("/media/shared/marble.jpg") center / cover no-repeat;
@@ -150,6 +207,14 @@
 
 .pg-insights .is-head-row > p {
   max-width: 455px;
+}
+
+/* "by Dr. Joy", small, under the heading. */
+.pg-insights .ins-byline {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 /* The ruled line between the heading and the posts. */
@@ -180,6 +245,9 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .pg-insights .is-post {
@@ -247,21 +315,38 @@
   letter-spacing: 0.07em;
 }
 
-.pg-insights .ins-journal-end {
-  display: flex;
+/* Each card leads to its post: the link fills the card, so it answers a click anywhere. */
+.pg-insights .is-post-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
+  gap: 8px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pg-insights .is-post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pg-insights .is-post-link > span[aria-hidden] {
+  transition: transform var(--dur-fast);
+}
+
+.pg-insights .is-post:hover .is-post-link > span[aria-hidden] {
+  transform: translate(3px, -3px);
+}
+
+.pg-insights .is-post:has(.is-post-link:focus-visible) {
+  border-color: var(--ink);
 }
 
 /* The text links get a finger-sized touch area without moving anything. */
-.pg-insights .ins-journal-end .dj-link,
 .pg-insights .ins-podcast-grid .dj-link {
   position: relative;
 }
 
-.pg-insights .ins-journal-end .dj-link::after,
 .pg-insights .ins-podcast-grid .dj-link::after {
   content: "";
   position: absolute;
@@ -273,9 +358,9 @@
   top: 0;
 }
 
-/* ---- Published Work (black) ------------------------------------------ */
+/* ---- Published Work (true black) ------------------------------------- */
 .pg-insights .is-published {
-  background: var(--ink);
+  background: #000;
   color: #fff;
 }
 
@@ -310,39 +395,12 @@
   color: #d2d2d2;
 }
 
-/* Filter chips. */
-.pg-insights .is-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin-bottom: var(--space-4);
+/* "Selected Articles": the label above the list. */
+.pg-insights .is-works-label {
+  margin: 0 0 var(--space-4);
 }
 
-.pg-insights .is-filter {
-  padding: 10px 15px;
-  border: 1px solid #6c6c6c;
-  border-radius: 0;
-  background: transparent;
-  font-size: var(--fs-btn);
-  line-height: 1.2;
-  color: #eee;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
-}
-
-.pg-insights .is-filter:hover {
-  border-color: var(--muted-on-dark);
-}
-
-.pg-insights .is-filter[aria-pressed="true"] {
-  border-color: #fff;
-  background: #fff;
-  color: var(--ink);
-}
-
-.pg-insights .is-pub-list :is(.is-filter, a):focus-visible,
+.pg-insights .is-pub-list a:focus-visible,
 .pg-insights .is-hero :is(a, button):focus-visible {
   outline-color: #fff;
 }
@@ -365,12 +423,8 @@
   transition: background 0.2s;
 }
 
-.pg-insights .is-work[hidden] {
-  display: none;
-}
-
 .pg-insights .is-work:hover {
-  background: #202020;
+  background: #161616;
 }
 
 .pg-insights .is-work-number {
@@ -408,17 +462,13 @@
   color: #999;
 }
 
-/* Book chapters: a full-width block under both columns (outside their grid, so the pinned
+/* Book contributions: a full-width block under both columns (outside their grid, so the pinned
    introduction above stops before it instead of sliding over the cards). */
 .pg-insights .ins-book-feature {
   min-width: 0;
   margin-top: var(--space-8);
   padding-top: var(--space-6);
   border-top: 1px solid #4a4a4a;
-}
-
-.pg-insights .ins-book-feature[hidden] {
-  display: none;
 }
 
 .pg-insights .ins-book-head {
@@ -457,7 +507,7 @@
   padding: var(--space-4) 20px;
   border: 1px solid #4a4a4a;
   border-top-color: #999;
-  background: #151515;
+  background: #0d0d0d;
   overflow-wrap: break-word;
   transition:
     translate var(--dur-fast),
@@ -498,6 +548,12 @@
   color: var(--muted-on-dark);
 }
 
+/* The book's author, under its title. */
+.pg-insights .ins-book-card .ins-book-by {
+  margin: calc(-1 * var(--space-1)) 0 var(--space-2);
+  color: #d2d2d2;
+}
+
 .pg-insights .ins-book-status {
   margin-top: auto;
   font-size: var(--fs-label);
@@ -506,7 +562,7 @@
   color: #a9a9a9;
 }
 
-/* An article or chapter with a link (content.ts): the link fills its row or
+/* An article or book with a link (content.ts): the link fills its row or
    card, so the whole item answers a click; its label is the white small caps. */
 .pg-insights :is(.is-work--linked, .ins-book-card--linked) {
   position: relative;
@@ -676,6 +732,43 @@
 
 .pg-insights .ins-episode h3 {
   margin: var(--space-3) 0 6px;
+}
+
+/* Dr. Joy's words from the featured episode, credited to their moment in the recording. */
+.pg-insights .ins-quote {
+  margin: var(--space-3) 0 var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--gold);
+}
+
+.pg-insights .ins-quote blockquote {
+  margin: 0;
+}
+
+.pg-insights .ins-quote blockquote p {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: var(--ls-body);
+  color: var(--ink);
+}
+
+.pg-insights .ins-quote figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pg-insights .ins-quote figcaption a {
+  white-space: nowrap;
+  color: var(--ins-gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pg-insights .ins-quote figcaption a:hover {
+  color: var(--ink);
 }
 
 .pg-insights .ins-episode-intro > p {
@@ -896,11 +989,6 @@ html:not(.js) .pg-insights .ins-play {
   border-top: 1px solid var(--line);
 }
 
-/* The episode playing above carries the column's black rule. */
-.pg-insights .ins-podcast-grid .ins-playable {
-  border-top-color: var(--ink);
-}
-
 .pg-insights .ins-tag {
   font-size: var(--fs-label);
   font-weight: var(--fw-label);
@@ -919,17 +1007,10 @@ html:not(.js) .pg-insights .ins-play {
   color: var(--muted);
 }
 
-/* The link slot at the foot of each item: a real link where there is one,
-   a quiet sentence in gold where the link is still to come. */
-.pg-insights .ins-podcast-grid :is(small, .dj-link) {
+/* The link at the foot of each item. */
+.pg-insights .ins-podcast-grid .dj-link {
   margin-top: auto;
   padding-top: var(--space-3);
-}
-
-.pg-insights .ins-podcast-grid small {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--ins-gold-ink);
 }
 
 .pg-insights .ins-pod-foot {
@@ -1028,38 +1109,50 @@ html:not(.js) .pg-insights .ins-play {
   margin-top: var(--space-4);
 }
 
-/* Switched off until the email service is connected (as approved). */
-.pg-insights .is-news-form .dj-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  transform: none;
+.pg-insights .is-news-form input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
 }
 
-.pg-insights .is-news-form input:disabled {
-  cursor: not-allowed;
+.pg-insights .is-news-form .inq-error {
+  margin-top: var(--space-1);
 }
 
-.pg-insights .is-news-form .is-note {
-  max-width: 480px;
-  margin-top: 20px;
-  font-size: var(--fs-small);
-  line-height: 1.7;
-  color: var(--muted);
+.pg-insights .is-news-form .dj-btn[aria-disabled] {
+  cursor: progress;
+}
+
+.pg-insights .is-news-form .inq-alert {
+  margin-top: var(--space-4);
+}
+
+.pg-insights .is-news-done {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+
+/* The footer's own From Dr. Joy signup would sit right under this one: on
+   Insights only, it is hidden (Dr. Joy, December 7) and the footer's other two
+   columns share its row. */
+.dj:has(.pg-insights) .signature-finale .sf-news {
+  display: none;
+}
+
+@media (min-width: 801px) {
+  .dj:has(.pg-insights) .signature-finale .sf-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /* ---- Narrower screens -------------------------------------------------- */
 @media (max-width: 1100px) {
-  .pg-insights .ins-hero-photo {
-    height: 490px;
-  }
-
   .pg-insights .ins-book-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 860px) {
-  .pg-insights .is-hero-grid,
   .pg-insights .is-published-layout,
   .pg-insights .is-podcast-top,
   .pg-insights .is-news-layout {
@@ -1072,10 +1165,6 @@ html:not(.js) .pg-insights .ins-play {
     gap: var(--space-5);
   }
 
-  .pg-insights .ins-hero-photo {
-    max-width: none;
-  }
-
   .pg-insights .is-head-row {
     display: block;
   }
@@ -1084,15 +1173,18 @@ html:not(.js) .pg-insights .ins-play {
     margin-top: var(--space-4);
   }
 
-  .pg-insights .ins-editorial-bar,
-  .pg-insights .ins-journal-end {
+  .pg-insights .ins-editorial-bar {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .pg-insights .is-post-grid,
-  .pg-insights .ins-podcast-grid {
+  .pg-insights .is-post-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* The appearances keep three to a row, so the three Dr. Phil Klein episodes stay apart. */
+  .pg-insights .ins-podcast-grid {
+    column-gap: var(--space-4);
   }
 
   .pg-insights .is-pub-head {
@@ -1106,21 +1198,6 @@ html:not(.js) .pg-insights .ins-play {
 }
 
 @media (max-width: 720px) {
-  .pg-insights .ins-hero-photo {
-    height: 410px;
-  }
-
-  .pg-insights .ins-hero-photo img {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 15%, #000 78%, transparent 100%),
-      radial-gradient(ellipse 80% 66% at 54% 50%, #000 60%, transparent 100%);
-    mask-image:
-      linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 15%, #000 78%, transparent 100%),
-      radial-gradient(ellipse 80% 66% at 54% 50%, #000 60%, transparent 100%);
-  }
-
   .pg-insights .ins-book-head {
     display: block;
   }
@@ -1130,6 +1207,10 @@ html:not(.js) .pg-insights .ins-play {
   }
 
   .pg-insights .ins-book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-insights .ins-podcast-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1157,13 +1238,8 @@ html:not(.js) .pg-insights .ins-play {
     margin-top: var(--space-5);
   }
 
-  .pg-insights .is-post-grid,
-  .pg-insights .ins-podcast-grid {
+  .pg-insights .is-post-grid {
     grid-template-columns: 1fr;
-  }
-
-  .pg-insights .is-filter {
-    min-height: 44px;
   }
 
   .pg-insights .is-work {
@@ -1186,6 +1262,149 @@ html:not(.js) .pg-insights .ins-play {
   .pg-insights .is-news-card {
     padding: var(--space-4);
   }
+}
+
+/* ---- A blog post (/insights/<slug>) ---------------------------------- */
+/* The page's own class, so none of the Insights rules above reach it. A true-black
+   opening with the category, title and subtitle (no date), then the post on white
+   in a reading column, the sources in small type, and the way back to the blog. */
+.pg-post .post-head {
+  padding-block: var(--space-8) var(--space-7);
+  background: #000;
+  color: #fff;
+}
+
+.pg-post .post-head h1 {
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.pg-post .post-subtitle {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: #d2d2d2;
+}
+
+.pg-post .post-main {
+  padding-block: var(--space-7) var(--section-y);
+}
+
+.pg-post .post-body {
+  font-size: clamp(16px, 15.6px + 0.11vw, 17.5px);
+  line-height: 1.75;
+  letter-spacing: var(--ls-body);
+  color: #1d1d1d;
+}
+
+.pg-post .post-body > * + * {
+  margin-top: 1.15em;
+}
+
+/* Section headings: a short gold rule over each, the site's mark for a new part. */
+.pg-post .post-body h2 {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: clamp(22px, 20.5px + 0.4vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  position: relative;
+}
+
+.pg-post .post-body h2::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.pg-post .post-body h3 {
+  margin-top: var(--space-5);
+  font-size: var(--fs-h3);
+}
+
+.pg-post .post-body > :first-child {
+  margin-top: 0;
+}
+
+.pg-post .post-body :is(ul, ol) {
+  padding-left: 1.3em;
+}
+
+.pg-post .post-body li + li {
+  margin-top: 0.4em;
+}
+
+.pg-post .post-body blockquote {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--gold);
+  font-size: 1.08em;
+  font-weight: 500;
+}
+
+.pg-post .post-body strong {
+  font-weight: var(--fw-strong);
+  color: var(--ink);
+}
+
+.pg-post .post-body a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.pg-post .post-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Sources, in small type at the foot. Long addresses wrap rather than widen the page. */
+.pg-post .post-sources {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.pg-post .post-sources h2 {
+  margin: 0 0 var(--space-3);
+}
+
+.pg-post .post-sources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-post .post-sources li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.pg-post .post-sources li + li {
+  margin-top: var(--space-2);
+}
+
+.pg-post .post-sources a {
+  color: #79623c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pg-post .post-sources a:hover {
+  color: var(--ink);
+}
+
+.pg-post .post-back {
+  margin-top: var(--space-7);
+}
+
+.pg-post .post-loading {
+  min-height: var(--screen);
+  background: linear-gradient(#000 0 340px, transparent 340px);
 }
 
 /* ---- Reduced motion: everything visible and still --------------------- */
@@ -1217,6 +1436,7 @@ html:not(.js) .pg-insights .ins-play {
   }
 
   .pg-insights :is(.is-work--linked, .ins-book-card--linked):hover :is(.is-work-go, .ins-book-go) > span[aria-hidden],
+  .pg-insights .is-post:hover .is-post-link > span[aria-hidden],
   .pg-insights .ins-poster:hover .ins-poster-play {
     transform: none;
   }

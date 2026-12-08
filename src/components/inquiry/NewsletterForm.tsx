@@ -10,12 +10,12 @@ import { useInlineValidation } from "./validation";
 export const SUBSCRIBED_MESSAGE = "You’re subscribed to From Dr. Joy. Thank you.";
 
 /**
- * What FormAlert says while the signup is not open (no GHL_WEBHOOK_URL_NEWSLETTER: the email
- * service and sending schedule are not approved yet). Pass as its `notConnected`.
+ * What FormAlert says while the signup is not connected (no GHL_WEBHOOK_URL_NEWSLETTER set).
+ * Dr. Joy opened the signup on December 7, so it no longer says it will open later. Pass as its `notConnected`.
  */
 export const NEWSLETTER_NOT_OPEN: [string, string] = [
-  "Newsletter signup isn’t open yet, so nothing was sent.",
-  "To be added when it starts, email",
+  "Newsletter signup isn’t connected yet, so nothing was sent.",
+  "To subscribe, email",
 ];
 
 /**
