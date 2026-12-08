@@ -51,10 +51,12 @@ export const courses: Course[] = [
 ];
 
 /**
- * The speaker reel for "Watch Dr. Joy in action". While it is null the section
- * keeps its stage photograph and the play button opens the placeholder note.
- * When the edit is ready, put the files in /public/media/speaking/ and fill
- * this in; the play button then opens the player:
+ * THE SPEAKER REEL: the one setting for "Watch Dr. Joy in action".
+ *
+ * While it is null the section shows its stage photograph and heading only:
+ * no play button and no "Watch speaker reel" label. When Dr. Joy sends the
+ * reel, put the files in /public/media/speaking/ and fill this in; the play
+ * button and label appear, and the reel plays on the page with captions:
  *
  *   export const speakerReel: SpeakerReel | null = {
  *     src: "/media/speaking/speaker-reel.mp4",
@@ -103,30 +105,77 @@ const courseOutlines: ResourceFile[] = [
 ];
 
 /**
- * Meeting Planner Resources, in the order the page lists them.
- *
- * An item with a `file` (or `files`) shows a download link with its type and
- * size. An item without one says it is sent on request, and is named in the
- * message of the "Request speaker resources" button. When Dr. Joy supplies a
- * file, put it in /public/media/speaking/resources/ and add one line, e.g.
- *
- *   { title: "Professional biography", file: { href: "/media/speaking/resources/dr-joy-biography.pdf", type: "PDF", size: "120 KB" } },
+ * MEETING PLANNER DOWNLOAD LINKS: every link in the Meeting Planner Resources
+ * list, in one place. Dr. Joy is sending Dropbox links for these. Paste each
+ * one in as it arrives (a Dropbox "copy link" address, as is). While a value
+ * is null its row shows the label without a link.
+ */
+export const plannerLinks: Record<
+  "bioLong" | "bioShort" | "headshots" | "speakerIntroduction" | "avRequirements" | "roomSetup" | "eventLogistics",
+  string | null
+> = {
+  /** 01 Professional biography: the long bio. */
+  bioLong: null,
+  /** 01 Professional biography: the short bio. */
+  bioShort: null,
+  /** 02 Headshots: the folder of 10 photos. */
+  headshots: null,
+  /** 03 Speaker introduction: one-page PDF. */
+  speakerIntroduction: null,
+  /** 05 AV requirements: PDF. */
+  avRequirements: null,
+  /** 06 Room setup information: PDF, "P3 Workshop Room Setup". */
+  roomSetup: null,
+  /** 08 Event logistics: PDF. */
+  eventLogistics: null,
+};
+
+/** The speaker packet, sent to whoever fills in the "Get the speaker packet" form. */
+export const speakerPacket = {
+  href: "/pdfs/dr-joy-void-holmes-speaker-packet-2027.pdf",
+  name: "Dr. Joy Void-Holmes Speaker Packet 2027",
+  type: "PDF",
+  size: "3.9 MB",
+};
+
+/** One link on a resource row: its label, and where it goes (null until the link arrives). */
+export type ResourceLink = { label: string; href: string | null; /** Read after the label, e.g. "long biography". */ name?: string };
+
+/**
+ * Meeting Planner Resources, in the order the page lists them. A row has
+ * `links` (shown as links once their address is set), `files` (the course
+ * descriptions, a group of downloads) or `request` (the speaker packet form).
  */
 export type PlannerResource = {
   title: string;
-  file?: ResourceFile;
+  /** A line under the title. */
+  note?: string;
+  links?: ResourceLink[];
   /** Several files under one title (the course descriptions). */
   files?: ResourceFile[];
+  /** Opens the speaker packet form. */
+  request?: boolean;
 };
 
 export const plannerResources: PlannerResource[] = [
-  { title: "Professional biography" },
-  { title: "Headshots" },
-  { title: "Speaker introduction" },
+  {
+    title: "Professional biography",
+    links: [
+      { label: "Long", href: plannerLinks.bioLong, name: "long biography" },
+      { label: "Short", href: plannerLinks.bioShort, name: "short biography" },
+    ],
+  },
+  { title: "Headshots", links: [{ label: "10 photos", href: plannerLinks.headshots, name: "headshots folder" }] },
+  { title: "Speaker introduction", links: [{ label: "Download", href: plannerLinks.speakerIntroduction, name: "speaker introduction" }] },
   { title: "Course descriptions", files: courseOutlines },
-  { title: "AV requirements" },
-  { title: "Room setup information" },
-  { title: "Speaker packet" },
+  { title: "AV requirements", links: [{ label: "Download", href: plannerLinks.avRequirements, name: "AV requirements" }] },
+  { title: "Room setup information", links: [{ label: "Download", href: plannerLinks.roomSetup, name: "room setup information" }] },
+  { title: "Speaker packet", request: true },
+  {
+    title: "Event logistics",
+    note: "For confirmed events. Name spelling, introduction, timing, handouts, and recording policy.",
+    links: [{ label: "Download", href: plannerLinks.eventLogistics, name: "event logistics" }],
+  },
 ];
 
 /** Where Dr. Joy has spoken: the upper ribbon and the lower ribbon. */

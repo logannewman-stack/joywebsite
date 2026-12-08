@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { zoomed } from "@/lib/image-sizes";
 
 /**
  * "Programs, Keynotes, and P3": three columns under gold rules. The course and
@@ -63,7 +62,8 @@ export function Programs() {
             <div className="program-column-heading">
               <span className="program-number">03</span>
               <span className="p3-inline">
-                <Image alt="P3" src="/media/speaking/p3-logo.png" width={199} height={99} sizes={zoomed(43)} />
+                {/* Dr. Joy's new P3 mark, whole (the old artwork was cut off). */}
+                <Image alt="P3" src="/media/shared/p3/p3-mark-black.svg" width={200} height={124} unoptimized />
               </span>
               <h3>{"Dr. Joy's P3"}</h3>
             </div>

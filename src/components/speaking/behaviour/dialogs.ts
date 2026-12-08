@@ -1,5 +1,5 @@
 import type { Scope } from "@/lib/behaviour";
-import { mailto } from "@/content/site";
+import { mailto, site } from "@/content/site";
 import { setText } from "./text";
 
 /**
@@ -45,8 +45,13 @@ function wire(scope: Scope, dialog: HTMLDialogElement) {
  * send fails, it says plainly that nothing was sent and opens an email draft
  * to Dr. Joy's address with the details instead.
  *
- * The reel dialog opens from the play button: the player once `speakerReel`
- * is set in content.ts, the placeholder until then.
+ * "Get the speaker packet" opens from every [data-open-packet] button. It
+ * posts to /api/inquiry as a `speaker_packet` entry; once GoHighLevel has
+ * accepted it, the form gives way to the packet's download link. Otherwise it
+ * says nothing was sent and offers an email to Dr. Joy.
+ *
+ * The reel dialog opens from the play button, which is only on the page once
+ * `speakerReel` is set in content.ts.
  */
 export function initDialogs(root: HTMLElement, scope: Scope) {
   const availability = root.querySelector<HTMLDialogElement>("#sp-availability");
@@ -132,6 +137,8 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
     scope.add(() => setText(message, ""));
   }
 
+  initPacket(root, scope);
+
   // The reel: the player starts as the dialog opens (the visitor pressed play) and stops when it closes.
   const reel = root.querySelector<HTMLDialogElement>("#sp-reel");
   if (reel) {
@@ -148,4 +155,93 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
       scope.add(() => video.pause());
     }
   }
+}
+
+/** The speaker packet form (PacketDialog). */
+function initPacket(root: HTMLElement, scope: Scope) {
+  const dialog = root.querySelector<HTMLDialogElement>("#sp-packet");
+  const form = dialog?.querySelector("form");
+  const done = dialog?.querySelector<HTMLElement>(".packet-done");
+  if (!dialog || !form || !done) return;
+  const message = form.querySelector<HTMLElement>(".form-msg");
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const open = wire(scope, dialog);
+  // After a send the dialog keeps offering the packet for the rest of the visit.
+  let sent = false;
+
+  scope.on(root, "click", (event: MouseEvent) => {
+    if (!(event.target as Element).closest("[data-open-packet]")) return;
+    if (!sent) message?.replaceChildren();
+    open();
+  });
+
+  let sending = false;
+  scope.on(form, "submit", async (event: SubmitEvent) => {
+    event.preventDefault();
+    if (sending) return;
+    const data = new FormData(form);
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    sending = true;
+    submit?.setAttribute("aria-disabled", "true");
+    setText(message, "Sending…");
+    let status = 0;
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "speaker_packet",
+          page: window.location.pathname,
+          fields: {
+            first_name: field("first"),
+            last_name: field("last"),
+            email: field("email"),
+            organization: field("organization"),
+            company_website: field("company_website"),
+          },
+        }),
+      });
+      status = res.status;
+    } catch {
+      status = 0;
+    }
+    sending = false;
+    submit?.removeAttribute("aria-disabled");
+
+    if (status === 200) {
+      sent = true;
+      form.reset();
+      message?.replaceChildren();
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+      return;
+    }
+    if (status === 422) {
+      setText(message, "Please check your email address and try again.");
+      return;
+    }
+    // Not connected yet (503) or the send failed: say so, and offer an email to Dr. Joy with the details.
+    const body = [
+      "Please send me the speaker packet.",
+      "",
+      `Name: ${`${field("first")} ${field("last")}`.trim()}`,
+      `Email: ${field("email")}`,
+      `Organization: ${field("organization") || "Not specified"}`,
+    ].join("\r\n");
+    const link = document.createElement("a");
+    link.href = mailto("Speaker packet request") + "&body=" + encodeURIComponent(body);
+    link.textContent = site.email;
+    const lead =
+      status === 503 && site.review
+        ? "This form isn’t connected yet, so nothing was sent. Please email "
+        : "Your request couldn’t be sent, so nothing was sent. Please try again, or email ";
+    message?.replaceChildren(lead, link, ".");
+  });
+
+  scope.add(() => {
+    form.hidden = false;
+    done.hidden = true;
+    message?.replaceChildren();
+  });
 }
