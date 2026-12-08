@@ -33,6 +33,11 @@
   --fs-body: clamp(15px, 14.63px + 0.095vw, 16px); /* 15 at 390, 16 at 1440 */
   --fs-small: 14px;
   --fs-label: 11px;
+  /* The small capitals section labels (.dj-label) and Home's line under the hero: a step or two
+     larger than --fs-label and darker, so they read easily (Dr. Joy, December 6). 12 at 390, 13 at 1440. */
+  --fs-section-label: clamp(12px, 11.63px + 0.095vw, 13px);
+  --label-ink: #333;
+  --label-ink-on-dark: #e6e6e6;
   --fs-btn: 13px;
 
   --lh-h1: 1.1;

@@ -51,8 +51,10 @@ export function MeetHero() {
         </div>
         <div className="hero-tail">
           <span>Clinician / Educator / Strategist / Wife / Mom</span>
-          <a href="#perspectives">Scroll to explore ↓</a>
         </div>
+        <blockquote className="hero-quote">
+          <p>“I lead by example and open doors for others.”</p>
+        </blockquote>
       </div>
     </section>
   );

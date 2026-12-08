@@ -1,7 +1,7 @@
 import type { Scope } from "@/lib/behaviour";
 import { keyboardFocus, mouseMoved } from "./engaged";
 
-/** The four perspectives in ring order: the name and the line under it (Dr. Joy's wording). */
+/** The four perspectives in list order: the name and the line under it (Dr. Joy's wording). */
 const PERSPECTIVES = [
   ["Clinical Care", "Understanding the decisions made chairside and what patients need from the care we provide."],
   ["Education", "Helping professionals build their skills and carry evidence into everyday practice."],
@@ -29,8 +29,9 @@ export function initPerspectives(root: HTMLElement, scope: Scope) {
   if (!grid || !index || !title || !copy || !detail || !replay || !pause) return;
 
   const buttons = [...grid.querySelectorAll<HTMLButtonElement>(".pers-btn")];
-  const arcs = [...grid.querySelectorAll(".orbit-ring path")];
-  const nodes = [...grid.querySelectorAll(".orbit-node circle")];
+  const art = grid.querySelector(".lines-art");
+  const lines = [...grid.querySelectorAll(".lines-ink path")];
+  const dots = [...grid.querySelectorAll(".lines-dots circle")];
   const last = PERSPECTIVES.length - 1;
 
   let current = 0;
@@ -42,8 +43,8 @@ export function initPerspectives(root: HTMLElement, scope: Scope) {
   const select = (i: number) => {
     current = i;
     buttons.forEach((button, j) => button.setAttribute("aria-pressed", String(i === j)));
-    arcs.forEach((arc, j) => arc.classList.toggle("active", i === j));
-    nodes.forEach((node, j) => node.classList.toggle("active", i === j));
+    lines.forEach((line, j) => line.classList.toggle("active", i === j));
+    dots.forEach((dot, j) => dot.classList.toggle("active", i === j));
     index.textContent = `0${i + 1} / 04`;
     title.textContent = PERSPECTIVES[i][0];
     copy.textContent = PERSPECTIVES[i][1];
@@ -59,6 +60,7 @@ export function initPerspectives(root: HTMLElement, scope: Scope) {
     held = false;
     window.clearTimeout(timer);
     pause.hidden = true;
+    art?.classList.remove("is-flowing");
   };
 
   const queue = () => {
@@ -76,6 +78,7 @@ export function initPerspectives(root: HTMLElement, scope: Scope) {
     playing = true;
     automatic = byItself;
     pause.hidden = false;
+    art?.classList.add("is-flowing");
     queue();
   };
 
@@ -96,11 +99,14 @@ export function initPerspectives(root: HTMLElement, scope: Scope) {
     if (!playing || !automatic || held || !mouseMoved(event)) return;
     held = true;
     window.clearTimeout(timer);
+    art?.classList.remove("is-flowing");
   });
   scope.on(grid, "pointerleave", () => {
     if (!held) return;
     held = false;
-    if (playing) queue();
+    if (!playing) return;
+    art?.classList.add("is-flowing");
+    queue();
   });
   scope.on(grid, "focusin", (event: FocusEvent) => {
     if (playing && automatic && keyboardFocus(event.target)) stop();

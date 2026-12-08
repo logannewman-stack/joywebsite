@@ -25,7 +25,7 @@ export const proposals = {
   /** 1. Every page ends with the same quiet link to the next page (src/components/proposals/ContinueTo.tsx). */
   continue: {
     enabled: true,
-    description: "Each page ends with a quiet link to the next: Home, Meet Dr. Joy, Speaking, Hands-On Education, Industry Collaborations, Insights, and back to Home.",
+    description: "Each page ends with a \"Next: <page>\" row: Home, Meet Dr. Joy, Speaking, Hands-On Education, Industry Collaborations, Insights, then on to Instrumental.",
   },
   /** 2. Under Home's opening, one line naming the publications Dr. Joy has written for (src/components/proposals/PublishedIn.tsx). */
   publications: {

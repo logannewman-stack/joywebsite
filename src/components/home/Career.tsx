@@ -20,7 +20,7 @@ export function Career() {
           <li className="reveal" style={{ "--delay": "150ms" } as CSSProperties}>
             <span className="chapter">02 / THE OPERATORY</span>
             <strong>Clinical practice</strong>
-            <p>Licensed in 1997, with more than two decades chairside.</p>
+            <p>Licensed in 1997, with three decades chairside.</p>
           </li>
           <li className="reveal" style={{ "--delay": "300ms" } as CSSProperties}>
             <span className="chapter">03 / THE CLASSROOM</span>

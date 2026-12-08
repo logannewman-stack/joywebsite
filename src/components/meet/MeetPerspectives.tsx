@@ -1,6 +1,12 @@
+/** The dots on the left, top to bottom in the list's order, and the one point the four lines meet at. */
+const DOTS = [46, 109, 172, 235];
+const MEET: [number, number] = [462, 140];
+const LINES = DOTS.map((y) => `M60 ${y} C250 ${y} 300 ${MEET[1]} ${MEET[0]} ${MEET[1]}`);
+
 /**
  * 02 / What connects the work: the four perspectives. The list on the left and
- * the ring on the right are one control; MeetBehaviour plays the four in turn
+ * the four lines on the right are one control (Dr. Joy, December 6: four lines
+ * meet at one point, the selected perspective's line dark, the others faint); MeetBehaviour plays the four in turn
  * the first time the diagram comes into view and whenever "Replay" is pressed.
  * Without scripts the first perspective shows in the panel and the other three
  * are written out underneath.
@@ -27,7 +33,7 @@ export function MeetPerspectives() {
           <strong>Licensed in 1997.</strong>
           <p>
             {
-              "More than two decades in the operatory, more than a decade teaching, dental hygiene program leadership, and service on the Maryland State Board of Dental Examiners. I pursued my master's and doctorate to bring research into daily practice."
+              "Three decades in the operatory, more than a decade teaching, dental hygiene program leadership, and service on the Maryland State Board of Dental Examiners. I pursued my master's and doctorate to bring research into daily practice."
             }
           </p>
         </div>
@@ -67,51 +73,35 @@ export function MeetPerspectives() {
               <span>One connected perspective</span>
               <span id="pers-index">01 / 04</span>
             </div>
-            <svg aria-hidden="true" className="orbit-art" viewBox="0 0 520 280">
-              <defs>
-                <radialGradient id="orbit-glow">
-                  <stop offset="0%" stopColor="#d9d9d9" />
-                  <stop offset="100%" stopColor="#fff" />
-                </radialGradient>
-              </defs>
-              <g className="orbit-ring">
-                <path className="active" d="M260 44 A96 96 0 0 0 164 140" pathLength="1" />
-                <path d="M260 44 A96 96 0 0 1 356 140" pathLength="1" />
-                <path d="M356 140 A96 96 0 0 1 260 236" pathLength="1" />
-                <path d="M260 236 A96 96 0 0 1 164 140" pathLength="1" />
+            {/* Four lines meet at one point: a dot on the left for each perspective, in the list's order. */}
+            <svg aria-hidden="true" className="lines-art" viewBox="0 0 520 280">
+              <g className="lines-base">
+                {LINES.map((d) => (
+                  <path d={d} key={d} />
+                ))}
               </g>
-              <g className="orbit-node">
-                <circle className="active" cx="192.1" cy="72.1" r="42" />
-                <text x="192.1" y="68" textAnchor="middle">
-                  <tspan x="192.1">Clinical</tspan>
-                  <tspan x="192.1" dy="15">
-                    Care
-                  </tspan>
-                </text>
+              <g className="lines-flow">
+                {LINES.map((d) => (
+                  <path d={d} key={d} />
+                ))}
               </g>
-              <g className="orbit-node">
-                <circle cx="327.9" cy="72.1" r="42" />
-                <text x="327.9" y="76" textAnchor="middle">
-                  Education
-                </text>
+              <g className="lines-ink">
+                {LINES.map((d, i) => (
+                  <path className={i === 0 ? "active" : undefined} d={d} key={d} pathLength="1" />
+                ))}
               </g>
-              <g className="orbit-node">
-                <circle cx="327.9" cy="207.9" r="42" />
-                <text x="327.9" y="204" textAnchor="middle">
-                  <tspan x="327.9">Practice</tspan>
-                  <tspan x="327.9" dy="15">
-                    Operations
-                  </tspan>
-                </text>
+              <g className="lines-dots">
+                {DOTS.map((y, i) => (
+                  <g key={y}>
+                    <text x="40" y={y + 4} textAnchor="end">
+                      {`0${i + 1}`}
+                    </text>
+                    <circle className={i === 0 ? "active" : undefined} cx="60" cy={y} r="6" />
+                  </g>
+                ))}
               </g>
-              <g className="orbit-node">
-                <circle cx="192.1" cy="207.9" r="42" />
-                <text x="192.1" y="212" textAnchor="middle">
-                  Industry
-                </text>
-              </g>
-              <circle className="orbit-center" cx="260" cy="140" r="51" />
-              <image href="/media/meet/dr-joy-rdh-logo.png" x="218" y="118" width="84" height="44" preserveAspectRatio="xMidYMid meet" />
+              <circle className="lines-meet-ring" cx={MEET[0]} cy={MEET[1]} r="13" />
+              <circle className="lines-meet" cx={MEET[0]} cy={MEET[1]} r="5" />
             </svg>
             <div aria-live="polite" className="pers-detail">
               <h3 id="pers-title">Clinical Care</h3>

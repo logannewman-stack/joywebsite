@@ -93,7 +93,6 @@ export function MeetGuides() {
             </div>
             <div className="story-visual-bottom">
               <span>SHOWING UP. GETTING INVOLVED.</span>
-              <span aria-hidden="true">↗</span>
             </div>
             <div className="story-meter">
               <i />

@@ -8,7 +8,6 @@ import { Insight } from "@/components/industry/Insight";
 import { Intro } from "@/components/industry/Intro";
 import { Logos } from "@/components/industry/Logos";
 import { Method } from "@/components/industry/Method";
-import { NextPage } from "@/components/industry/NextPage";
 import { Principles } from "@/components/industry/Principles";
 import { Problems } from "@/components/industry/Problems";
 import { Quote } from "@/components/industry/Quote";
@@ -41,7 +40,6 @@ export default function IndustryCollaborationsPage() {
       <Engage />
       <Principles />
       <Contact />
-      <NextPage />
       <ContinueTo from="/industry-collaborations" />
       <IndustryBehaviour />
     </main>

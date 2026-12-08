@@ -230,12 +230,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: var(--fs-label);
+  font-size: var(--fs-section-label);
   font-weight: var(--fw-label);
   line-height: 1.4;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: #555;
+  color: var(--label-ink);
 }
 
 .dj-label::before {
@@ -246,13 +246,18 @@ body {
   background: var(--gold);
 }
 
+/* Words whose letter case is fixed, inside a line set in capitals (Dr. Joy's "DHSc"). */
+.dj-keep-case {
+  text-transform: none;
+}
+
 .dj-label--plain::before {
   content: none;
 }
 
 /* On black, labels go light and the rule goes grey: gold never sits on black. */
 .dj-label--on-dark {
-  color: #d2d2d2;
+  color: var(--label-ink-on-dark);
 }
 
 .dj-label--on-dark::before {

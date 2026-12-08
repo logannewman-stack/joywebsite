@@ -113,8 +113,8 @@ function work(root: HTMLElement, scope: Scope) {
 
 /**
  * Body of work: when the section comes into view the figures count up (30+,
- * 10+, 40+) while the diagram draws itself. "Replay this animation" plays it
- * again. With reduced motion the final figures are simply there.
+ * 10+, 40+) while the diagram draws itself, once. With reduced motion the
+ * final figures are simply there.
  */
 function purpose(root: HTMLElement, scope: Scope) {
   const section = root.querySelector<HTMLElement>(".cred");
@@ -157,7 +157,6 @@ function purpose(root: HTMLElement, scope: Scope) {
       { threshold: 0.22 },
     )
     .observe(section);
-  scope.on(section.querySelector(".purpose-replay"), "click", play);
   if (scope.reduced()) play();
 
   scope.add(() => {

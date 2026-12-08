@@ -25,6 +25,9 @@ export function MeetContact() {
           <Link href="/industry-collaborations">
             Industry Collaborations <span aria-hidden="true">↗</span>
           </Link>
+          <a href={links.instrumental}>
+            Consulting <span aria-hidden="true">↗</span>
+          </a>
           <Link className="dj-btn dj-btn--dark dj-btn--pill" href={links.contact}>
             Start a Conversation <span aria-hidden="true">↗</span>
           </Link>

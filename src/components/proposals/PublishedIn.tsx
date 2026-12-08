@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from "react";
 
-/** The publications, in the order of Dr. Joy's December 7 mockup (the row loops, so it has no first or last). */
+/** The publications, in the order of Dr. Joy's December 6 list (the row loops, so it has no first or last). */
 const publications = [
   "RDH Magazine",
   "Compendium of Continuing Education in Dentistry",
@@ -13,8 +13,10 @@ const publications = [
   "Journal of Dental Hygiene",
   "Dental Economics",
   "Dentaltown",
-  "Infection Control in the Dental Office in the Era of COVID-19",
 ];
+
+/** The last name is a book title, set in italics. */
+const book = "Infection Control in the Dental Office in the Era of COVID-19";
 
 function Names({ hidden }: { hidden?: boolean }) {
   return (
@@ -25,6 +27,10 @@ function Names({ hidden }: { hidden?: boolean }) {
           <li className="pz-pub-mark" aria-hidden="true" />
         </Fragment>
       ))}
+      <li>
+        <em>{book}</em>
+      </li>
+      <li className="pz-pub-mark" aria-hidden="true" />
     </ul>
   );
 }

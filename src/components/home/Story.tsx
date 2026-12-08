@@ -9,8 +9,8 @@ export function Story() {
         <span className="dj-label">A CAREER ACROSS THE PROFESSION</span>
         <h2>One perspective. Many ways to make an impact.</h2>
         <div className="accent-rule" />
-        <Link className="dj-link" href="/meet-dr-joy">
-          MORE ABOUT MY JOURNEY <span aria-hidden="true">↗</span>
+        <Link className="dj-link" href="/speaking">
+          EXPLORE SPEAKING <span aria-hidden="true">↗</span>
         </Link>
       </div>
       <div className="reveal" style={{ "--delay": "150ms" } as CSSProperties}>
