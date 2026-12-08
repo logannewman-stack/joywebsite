@@ -50,6 +50,13 @@ export const inquiryTypes = {
     title: "Start a Conversation",
     intro: "Tell me what you’re working on.",
   },
+  // Speaking page, "Get the speaker packet": first, last, email, organization. Not in the topic picker.
+  speaker_packet: {
+    tag: "speaker-packet-request",
+    label: "Speaker packet",
+    title: "Get the speaker packet",
+    intro: "Dr. Joy Void-Holmes Speaker Packet 2027",
+  },
   newsletter: {
     tag: "newsletter-from-dr-joy",
     label: "From Dr. Joy newsletter",

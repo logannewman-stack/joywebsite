@@ -12,7 +12,10 @@ export function Outcomes() {
             <div className="dj-label">The difference</div>
             <h2 className="section-title">What changes after Dr. Joy speaks.</h2>
           </div>
-          <p>{"The goal is more than an engaging session. It's something attendees can put to use when they return to practice."}</p>
+          <p>
+            Attendees leave with practical ways to assess patient risk, explain findings clearly, and make more consistent care decisions
+            as a team.
+          </p>
         </div>
         <div className="impact-shell">
           <div className="outcome-grid">

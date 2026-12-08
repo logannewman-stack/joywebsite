@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/speaking/Hero";
+import { NextUp } from "@/components/speaking/NextUp";
 import { Outcomes } from "@/components/speaking/Outcomes";
 import { Watch } from "@/components/speaking/Watch";
 import { Courses } from "@/components/speaking/Courses";
@@ -11,6 +12,7 @@ import { CustomProgram } from "@/components/speaking/CustomProgram";
 import { Planner } from "@/components/speaking/Planner";
 import { AvailabilityDialog } from "@/components/speaking/AvailabilityDialog";
 import { ReelDialog } from "@/components/speaking/ReelDialog";
+import { PacketDialog } from "@/components/speaking/PacketDialog";
 import { SpeakingBehaviour } from "@/components/speaking/SpeakingBehaviour";
 import { ContinueTo } from "@/components/proposals/ContinueTo";
 import "@/styles/pages/speaking.css";
@@ -26,6 +28,7 @@ export default function SpeakingPage() {
   return (
     <main className="pg-speaking" id="pg-speaking">
       <Hero />
+      <NextUp />
       <Outcomes />
       <Watch />
       <Courses />
@@ -38,6 +41,7 @@ export default function SpeakingPage() {
       <ContinueTo from="/speaking" />
       <AvailabilityDialog />
       <ReelDialog />
+      <PacketDialog />
       <SpeakingBehaviour />
     </main>
   );

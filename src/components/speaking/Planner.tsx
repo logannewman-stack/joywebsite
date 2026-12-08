@@ -1,21 +1,7 @@
-import { InquiryButton } from "@/components/inquiry";
-import { mailto } from "@/content/site";
-import { plannerResources, type PlannerResource, type ResourceFile } from "./content";
+import { Fragment } from "react";
+import { plannerResources, type PlannerResource, type ResourceFile, type ResourceLink } from "./content";
 
 const two = (n: number) => String(n).padStart(2, "0");
-
-/** "Professional biography" → "professional biography", keeping "AV requirements" as written. */
-const inSentence = (title: string) => (/^[A-Z][a-z]/.test(title) ? title[0].toLowerCase() + title.slice(1) : title);
-
-/** "a, b, and c" */
-const series = (items: string[]) =>
-  items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
-
-/** The items still to come: sent on request, and named in the request's message. */
-const onRequest = plannerResources.filter((item) => !item.file && !item.files?.length);
-const requestMessage = onRequest.length
-  ? `Please send the speaker resources: ${series(onRequest.map((item) => inSentence(item.title)))}.`
-  : "Please send the speaker resources for my event.";
 
 /** "PDF · 233 KB", read as "PDF, 233 KB". */
 function FileMeta({ file }: { file: ResourceFile }) {
@@ -29,7 +15,7 @@ function FileMeta({ file }: { file: ResourceFile }) {
   );
 }
 
-/** One resource: a download, a group of downloads, or "On request". */
+/** One resource: its links, a group of downloads, or the speaker packet request. */
 function Resource({ item, index }: { item: PlannerResource; index: number }) {
   const number = <span className="kit-index">{two(index + 1)}</span>;
   if (item.files?.length) {
@@ -68,18 +54,31 @@ function Resource({ item, index }: { item: PlannerResource; index: number }) {
     <li className="kit-item">
       <div className="kit-row">
         {number}
-        <span className="kit-title">{item.title}</span>
-        {item.file ? (
-          <a className="kit-download" download href={item.file.href}>
-            Download
-            <span className="dj-visually-hidden">{` ${item.title}, `}</span>
-            <FileMeta file={item.file} />
-            <span aria-hidden="true" className="kit-arrow">
-              ↓
+        <span className="kit-title">
+          {item.title}
+          {item.note ? <span className="kit-note">{item.note}</span> : null}
+        </span>
+        {item.request ? (
+          <button aria-haspopup="dialog" className="kit-download kit-request" data-open-packet type="button">
+            Request
+            <span className="dj-visually-hidden"> the speaker packet</span>
+            <span aria-hidden="true" className="kit-arrow kit-arrow--out">
+              ↗
             </span>
-          </a>
+          </button>
         ) : (
-          <span className="kit-on-request">On request</span>
+          <span className="kit-links">
+            {item.links?.map((link, i) => (
+              <Fragment key={link.label}>
+                {i > 0 ? (
+                  <span aria-hidden="true" className="kit-slash">
+                    /
+                  </span>
+                ) : null}
+                <ResourceLinkLabel link={link} />
+              </Fragment>
+            ))}
+          </span>
         )}
       </div>
     </li>
@@ -87,13 +86,31 @@ function Resource({ item, index }: { item: PlannerResource; index: number }) {
 }
 
 /**
+ * A row's label ("Download", "10 photos", "Long"): a link once its address is
+ * set in `plannerLinks` (content.ts), opening in a new tab; until then the
+ * label alone, in grey.
+ */
+function ResourceLinkLabel({ link }: { link: ResourceLink }) {
+  if (!link.href) return <span className="kit-pending">{link.label}</span>;
+  return (
+    <a className="kit-download" href={link.href} rel="noopener noreferrer" target="_blank">
+      {link.label}
+      {link.name ? <span className="dj-visually-hidden">{`, ${link.name} (opens in a new tab)`}</span> : null}
+      <span aria-hidden="true" className="kit-arrow kit-arrow--out">
+        ↗
+      </span>
+    </a>
+  );
+}
+
+/**
  * "Let's make it easy to plan.": the meeting planner resources, then the
  * availability form.
  *
- * The resources come from `plannerResources` (content.ts): what has a file is
- * a download, the rest is sent on request through one button, whose message
- * names exactly what is still to come. The hero's "Meeting Planner Resources"
- * link lands here.
+ * The resources come from `plannerResources` (content.ts), their links from
+ * `plannerLinks`. "Get the speaker packet" (and row 07) opens the speaker
+ * packet form (PacketDialog). The hero's "Meeting Planner Resources" link
+ * lands here.
  */
 export function Planner() {
   return (
@@ -112,14 +129,9 @@ export function Planner() {
           <div className="planner-kit-intro">
             <h3 id="planner-resources-title">Meeting Planner Resources</h3>
             <p>Professional bio, speaker packet, headshots, and detailed course information for your event.</p>
-            <InquiryButton
-              topic="speaking"
-              href={mailto("Speaker Resources Request")}
-              intro="Professional bio, speaker packet, headshots, and detailed course information for your event."
-              preset={{ message: requestMessage }}
-            >
-              Request speaker resources <span aria-hidden="true">↗</span>
-            </InquiryButton>
+<button aria-haspopup="dialog" className="dj-btn dj-btn--dark" data-open-packet type="button">
+              Get the speaker packet <span aria-hidden="true">↗</span>
+            </button>
           </div>
           <ul aria-labelledby="planner-resources-title" className="planner-kit-list" role="list">
             {plannerResources.map((item, i) => (

@@ -1,3 +1,4 @@
+import { InquiryButton } from "@/components/inquiry";
 import { CourseArt } from "./CourseArt";
 import { courses } from "./content";
 
@@ -6,8 +7,8 @@ const two = (n: number) => String(n).padStart(2, "0");
 /**
  * "Featured Clinical Courses": the numbered list on the left drives the
  * explorer panel on the right (choose a course, step with the arrows, or
- * scroll and the panel follows). Each course links its outline and opens the
- * availability form with the course named.
+ * scroll and the panel follows). Each course links its outline (where there is
+ * one) and opens the speaking inquiry with the course chosen.
  */
 export function Courses() {
   const first = courses[0];
@@ -36,16 +37,16 @@ export function Courses() {
                   <p>{course.description}</p>
                 </div>
                 <div className="course-actions">
+                  {/* "Course details" only where the course has its PDF. */}
                   {course.pdf ? (
                     <a className="dj-link course-link" href={course.pdf} rel="noopener noreferrer" target="_blank">
                       Course details <span aria-hidden="true">↗</span>
                     </a>
-                  ) : (
-                    <span className="course-no-pdf">Details on request</span>
-                  )}
-                  <button aria-haspopup="dialog" className="course-inquire" data-open-inquiry={course.title} type="button">
-                    Inquire <span aria-hidden="true">↗</span>
-                  </button>
+                  ) : null}
+                  {/* Opens the speaking inquiry with this course chosen as the program of interest. */}
+                  <InquiryButton className="course-inquire" program={course.title} topic="speaking" variant="plain">
+                    Inquire<span className="dj-visually-hidden">{` about ${course.title}`}</span> <span aria-hidden="true">↗</span>
+                  </InquiryButton>
                 </div>
               </article>
             ))}

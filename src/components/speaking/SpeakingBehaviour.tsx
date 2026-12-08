@@ -4,6 +4,7 @@ import { useBehaviour, type Init, type Scope } from "@/lib/behaviour";
 import { initDialogs } from "./behaviour/dialogs";
 import { initExplorers } from "./behaviour/explorers";
 import { initMotion } from "./behaviour/motion";
+import { initNextUp } from "./behaviour/nextup";
 
 /**
  * The hero's "Meeting Planner Resources" link moves through the router (so Back
@@ -21,7 +22,7 @@ function followToPlanner(root: HTMLElement, scope: Scope) {
 }
 
 /**
- * Everything on the Speaking page that responds: the entrances, the outcomes
+ * Everything on the Speaking page that responds: the "Next up" events, the entrances, the outcomes
  * diagram and the course explorer (and how both follow the scroll), the line
  * across the delivery formats, the two ribbons, the wave, the two dialogs,
  * and the hero link that takes meeting planners to their resources.
@@ -31,6 +32,7 @@ const init: Init = (root, scope) => {
   const follow = initExplorers(root, scope);
   const formats = initMotion(root, scope);
   initDialogs(root, scope);
+  initNextUp(root, scope);
   followToPlanner(root, scope);
   // One pass per frame while scrolling or resizing, and one now.
   scope.onScroll(() => {

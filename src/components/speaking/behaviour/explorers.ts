@@ -70,7 +70,7 @@ export function initExplorers(root: HTMLElement, scope: Scope): () => void {
   // ---- Courses ----
   const courses = all<HTMLElement>(".course-row");
   const explorer = root.querySelector<HTMLElement>(".course-explorer");
-  const drawings = all<SVGGElement>(".art-shape");
+  const drawings = all<SVGSVGElement>(".art-icon");
   const featureContent = root.querySelector<HTMLElement>(".feature-content");
   const featureTitle = root.querySelector<HTMLElement>(".feature-title");
   const featureDesc = root.querySelector<HTMLElement>(".feature-desc");
@@ -92,7 +92,7 @@ export function initExplorers(root: HTMLElement, scope: Scope): () => void {
     setText(featureDesc, courses[i].querySelector("p")?.textContent ?? "");
     setText(featureCount, `${two(i + 1)} / ${two(courses.length)}`);
     if (progress) progress.style.width = `${((i + 1) / courses.length) * 100}%`;
-    // Hide every drawing, let the browser notice, then show the chosen one: its strokes draw in again.
+    // Hide every icon, let the browser notice, then show the chosen one: it settles in again.
     drawings.forEach((drawing) => drawing.classList.remove("active"));
     featureContent?.classList.remove("flash");
     void featureContent?.offsetWidth;

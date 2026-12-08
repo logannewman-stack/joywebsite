@@ -3,8 +3,9 @@ import Link from "next/link";
 import { zoomed } from "@/lib/image-sizes";
 
 /**
- * The black opening band: the headline, two ways in and a link for meeting
- * planners, with Dr. Joy on stage at the right.
+ * The black opening band: the headline, "Check speaking availability" (the
+ * one solid button), "View speaking topics" and a link for meeting planners,
+ * with Dr. Joy on stage at the right.
  */
 export function Hero() {
   return (
@@ -25,14 +26,16 @@ export function Hero() {
           </p>
           <p>My presentations connect evidence with clinical experience and give attendees something to use the next clinic day.</p>
           <div className="hero-actions">
-            {/* Through the router, so Back still works after the visitor moves on to another page. */}
-            <Link className="dj-btn dj-btn--dark dj-btn--on-dark" href="#courses">
-              View speaking topics <span aria-hidden="true">↗</span>
-            </Link>
-            <button aria-haspopup="dialog" className="dj-btn dj-btn--light dj-btn--on-dark" data-open-inquiry="Speaking inquiry" type="button">
-              Submit a speaking inquiry <span aria-hidden="true">↗</span>
+            {/* The one solid button: the speaking inquiry (Check Availability). */}
+            <button aria-haspopup="dialog" className="dj-btn dj-btn--dark dj-btn--on-dark" data-open-inquiry="Speaking inquiry" type="button">
+              Check speaking availability <span aria-hidden="true">↗</span>
             </button>
+            {/* Through the router, so Back still works after the visitor moves on to another page. */}
+            <Link className="dj-btn dj-btn--light dj-btn--on-dark" href="#courses">
+              View speaking topics <span aria-hidden="true">↓</span>
+            </Link>
           </div>
+          {/* "Next up for Dr. Joy" sits directly under the hero, so it has no link here (Dr. Joy's rule). */}
           {/* Meeting planners' early path: straight down to the resources, which stay in their own section below. */}
           <Link className="dj-link hero-planner-link" href="#planner">
             Meeting Planner Resources <span aria-hidden="true">↓</span>
