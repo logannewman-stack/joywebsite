@@ -4,7 +4,7 @@ import { useBehaviour, type Init } from "@/lib/behaviour";
 
 /**
  * The Insights page's scripts, ported from the approved design:
- * entrances as blocks scroll into view, and the Published Work filter.
+ * entrances as blocks scroll into view.
  * Added since: the waveform's pause button, and the featured episode's cover
  * frame that becomes the player when the visitor presses play.
  */
@@ -31,22 +31,6 @@ const init: Init = (root, scope) => {
       portrait.classList.add("on");
     }
   }
-
-  // Published Work filter: All / Articles / Book Chapters.
-  const filters = [...root.querySelectorAll<HTMLButtonElement>(".is-filter")];
-  const works = [...root.querySelectorAll<HTMLElement>(".is-work")];
-  const chapters = [...root.querySelectorAll<HTMLElement>(".ins-book-feature")];
-  const show = (selected: string) => {
-    filters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter.dataset.show === selected)));
-    works.forEach((work) => {
-      work.hidden = selected === "chapter" || (selected !== "all" && work.dataset.type !== selected);
-    });
-    chapters.forEach((block) => {
-      block.hidden = selected === "article";
-    });
-  };
-  filters.forEach((filter) => scope.on(filter, "click", () => show(filter.dataset.show ?? "all")));
-  scope.add(() => show("all"));
 
   // Waveform pause button (pressed = paused).
   const wave = root.querySelector<HTMLElement>(".ins-wave-row");
