@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { links, mailto, pages, site } from "@/content/site";
+import { links, mailto, pages, site, social } from "@/content/site";
 import logo from "@/assets/dr-joy-rdh-logo.png";
 import { InquiryButton } from "@/components/inquiry/InquiryProvider";
 import { FooterFinale } from "./FooterFinale";
@@ -28,14 +28,25 @@ export function Footer() {
             <p>Clinical perspectives, upcoming education, and news from my work.</p>
             <Newsletter />
           </div>
-          <nav className="sf-column sf-links" aria-label="Footer pages">
-            <strong className="sf-label">PAGES</strong>
-            {footerPages.map((page) => (
-              <Link key={page.href} href={page.href}>
-                {page.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="sf-column">
+            <nav className="sf-links" aria-label="Footer pages">
+              <strong className="sf-label">PAGES</strong>
+              {footerPages.map((page) => (
+                <Link key={page.href} href={page.href}>
+                  {page.label}
+                </Link>
+              ))}
+            </nav>
+            {/* Dr. Joy's Instrumental punch list (December 13), item 14: social links in plain text. */}
+            <nav className="sf-links sf-social" aria-label="Social media">
+              <strong className="sf-label">FOLLOW</strong>
+              {social.map((profile) => (
+                <a key={profile.href} href={profile.href} target="_blank" rel="noopener noreferrer">
+                  {profile.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </nav>
+          </div>
           <nav className="sf-column sf-links" aria-label="Work together">
             <strong className="sf-label">WORK TOGETHER</strong>
             {/* Each opens its form in the inquiry panel; without scripts, an email with the subject. */}

@@ -33,11 +33,18 @@ export const links = {
   contact: "/#contact",
   /** Public profiles, listed for search engines in the structured data. */
   profiles: [
+    "https://www.facebook.com/drjoyrdh",
+    "https://www.instagram.com/drjoyrdh/",
     "https://www.linkedin.com/in/dr-joy-void-holmes-5092222/",
-    "https://www.instagram.com/drjoyrdh",
-    "https://www.facebook.com/drjoyrdh/",
   ],
 };
+
+/** The footer's social links, in the order and with the addresses Dr. Joy gave (December 13). */
+export const social = [
+  { label: "Facebook", href: "https://www.facebook.com/drjoyrdh" },
+  { label: "Instagram", href: "https://www.instagram.com/drjoyrdh/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/dr-joy-void-holmes-5092222/" },
+];
 
 /** A mailto link to the public address with a subject line. */
 export function mailto(subject?: string): string {
