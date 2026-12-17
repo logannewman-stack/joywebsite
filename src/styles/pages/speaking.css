@@ -1897,7 +1897,7 @@
   white-space: nowrap;
 }
 
-.pg-speaking :is(.kit-pending, .kit-slash) {
+.pg-speaking .kit-slash {
   color: var(--muted);
   font-weight: 500;
 }

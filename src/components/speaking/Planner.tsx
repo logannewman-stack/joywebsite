@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { mailto } from "@/content/site";
 import { plannerResources, type PlannerResource, type ResourceFile, type ResourceLink } from "./content";
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -86,19 +87,32 @@ function Resource({ item, index }: { item: PlannerResource; index: number }) {
 }
 
 /**
- * A row's label ("Download", "10 photos", "Long"): a link once its address is
- * set in `plannerLinks` (content.ts), opening in a new tab; until then the
- * label alone, in grey.
+ * A row's label ("Download", "10 photos", "Long"): a link to the file once its
+ * address is set in `plannerLinks` (content.ts), opening in a new tab. Until
+ * then the same label opens an email to Dr. Joy asking for that item, so it
+ * always does something.
  */
 function ResourceLinkLabel({ link }: { link: ResourceLink }) {
-  if (!link.href) return <span className="kit-pending">{link.label}</span>;
+  const what = link.name ?? link.label;
+  const arrow = (
+    <span aria-hidden="true" className="kit-arrow kit-arrow--out">
+      ↗
+    </span>
+  );
+  if (!link.href) {
+    return (
+      <a className="kit-download" href={mailto(`Meeting planner request: ${what}`)}>
+        {link.label}
+        <span className="dj-visually-hidden">{`, request the ${what} by email`}</span>
+        {arrow}
+      </a>
+    );
+  }
   return (
     <a className="kit-download" href={link.href} rel="noopener noreferrer" target="_blank">
       {link.label}
       {link.name ? <span className="dj-visually-hidden">{`, ${link.name} (opens in a new tab)`}</span> : null}
-      <span aria-hidden="true" className="kit-arrow kit-arrow--out">
-        ↗
-      </span>
+      {arrow}
     </a>
   );
 }

@@ -108,7 +108,7 @@ const courseOutlines: ResourceFile[] = [
  * MEETING PLANNER DOWNLOAD LINKS: every link in the Meeting Planner Resources
  * list, in one place. Dr. Joy is sending Dropbox links for these. Paste each
  * one in as it arrives (a Dropbox "copy link" address, as is). While a value
- * is null its row shows the label without a link.
+ * is null its label opens an email to Dr. Joy asking for that item.
  */
 export const plannerLinks: Record<
   "bioLong" | "bioShort" | "headshots" | "speakerIntroduction" | "avRequirements" | "roomSetup" | "eventLogistics",
@@ -138,7 +138,7 @@ export const speakerPacket = {
   size: "3.9 MB",
 };
 
-/** One link on a resource row: its label, and where it goes (null until the link arrives). */
+/** One link on a resource row: its label, and where it goes (null until the file arrives: the label then emails Dr. Joy for it). */
 export type ResourceLink = { label: string; href: string | null; /** Read after the label, e.g. "long biography". */ name?: string };
 
 /**
