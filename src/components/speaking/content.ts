@@ -106,28 +106,30 @@ const courseOutlines: ResourceFile[] = [
 
 /**
  * MEETING PLANNER DOWNLOAD LINKS: every link in the Meeting Planner Resources
- * list, in one place. Dr. Joy is sending Dropbox links for these. Paste each
- * one in as it arrives (a Dropbox "copy link" address, as is). While a value
- * is null its label opens an email to Dr. Joy asking for that item.
+ * list, in one place. The files come from Dr. Joy's "Dr. Joy RDH — Meeting
+ * Planner Resources" Drive folder. The PDFs are served from /public/pdfs (a
+ * "/pdfs/…" link downloads); the headshots link opens her Drive folder in a
+ * new tab. To swap a file, replace the PDF in /public/pdfs under the same
+ * name. A value set to null makes its label email Dr. Joy for that item.
  */
 export const plannerLinks: Record<
   "bioLong" | "bioShort" | "headshots" | "speakerIntroduction" | "avRequirements" | "roomSetup" | "eventLogistics",
   string | null
 > = {
   /** 01 Professional biography: the long bio. */
-  bioLong: null,
+  bioLong: "/pdfs/dr-joy-void-holmes-biography-long.pdf",
   /** 01 Professional biography: the short bio. */
-  bioShort: null,
-  /** 02 Headshots: the folder of 10 photos. */
-  headshots: null,
+  bioShort: "/pdfs/dr-joy-void-holmes-biography-short.pdf",
+  /** 02 Headshots: the folder of 10 photos (Drive: 04 — Approved Photography / Professional Headshots). */
+  headshots: "https://drive.google.com/drive/folders/1QtGP_-TMmRwvm7ZPsDFZcx0tqfSA4hut",
   /** 03 Speaker introduction: one-page PDF. */
-  speakerIntroduction: null,
+  speakerIntroduction: "/pdfs/dr-joy-void-holmes-speaker-introduction.pdf",
   /** 05 AV requirements: PDF. */
-  avRequirements: null,
+  avRequirements: "/pdfs/dr-joy-void-holmes-av-requirements.pdf",
   /** 06 Room setup information: PDF, "P3 Workshop Room Setup". */
-  roomSetup: null,
+  roomSetup: "/pdfs/dr-joy-void-holmes-p3-workshop-room-setup.pdf",
   /** 08 Event logistics: PDF. */
-  eventLogistics: null,
+  eventLogistics: "/pdfs/dr-joy-void-holmes-event-logistics.pdf",
 };
 
 /** The speaker packet, sent to whoever fills in the "Get the speaker packet" form. */

@@ -108,10 +108,20 @@ function ResourceLinkLabel({ link }: { link: ResourceLink }) {
       </a>
     );
   }
+  // A file on this site downloads, like the course descriptions; anything else (the headshots folder) opens in a new tab.
+  if (link.href.startsWith("/")) {
+    return (
+      <a className="kit-download" download href={link.href}>
+        {link.label}
+        <span className="dj-visually-hidden">{`, download the ${what} (PDF)`}</span>
+        {arrow}
+      </a>
+    );
+  }
   return (
     <a className="kit-download" href={link.href} rel="noopener noreferrer" target="_blank">
       {link.label}
-      {link.name ? <span className="dj-visually-hidden">{`, ${link.name} (opens in a new tab)`}</span> : null}
+      <span className="dj-visually-hidden">{`, ${what} (opens in a new tab)`}</span>
       {arrow}
     </a>
   );
