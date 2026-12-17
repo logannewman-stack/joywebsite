@@ -232,9 +232,12 @@ function initPacket(root: HTMLElement, scope: Scope) {
     const link = document.createElement("a");
     link.href = mailto("Speaker packet request") + "&body=" + encodeURIComponent(body);
     link.textContent = site.email;
+    // 503: no webhook set, so trying again will not help; point straight to the email.
     const lead =
-      status === 503 && site.review
-        ? "This form isn’t connected yet, so nothing was sent. Please email "
+      status === 503
+        ? site.review
+          ? "This form isn’t connected yet, so nothing was sent. Please email "
+          : "This form can’t send right now, so nothing was sent. Please email "
         : "Your request couldn’t be sent, so nothing was sent. Please try again, or email ";
     message?.replaceChildren(lead, link, ".");
   });

@@ -18,7 +18,7 @@ export const site = {
    * Review mode. While true, search engines are asked not to index the site.
    * Set to false at launch, once the open items in README.md are closed.
    */
-  review: true,
+  review: false,
 };
 
 /** Every destination that is not one of the six pages, in one place. */
