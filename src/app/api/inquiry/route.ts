@@ -18,9 +18,11 @@ import {
  *   GHL_WEBHOOK_URL_NEWSLETTER The From Dr. Joy signup. Required for it: set it only once the
  *                              email service and sending schedule are approved
  *
- * The payload carries `tags` (one per inquiry type) so the GoHighLevel workflow can
- * apply the right tag and route the lead. Other fields:
+ * The payload carries the inquiry type's tag, as `tags` (a list) and `tag` (text), so the
+ * GoHighLevel workflow can apply it and route the lead; `inquiry_type`, `source_page` and
+ * `submitted_at` too. Other fields:
  *   program                    Speaking form: the program a planner picked (or "Not sure yet")
+ *   format                     Speaking page's Check Availability: the format chosen (Keynote, Clinical course…)
  *   experience                 Hands-On Education interest form: the P3 experience chosen
  *   interest                   Industry Collaborations form: the way of working together chosen
  *   company, product, audience, challenge, timeline   Industry Collaborations form fields
@@ -124,6 +126,8 @@ export async function POST(request: Request) {
     ...(sms ? { sms_consent_text: optIns.sms } : {}),
     ...(sponsor || sms ? { consent_version: optInsVersion, consent_recorded_at: submittedAt } : {}),
     tags: [inquiryTypes[type].tag],
+    // The same tag as plain text, for GoHighLevel's "Add Contact Tag" step ({{inboundWebhookRequest.tag}}).
+    tag: inquiryTypes[type].tag,
     inquiry_type: type,
     source_page: typeof body.page === "string" ? body.page.slice(0, 200) : "",
     submitted_at: submittedAt,

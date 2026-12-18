@@ -96,6 +96,33 @@ Every form posts to `/api/inquiry`, which forwards the entry to a GoHighLevel in
 
 Until a webhook is set, a form says plainly that it isn't connected and nothing was sent, and offers info@DrJoyRDH.com (prefilled with what was typed). Nothing claims success unless GoHighLevel accepted the entry. The P3 interest list's opt-in wording is a draft to review before launch (`optIns` in `integrations.ts`).
 
+### Connecting GoHighLevel (once, in Dr. Joy's account)
+
+1. **Automation → Workflows → Create Workflow → Start from scratch.** Name it "Website forms".
+2. **Add Trigger → Inbound Webhook.** Copy the webhook address it shows and save the trigger.
+3. **Vercel → joywebsite → Settings → Environment Variables:** add `GHL_WEBHOOK_URL` with that address (Production and Preview), then redeploy the production deployment.
+4. **Send one test entry** from any form on the site. Back in the trigger, choose that request as the mapping reference.
+5. **Add Action → Create/Update Contact,** mapping First name `{{inboundWebhookRequest.first_name}}`, Last name `{{inboundWebhookRequest.last_name}}`, Email `{{inboundWebhookRequest.email}}`, Phone `{{inboundWebhookRequest.phone}}`, Company `{{inboundWebhookRequest.organization}}` (Industry Collaborations sends `company`).
+6. **Add Action → Add Contact Tag:** `{{inboundWebhookRequest.tag}}`. Then add a note, task or notification with `{{inboundWebhookRequest.message}}` and the fields below, and publish the workflow.
+7. **The newsletter** gets its own workflow and webhook the same way, in `GHL_WEBHOOK_URL_NEWSLETTER`, once the email service and schedule are approved.
+8. Send a test from each form (list below) and check each contact arrives with its tag.
+
+Inbound webhook triggers can count as premium workflow steps on some GoHighLevel plans (billed per run); check the account's billing settings.
+
+| Form (where) | `inquiry_type` / `tag` | What the visitor chose, and other fields |
+| --- | --- | --- |
+| Check Availability (Speaking) | `speaking` / `speaking` | `format` (Keynote, Clinical course…), `event_dates`, `organization`, `message` |
+| Inquire on a course, Start a Conversation → speaking | `speaking` / `speaking` | `program` (the course), `format`, `event_name`, `event_dates`, `event_location`, `audience`, `phone`, `message` |
+| Get the speaker packet (Speaking) | `speaker_packet` / `speaker-packet-request` | `organization` |
+| Hands-On Education interest | `p3_handson` / `hands-on-education-interest` | `experience` (the P3 experience), `message` |
+| P3 for a conference (Start a Conversation) | `p3_conference` / `p3-conference-inquiry` | `format`, `event_name`, `event_dates`, `event_location`, `audience`, `message` |
+| P3 interest list (Start a Conversation) | `p3_interest` / `p3-interest-list` | `sponsor_opt_in`, `sms_opt_in`, with the consent wording, version and time when ticked |
+| Industry Collaborations | `industry_collaboration` / `industry-collaboration` | `interest` (the way of working together), `company`, `product`, `audience`, `challenge`, `timeline` |
+| Partnership, clinical launch, something else (Start a Conversation) | `partnership`, `clinical_launch`, `general` | `organization`, `message` |
+| Newsletter (footer, Insights) | `newsletter` / `newsletter-from-dr-joy` | `email` only; its own webhook |
+
+Every entry also has `first_name`, `last_name`, `email`, `tags` (the tag as a list), `source_page` and `submitted_at`.
+
 ## Before launch
 
 From Dr. Joy's guide, still to supply or confirm:

@@ -58,6 +58,8 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
     const notes = form.elements.namedItem("notes") as HTMLTextAreaElement;
     const message = form.querySelector<HTMLElement>(".form-msg");
     const open = wire(scope, availability);
+    // The format the visitor came from when it isn't one of the list's own (e.g. "Virtual presentation").
+    let unlisted = "";
 
     scope.on(root, "click", (event: MouseEvent) => {
       const button = (event.target as Element).closest<HTMLElement>("[data-open-inquiry]");
@@ -66,6 +68,7 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
       const listed = [...interest.options].some((option) => option.value === program);
       interest.value = listed ? program : "Speaking inquiry";
       notes.value = listed ? "" : program;
+      unlisted = listed ? "" : program;
       setText(message, "");
       open();
     });
@@ -109,6 +112,8 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
               email: field("email"),
               organization: field("organization"),
               event_dates: field("eventdate"),
+              // The chosen format as its own field too, so GoHighLevel can map it.
+              format: field("interest") === "Speaking inquiry" && unlisted ? unlisted : field("interest"),
               message: details,
               company_website: field("company_website"),
             },
@@ -123,6 +128,7 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
 
       if (status === 200) {
         form.reset();
+        unlisted = "";
         setText(message, "Thank you. Your inquiry was sent, and Dr. Joy’s team will be in touch.");
       } else if (status === 422) {
         setText(message, "Please check your email address and try again.");
