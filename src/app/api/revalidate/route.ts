@@ -6,8 +6,7 @@ import { revalidateSecret } from "@/lib/cms/env";
 
 /**
  * Sanity's webhook calls this when Dr. Joy publishes, changes or deletes a
- * post or an event, so the site shows it at once instead of within about ten
- * minutes (src/lib/cms/README.md, "Optional: instant updates").
+ * blog post, so the site shows it at once instead of within about ten minutes (src/lib/cms/README.md, "Optional: instant updates").
  *
  * The request must be signed with SANITY_REVALIDATE_SECRET (the webhook's
  * secret in Sanity); anything else is refused. Without the secret set, the
@@ -20,10 +19,11 @@ export async function POST(request: NextRequest) {
     const { isValidSignature, body } = await parseBody<{ _type?: string }>(request, revalidateSecret, true);
     if (!isValidSignature) return Response.json({ error: "invalid_signature" }, { status: 401 });
     const type = body?._type;
-    if (type !== "post" && type !== "event") return Response.json({ error: "unknown_type" }, { status: 400 });
+    // Speaking engagements live in a Google Sheet now (src/lib/cms/events.ts), not in Sanity.
+    if (type !== "post") return Response.json({ error: "unknown_type" }, { status: 400 });
     // expire 0: the next visitor gets the new content, not one last stale copy.
-    revalidateTag(CMS_TAGS[type], { expire: 0 });
-    return Response.json({ revalidated: CMS_TAGS[type] });
+    revalidateTag(CMS_TAGS.post, { expire: 0 });
+    return Response.json({ revalidated: CMS_TAGS.post });
   } catch {
     return Response.json({ error: "bad_request" }, { status: 400 });
   }

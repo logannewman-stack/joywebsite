@@ -363,64 +363,315 @@
   }
 }
 
-/* ---- Next up for Dr. Joy: a white ticket under the hero, gold edge, dotted stub ---- */
-.pg-speaking .nextup {
-  padding-top: clamp(28px, 3.4vw, 48px);
+/* ---- Next up for Dr. Joy: her upcoming destinations drift past, the globe turns to the chosen one ---- */
+.pg-speaking .sj {
+  position: relative;
+  padding-block: clamp(36px, 4.2vw, 60px) clamp(28px, 3vw, 44px);
+  overflow: clip;
   background: var(--paper);
 }
 
-/* The section after it starts a little closer, so the ticket reads as part of the opening. */
-.pg-speaking .nextup + .outcomes {
+/* The section after it starts a little closer, so the calendar reads as part of the opening. */
+.pg-speaking .sj + .outcomes {
   padding-top: clamp(48px, 5vw, 72px);
 }
 
-.pg-speaking .nextup-ticket {
-  --stub: 210px;
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--stub) minmax(0, 1fr);
-  border: 1px solid var(--gold);
-  background: var(--paper);
-  overflow: hidden;
+.pg-speaking .sj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: clamp(20px, 2.4vw, 32px);
 }
 
-/* The two notches where the stub tears off. */
-.pg-speaking .nextup-ticket::before,
-.pg-speaking .nextup-ticket::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  left: var(--stub);
-  width: 20px;
-  height: 20px;
-  border: 1px solid var(--gold);
+.pg-speaking .sj-years {
+  color: var(--muted);
+}
+
+.pg-speaking .sj-head .section-title {
+  margin: 0;
+}
+
+.pg-speaking .sj-controls {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.pg-speaking .sj-ctrl {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast),
+    border-color var(--dur-fast),
+    transform 0.16s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .pg-speaking .sj-ctrl:hover {
+    border-color: var(--gold);
+    background: #f7f2e9;
+  }
+
+  .pg-speaking .sj-card:hover .sj-pic {
+    transform: scale(1.03);
+  }
+
+  .pg-speaking .sj-card:hover .sj-more {
+    max-height: 40px;
+    padding-top: 9px;
+  }
+
+  .pg-speaking .sj-open:hover {
+    border-color: var(--ink);
+  }
+
+  .pg-speaking .sj-d-row:hover .sj-d-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .pg-speaking .sj-d-row:hover > span:not(.sj-d-arrow) {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 4px;
+  }
+}
+
+.pg-speaking .sj-ctrl:active {
+  transform: scale(0.96);
+}
+
+.pg-speaking .sj-ctrl svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.pg-speaking .sj-icon-play,
+.pg-speaking .sj-play.is-paused .sj-icon-pause {
+  display: none;
+}
+
+.pg-speaking .sj-play.is-paused .sj-icon-play {
+  display: block;
+}
+
+/* The row of destinations. With scripts it is moved by a transform (behaviour/journey.ts); the
+   first card starts in the centre so nothing jumps when the script takes over. */
+.pg-speaking .sj-rail {
+  position: relative;
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
+}
+
+.pg-speaking .sj-track {
+  --card: clamp(300px, 30vw, 460px);
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  margin: 0;
+  padding: 0 0 0 calc(50vw - var(--card) / 2);
+  list-style: none;
+}
+
+.pg-speaking .sj.is-live .sj-track {
+  padding: 0;
+  will-change: transform;
+}
+
+.pg-speaking .sj.is-live .sj-rail {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.pg-speaking .sj.is-live .sj-rail:active {
+  cursor: grabbing;
+}
+
+.pg-speaking .sj-card {
+  position: relative;
+  display: block;
+  width: var(--card);
+  aspect-ratio: 1.35;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #161514;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pg-speaking .sj-card:focus-visible {
+  outline: 3px solid var(--gold-soft);
+  outline-offset: -4px;
+}
+
+.pg-speaking .sj-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(0.96);
+  transition:
+    filter 1s ease,
+    transform 1s var(--ease-out);
+  -webkit-user-drag: none;
+}
+
+/* No photograph in the sheet: a dark ground with the gold curve of a globe rising from the corner. */
+.pg-speaking .sj-pic--none {
+  display: block;
+  background:
+    radial-gradient(circle at 84% 128%, transparent 49.6%, rgba(220, 199, 157, 0.6) 49.8%, transparent 50.3%),
+    radial-gradient(circle at 84% 128%, transparent 61.6%, rgba(220, 199, 157, 0.2) 61.8%, transparent 62.3%),
+    radial-gradient(circle at 84% 128%, rgba(220, 199, 157, 0.2), transparent 50%),
+    linear-gradient(155deg, #34312c, #161514 62%);
+}
+
+.pg-speaking .sj-card[aria-pressed="true"] .sj-pic {
+  filter: grayscale(0.04) saturate(0.82);
+}
+
+.pg-speaking .sj-card:focus-visible .sj-pic {
+  transform: scale(1.03);
+}
+
+.pg-speaking .sj-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.44), transparent 36%, rgba(0, 0, 0, 0.86));
+  pointer-events: none;
+}
+
+.pg-speaking .sj-when,
+.pg-speaking .sj-copy {
+  position: absolute;
+  z-index: 1;
+  left: 7%;
+  right: 6%;
+}
+
+.pg-speaking .sj-when {
+  top: 8%;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+.pg-speaking .sj-when span {
+  margin-inline: 4px;
+  color: var(--gold-soft);
+}
+
+.pg-speaking .sj-copy {
+  bottom: 8%;
+}
+
+.pg-speaking .sj-city {
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(34px, 3.5vw, 54px);
+  font-weight: var(--fw-display);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.pg-speaking .sj-name {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Format and session open under the name on the chosen card (and on hover). */
+.pg-speaking .sj-more {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  color: var(--gold-soft);
+  font-size: 12px;
+  line-height: 1.4;
+  transition:
+    max-height 0.5s var(--ease-out),
+    padding-top 0.5s var(--ease-out);
+}
+
+.pg-speaking .sj-card:is([aria-pressed="true"], :focus-visible) .sj-more {
+  max-height: 40px;
+  padding-top: 9px;
+}
+
+/* The gold route under the row, with a bead travelling along it. */
+.pg-speaking .sj-line {
+  position: relative;
+  height: 52px;
+}
+
+.pg-speaking .sj-route {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pg-speaking .sj-route path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.pg-speaking .sj-bead {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: var(--gold-deep);
+  box-shadow: 0 0 0 4px rgba(178, 155, 112, 0.2);
   transform: translate(-50%, -50%);
 }
 
-.pg-speaking .nextup-ticket::before {
-  top: 0;
+/* The hub: the city on the left, the globe, the event on the right. */
+.pg-speaking .sj-hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 17vw, 246px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: -4px;
 }
 
-.pg-speaking .nextup-ticket::after {
-  top: 100%;
+.pg-speaking .sj-left {
+  text-align: right;
 }
 
-.pg-speaking .nextup-stub {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: 0;
-  padding: 0 var(--space-4);
-  border-right: 1px dashed var(--gold);
-  font-size: 26px;
-  font-weight: var(--fw-title);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+.pg-speaking .sj-right {
+  max-width: 330px;
 }
 
-.pg-speaking :is(.nextup-stub small, .nextup-field small, .nextup-no small) {
+.pg-speaking :is(.sj-place, .sj-event) small {
   display: block;
   color: var(--sp-gold-ink);
   font-size: var(--fs-label);
@@ -430,178 +681,322 @@
   text-transform: uppercase;
 }
 
-.pg-speaking .nextup-stub small {
-  margin-bottom: 6px;
+.pg-speaking .sj-place-name {
+  margin: 6px 0 0;
+  font-size: clamp(30px, 3.3vw, 48px);
+  font-weight: var(--fw-display);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
 }
 
-.pg-speaking .nextup-list {
-  margin: 0;
+.pg-speaking .sj-event-name {
+  margin: 8px 0 0;
+  font-size: clamp(19px, 1.75vw, 25px);
+  font-weight: var(--fw-title);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.pg-speaking .sj-event-session {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.pg-speaking .sj-open {
+  margin-top: 14px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  background: none;
+  cursor: pointer;
+}
+
+.pg-speaking .sj-globe canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: grab;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.14));
+}
+
+/* The details and the full calendar share one dialog. */
+.pg-speaking .sj-dialog .modal-content {
+  width: min(520px, 100%);
+}
+
+.pg-speaking .sj-dialog--list .modal-content {
+  width: min(640px, 100%);
+}
+
+.pg-speaking .sj-dialog .close-modal {
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 26px;
+}
+
+.pg-speaking .sj-d-pic {
+  display: block;
+  width: calc(100% + 74px);
+  max-width: none;
+  aspect-ratio: 2.1;
+  margin: -36px -37px 24px;
+  object-fit: cover;
+}
+
+.pg-speaking .sj-d-when {
+  display: block;
+  color: var(--sp-gold-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1.5;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.pg-speaking .sj-dialog .modal-content h2 {
+  margin: 8px 0 12px;
+  padding-right: 24px;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.pg-speaking .sj-dialog .modal-content .sj-d-session {
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.pg-speaking .sj-dialog .modal-content .sj-d-format {
+  margin-bottom: 0;
+}
+
+.pg-speaking .sj-d-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 22px;
+}
+
+.pg-speaking .sj-d-links :is(a, button) {
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pg-speaking .sj-d-list {
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* One event: name, date, city, and its number. */
-.pg-speaking .nextup-event {
+.pg-speaking .sj-d-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px 150px 64px;
-  align-items: center;
-  gap: var(--space-5);
-  min-height: 104px;
-  padding: var(--space-3) 30px var(--space-3) 40px;
-  background: var(--paper);
+  grid-template-columns: minmax(0, 1fr) 20px;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
 }
 
-.pg-speaking .nextup-event + .nextup-event {
+.pg-speaking .sj-d-list li:first-child .sj-d-row {
   border-top: 1px solid var(--line-soft);
 }
 
-.pg-speaking .nextup-name {
-  font-size: 20px;
+.pg-speaking .sj-d-row small {
+  grid-column: 1;
+  color: var(--sp-gold-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pg-speaking .sj-d-row > span:not(.sj-d-arrow) {
+  grid-column: 1;
+  font-size: 17px;
   font-weight: var(--fw-title);
-  line-height: 1.25;
+  line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
-.pg-speaking .nextup-name a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.pg-speaking .nextup-name a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.pg-speaking .nextup-name a > span[aria-hidden] {
+.pg-speaking .sj-d-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
   color: var(--gold-deep);
-  font-size: 16px;
+  transition: transform var(--dur-fast);
 }
 
-.pg-speaking .nextup-field > :not(small) {
-  display: block;
-  margin-top: 5px;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  line-height: 1.35;
+/* Without scripts: the row scrolls sideways, every photograph in colour, and the hub shows the
+   first engagement (the globe and the buttons need the script). */
+html:not(.js) .pg-speaking .sj-rail {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
-.pg-speaking .nextup-no {
-  padding-left: var(--space-4);
-  border-left: 1px solid var(--sp-gold-pale);
-  text-align: right;
+html:not(.js) .pg-speaking .sj-track {
+  padding-inline: var(--gutter);
 }
 
-.pg-speaking .nextup-no b {
-  display: block;
-  color: var(--gold-deep);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1;
+html:not(.js) .pg-speaking .sj-card {
+  scroll-snap-align: center;
 }
 
-/* Pause sits under the ticket at the right; it only shows while the events move (see Motion). */
-.pg-speaking .nextup-pause {
+html:not(.js) .pg-speaking .sj-pic {
+  filter: none;
+}
+
+html:not(.js) .pg-speaking :is(.sj-controls, .sj-globe, .sj-open, .sj-bead) {
   display: none;
-  margin-top: var(--space-1);
-  text-align: right;
 }
 
-.pg-speaking .nextup-pause button {
-  position: relative;
-  padding: 5px 1px;
-  border: 0;
-  border-bottom: 1px solid var(--gold-deep);
-  background: transparent;
-  color: var(--muted);
-  font-size: var(--fs-label);
-  line-height: 1.4;
+html:not(.js) .pg-speaking .sj-hub {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.pg-speaking .nextup-pause button::after {
-  content: "";
-  position: absolute;
-  inset: -10px -8px;
+/* A tablet: a smaller globe between the two sides. */
+@media (max-width: 900px) {
+  .pg-speaking .sj-hub {
+    grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+    gap: 20px;
+  }
 }
 
-.pg-speaking .nextup-pause button:hover {
-  color: var(--ink);
-}
-
-/* Narrower screens: a slimmer stub, and the number gives its room to the name. */
-@media (max-width: 1180px) {
-  .pg-speaking .nextup-ticket {
-    --stub: 170px;
+/* A phone: wider cards, and the globe beside the city and the event. */
+@media (max-width: 680px) {
+  .pg-speaking .sj-head {
+    flex-wrap: wrap;
+    align-items: end;
   }
 
-  .pg-speaking .nextup-event {
-    grid-template-columns: minmax(0, 1fr) 170px 120px;
-    gap: var(--space-4);
-    padding-inline: 30px;
+  .pg-speaking .sj-controls {
+    gap: 8px;
   }
 
-  .pg-speaking .nextup-no {
+  .pg-speaking .sj-ctrl {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pg-speaking .sj-track {
+    --card: 78vw;
+    gap: 14px;
+  }
+
+  .pg-speaking .sj-card {
+    aspect-ratio: 1.2;
+  }
+
+  .pg-speaking .sj-city {
+    font-size: 34px;
+  }
+
+  .pg-speaking .sj-card .sj-more {
     display: none;
   }
-}
 
-/* A tablet: the name above its date and city, beside the stub. */
-@media (max-width: 900px) {
-  .pg-speaking .nextup-event {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    gap: var(--space-2) var(--space-4);
+  .pg-speaking .sj-line {
+    height: 38px;
   }
 
-  .pg-speaking .nextup-name {
+  /* The globe beside the city and the event; the two links under them as full-width rows. */
+  .pg-speaking .sj-hub {
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: 8px 18px;
+    margin-top: 2px;
+  }
+
+  .pg-speaking :is(.sj-left, .sj-right) {
+    display: contents;
+    text-align: left;
+  }
+
+  .pg-speaking .sj-globe {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .pg-speaking .sj-swap[data-sj-place] {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .pg-speaking .sj-swap[data-sj-event] {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    min-height: 96px;
+  }
+
+  .pg-speaking .sj-open {
     grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    padding: 14px 0;
+    border-bottom-color: var(--line);
+    text-align: left;
   }
-}
 
-/* A phone: the stub on top, the tear across, and the name above its date and city. */
-@media (max-width: 720px) {
-  .pg-speaking .nextup-ticket {
-    --tear: 58px;
+  .pg-speaking .sj-open[data-sj-calendar] {
+    grid-row: 3;
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .pg-speaking .sj-open[data-sj-details] {
+    grid-row: 4;
+    margin-top: -8px;
+  }
+
+  .pg-speaking .sj-place-name {
+    margin: 4px 0 0;
+    font-size: 30px;
+  }
+
+  .pg-speaking .sj-event-name {
+    font-size: 18px;
+  }
+
+  .pg-speaking .sj-event-session {
+    font-size: 13px;
+  }
+
+  .pg-speaking .sj-d-pic {
+    width: calc(100% + 38px);
+    margin: -26px -19px 20px;
+  }
+
+  html:not(.js) .pg-speaking .sj-hub {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pg-speaking .nextup-ticket::before {
-    top: var(--tear);
-    left: 0;
-  }
-
-  .pg-speaking .nextup-ticket::after {
-    top: var(--tear);
-    left: 100%;
-  }
-
-  .pg-speaking .nextup-stub {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-content: center;
-    align-items: baseline;
-    gap: 10px;
-    height: var(--tear);
-    padding: 0 20px;
-    border-right: 0;
-    border-bottom: 1px dashed var(--gold);
-    font-size: 22px;
-  }
-
-  .pg-speaking .nextup-stub small {
-    margin: 0;
-  }
-
-  .pg-speaking .nextup-event {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    align-content: center;
-    gap: var(--space-2) var(--space-3);
-    min-height: 0;
-    padding: 18px 20px;
-  }
-
-  .pg-speaking .nextup-name {
-    grid-column: 1 / -1;
-    font-size: 18px;
+  html:not(.js) .pg-speaking .sj-swap:is([data-sj-place], [data-sj-event]) {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 
@@ -2438,33 +2833,13 @@ html:has(.pg-speaking .modal[open]) {
     animation: speaking-photo-in 1.5s 0.1s both;
   }
 
-  /* Next up: one event at a time in the ticket, each rising in as the last moves up and out
-     (behaviour/nextup.ts). All events share one cell, so the ticket keeps the tallest one's height. */
-  html.js .pg-speaking .nextup-ticket.is-moving .nextup-list {
-    display: grid;
-    overflow: hidden;
+  /* Next up: the city and the event rise in as the chosen destination changes (behaviour/journey.ts). */
+  .pg-speaking .sj-enter {
+    animation: speaking-sj-rise 0.6s var(--ease-out) both;
   }
 
-  html.js .pg-speaking .nextup-ticket.is-moving .nextup-event {
-    grid-area: 1 / 1;
-    border-top: 0;
-    transform: translateY(100%);
-  }
-
-  html.js .pg-speaking .nextup-ticket.is-moving .nextup-event.is-on {
-    transform: none;
-  }
-
-  html.js .pg-speaking .nextup-ticket.is-moving .nextup-event.is-out {
-    transform: translateY(-100%);
-  }
-
-  html.js .pg-speaking .nextup-ticket.is-moving .nextup-event:is(.is-on, .is-out) {
-    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  html.js .pg-speaking .nextup-pause {
-    display: block;
+  .pg-speaking .sj-swap[data-sj-event] .sj-enter {
+    animation-delay: 0.06s;
   }
 
   /* Outcomes: dashes keep travelling along the chosen connection. */
@@ -2726,6 +3101,13 @@ html:not(.js) .pg-speaking .format-motion-rule {
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes speaking-sj-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 

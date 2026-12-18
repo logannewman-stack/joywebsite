@@ -1,7 +1,8 @@
 /**
  * Sanity settings, all from environment variables (see .env.example and
  * src/lib/cms/README.md). With none set, the site runs entirely on its local
- * content: the posts in src/content/posts and `localEvents` in events.ts.
+ * posts in src/content/posts. (Speaking engagements come from a Google Sheet,
+ * not Sanity: events.ts.)
  */
 
 /** The Sanity project's id (sanity.io/manage). Public: it is in every Studio request. */

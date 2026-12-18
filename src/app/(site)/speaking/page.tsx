@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/speaking/Hero";
-import { NextUp } from "@/components/speaking/NextUp";
+import { Journey } from "@/components/speaking/Journey";
 import { Outcomes } from "@/components/speaking/Outcomes";
 import { Watch } from "@/components/speaking/Watch";
 import { Courses } from "@/components/speaking/Courses";
@@ -27,7 +27,7 @@ export default function SpeakingPage() {
   return (
     <main className="pg-speaking" id="pg-speaking">
       <Hero />
-      <NextUp />
+      <Journey />
       <Outcomes />
       <Watch />
       <Courses />
