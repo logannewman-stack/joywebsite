@@ -10,10 +10,9 @@ import { NEWSLETTER_NOT_OPEN, SUBSCRIBED_MESSAGE, useNewsletterSignup } from "@/
  * The footer's newsletter field, as designed (Signature Finale), now sending
  * for real: the address goes to GoHighLevel through /api/inquiry, tagged
  * newsletter-from-dr-joy. It reports what actually happened: subscribed once
- * GoHighLevel accepted it; until the signup is opened (its own webhook,
- * GHL_WEBHOOK_URL_NEWSLETTER, set once the email service and sending schedule
- * are approved), that signup isn't open yet and nothing was sent, with the
- * email address as the way in.
+ * GoHighLevel accepted it; until GoHighLevel is connected (the API, or the
+ * newsletter's own webhook GHL_WEBHOOK_URL_NEWSLETTER), that the signup isn't
+ * connected yet and nothing was sent, with the email address as the way in.
  */
 export function Newsletter() {
   const id = useId();

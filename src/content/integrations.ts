@@ -1,12 +1,13 @@
 /**
  * ============================================================================
  *  FORMS AND GOHIGHLEVEL TAGS
- *  Every form posts to /api/inquiry, which forwards it to the GoHighLevel
- *  inbound webhook set in the GHL_WEBHOOK_URL environment variable.
- *  Each inquiry type carries its own tag so the GoHighLevel workflows can
- *  route it. Optional per-type webhooks: GHL_WEBHOOK_URL_<TYPE>
- *  (e.g. GHL_WEBHOOK_URL_SPEAKING, GHL_WEBHOOK_URL_NEWSLETTER).
- *  Until a webhook is set, every form says plainly that it isn't connected
+ *  Every form posts to /api/inquiry, which sends it to GoHighLevel: straight
+ *  into the account when GHL_API_TOKEN and GHL_LOCATION_ID are set (the
+ *  contact, its tag, and a note with everything entered), or else to the
+ *  inbound webhook in GHL_WEBHOOK_URL. Each inquiry type carries its own tag
+ *  so Dr. Joy's team can route it. Optional per-type webhooks:
+ *  GHL_WEBHOOK_URL_<TYPE> (e.g. GHL_WEBHOOK_URL_SPEAKING, GHL_WEBHOOK_URL_NEWSLETTER).
+ *  Until one of these is set, every form says plainly that it isn't connected
  *  and offers the public email address instead.
  * ============================================================================
  */
@@ -130,6 +131,15 @@ export const optIns = {
   sms: "Yes, send me text messages from Dr. Joy RDH about P3 event announcements and registration. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.",
 };
 export const optInsVersion = "draft-2026-11-21";
+
+/**
+ * Tags added in GoHighLevel when a box above is ticked (direct API connection),
+ * so Dr. Joy's team can find who agreed to sponsor emails or text messages.
+ */
+export const optInTags = {
+  sponsor: "p3-sponsor-opt-in",
+  sms: "p3-sms-opt-in",
+};
 
 /** Inquiry types whose form shows the opt-ins above. */
 export const optInTypes: readonly InquiryType[] = ["p3_interest"];

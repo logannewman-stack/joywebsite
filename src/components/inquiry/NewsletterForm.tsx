@@ -10,7 +10,7 @@ import { useInlineValidation } from "./validation";
 export const SUBSCRIBED_MESSAGE = "You’re subscribed to From Dr. Joy. Thank you.";
 
 /**
- * What FormAlert says while the signup is not connected (no GHL_WEBHOOK_URL_NEWSLETTER set).
+ * What FormAlert says while the signup is not connected (neither the GoHighLevel API nor GHL_WEBHOOK_URL_NEWSLETTER set).
  * Dr. Joy opened the signup on December 7, so it no longer says it will open later. Pass as its `notConnected`.
  */
 export const NEWSLETTER_NOT_OPEN: [string, string] = [
@@ -23,9 +23,9 @@ export const NEWSLETTER_NOT_OPEN: [string, string] = [
  * footer's Signature Finale, Insights' signup): posts the address to
  * /api/inquiry as a "newsletter" entry (GoHighLevel tag newsletter-from-dr-joy)
  * and reports honestly. "ok" only once GoHighLevel has accepted it;
- * "not_configured" while the signup is not open (GHL_WEBHOOK_URL_NEWSLETTER is
- * not set: nothing was sent; say so with NEWSLETTER_NOT_OPEN and offer the
- * email address); "error" if the send failed.
+ * "not_configured" while the signup is not connected (neither the GoHighLevel
+ * API nor GHL_WEBHOOK_URL_NEWSLETTER is set: nothing was sent; say so with
+ * NEWSLETTER_NOT_OPEN and offer the email address); "error" if the send failed.
  *
  * Put `formRef` and `onSubmit` on the <form>, `alertRef` on <FormAlert> and
  * `doneRef` on the thank-you element; focus moves to whichever appears. The

@@ -88,15 +88,28 @@ All wording comes from Dr. Joy's approved designs. Do not change copy, photograp
 
 ## Forms (GoHighLevel)
 
-Every form posts to `/api/inquiry`, which forwards the entry to a GoHighLevel inbound webhook with a tag per form type (`src/content/integrations.ts`). Set in Vercel:
+Every form posts to `/api/inquiry`, which sends the entry to GoHighLevel with a tag per form type (`src/content/integrations.ts`), in one of two ways:
 
-- `GHL_WEBHOOK_URL`: the webhook for every inquiry (speaking, P3 for a conference, the P3 interest list, partnership, clinical launch, general);
-- `GHL_WEBHOOK_URL_<TYPE>` (optional): a separate webhook for one type, e.g. `GHL_WEBHOOK_URL_SPEAKING`;
-- `GHL_WEBHOOK_URL_NEWSLETTER`: the From Dr. Joy signup. It never uses the shared webhook: set it only once the email service and sending schedule are approved (Dr. Joy's guide).
+- **Straight into the account (recommended):** `GHL_API_TOKEN` and `GHL_LOCATION_ID`. Every form, the newsletter included, creates or updates the contact (name, email, phone, company), adds the form's tag, and adds a note to the contact with everything the person entered: the course, P3 experience or collaboration chosen, their message, the page and the time. No workflow to build, and no premium workflow steps. Code: `src/lib/ghl.ts`.
+- **Or an inbound webhook**, used only when the two above aren't set:
+  - `GHL_WEBHOOK_URL`: the webhook for every inquiry (speaking, P3 for a conference, the P3 interest list, partnership, clinical launch, general);
+  - `GHL_WEBHOOK_URL_<TYPE>` (optional): a separate webhook for one type, e.g. `GHL_WEBHOOK_URL_SPEAKING`;
+  - `GHL_WEBHOOK_URL_NEWSLETTER`: the From Dr. Joy signup. It never uses the shared webhook.
 
-Until a webhook is set, a form says plainly that it isn't connected and nothing was sent, and offers info@DrJoyRDH.com (prefilled with what was typed). Nothing claims success unless GoHighLevel accepted the entry. The P3 interest list's opt-in wording is a draft to review before launch (`optIns` in `integrations.ts`).
+Until GoHighLevel is connected, a form says plainly that it isn't connected and nothing was sent, and offers info@DrJoyRDH.com (prefilled with what was typed). Nothing claims success unless GoHighLevel accepted the entry; if it refuses one, the Vercel log says which step and why. The P3 interest list's opt-in wording is a draft to review before launch (`optIns` in `integrations.ts`); when a box is ticked the contact also gets `p3-sponsor-opt-in` or `p3-sms-opt-in`, and the note keeps the exact wording agreed to.
 
-### Connecting GoHighLevel (once, in Dr. Joy's account)
+### Connecting GoHighLevel (once, in Dr. Joy's account, about five minutes)
+
+1. In Dr. Joy's sub-account (not the agency view): **Settings → Private Integrations → Create New Integration.** Name it "drjoyrdh.com website forms". (If Private Integrations isn't in Settings, it may need turning on under Labs.)
+2. Scopes: tick **contacts.write** and **notes.write**, then create it and **copy the token**. GoHighLevel shows it only once.
+3. Copy the sub-account's **Location ID**: it is the code after `/location/` in the address bar while you are in the sub-account (Settings → Business Profile shows it too).
+4. **Vercel → joywebsite → Settings → Environment Variables**, for Production and Preview: `GHL_API_TOKEN` = the token (mark it Sensitive), `GHL_LOCATION_ID` = the Location ID. Then redeploy the production deployment.
+5. Send a test from each form (list below). Each should arrive under **Contacts** with its tag, and the details in the contact's **Notes**. Contacts are matched by email (or as the account's **Business Profile → Contact Deduplication Preferences** say), so someone who fills in two forms stays one contact with both tags.
+6. Dr. Joy's team builds their automations on the tags (Automation → Workflows, trigger **Contact Tag**).
+
+GoHighLevel recommends rotating the token every 90 days (Settings → Private Integrations → Rotate; the old one keeps working for 7 days while you update `GHL_API_TOKEN`).
+
+### Or: connecting through a webhook workflow
 
 1. **Automation → Workflows → Create Workflow → Start from scratch.** Name it "Website forms".
 2. **Add Trigger → Inbound Webhook.** Copy the webhook address it shows and save the trigger.
@@ -104,7 +117,7 @@ Until a webhook is set, a form says plainly that it isn't connected and nothing 
 4. **Send one test entry** from any form on the site. Back in the trigger, choose that request as the mapping reference.
 5. **Add Action → Create/Update Contact,** mapping First name `{{inboundWebhookRequest.first_name}}`, Last name `{{inboundWebhookRequest.last_name}}`, Email `{{inboundWebhookRequest.email}}`, Phone `{{inboundWebhookRequest.phone}}`, Company `{{inboundWebhookRequest.organization}}` (Industry Collaborations sends `company`).
 6. **Add Action → Add Contact Tag:** `{{inboundWebhookRequest.tag}}`. Then add a note, task or notification with `{{inboundWebhookRequest.message}}` and the fields below, and publish the workflow.
-7. **The newsletter** gets its own workflow and webhook the same way, in `GHL_WEBHOOK_URL_NEWSLETTER`, once the email service and schedule are approved.
+7. **The newsletter** gets its own workflow and webhook the same way, in `GHL_WEBHOOK_URL_NEWSLETTER`.
 8. Send a test from each form (list below) and check each contact arrives with its tag.
 
 Inbound webhook triggers can count as premium workflow steps on some GoHighLevel plans (billed per run); check the account's billing settings.
@@ -119,16 +132,16 @@ Inbound webhook triggers can count as premium workflow steps on some GoHighLevel
 | P3 interest list (Start a Conversation) | `p3_interest` / `p3-interest-list` | `sponsor_opt_in`, `sms_opt_in`, with the consent wording, version and time when ticked |
 | Industry Collaborations | `industry_collaboration` / `industry-collaboration` | `interest` (the way of working together), `company`, `product`, `audience`, `challenge`, `timeline` |
 | Partnership, clinical launch, something else (Start a Conversation) | `partnership`, `clinical_launch`, `general` | `organization`, `message` |
-| Newsletter (footer, Insights) | `newsletter` / `newsletter-from-dr-joy` | `email` only; its own webhook |
+| Newsletter (footer, Insights) | `newsletter` / `newsletter-from-dr-joy` | `email` only; with a webhook, its own |
 
-Every entry also has `first_name`, `last_name`, `email`, `tags` (the tag as a list), `source_page` and `submitted_at`.
+Every entry also has `first_name`, `last_name`, `email`, `source_page` and `submitted_at` (with a webhook, also `tags`, the tag as a list).
 
 ## Before launch
 
 From Dr. Joy's guide, still to supply or confirm:
 
 - Instrumental's final address
-- GoHighLevel webhooks (`GHL_WEBHOOK_URL`, and `GHL_WEBHOOK_URL_NEWSLETTER` once the newsletter is approved), then a test entry from each form
+- GoHighLevel: `GHL_API_TOKEN` and `GHL_LOCATION_ID` (or the webhooks), then a test entry from each form
 - Speaker reel video and meeting-planner resources
 - Permission for company logos and testimonials
 - Links for publications and podcast episodes that have none yet

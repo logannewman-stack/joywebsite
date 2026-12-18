@@ -6,13 +6,19 @@ import {
   optInsVersion,
   optInTypes,
   programChoices,
+  optInTags,
   type InquiryType,
 } from "@/content/integrations";
+import { ghlConfig, sendToGoHighLevel } from "@/lib/ghl";
 
 /**
  * Receives every form on the site and forwards it to GoHighLevel.
  *
- * Environment:
+ * Environment, either:
+ *   GHL_API_TOKEN + GHL_LOCATION_ID   Straight into the account (src/lib/ghl.ts): every form,
+ *                              the newsletter included, creates or updates the contact, adds its tag
+ *                              and leaves a note with everything entered. Used whenever both are set.
+ * or:
  *   GHL_WEBHOOK_URL            Inbound webhook for every inquiry type except the newsletter
  *   GHL_WEBHOOK_URL_<TYPE>     Optional override per type, e.g. GHL_WEBHOOK_URL_SPEAKING
  *   GHL_WEBHOOK_URL_NEWSLETTER The From Dr. Joy signup. Required for it: set it only once the
@@ -33,7 +39,7 @@ import {
  *   consent_recorded_at
  *
  * Responses: 200 ok, 400 bad request, 422 invalid email / text messages
- * without a phone number, 503 webhook not configured, 502 GoHighLevel failed.
+ * without a phone number, 503 GoHighLevel not configured, 502 GoHighLevel failed.
  */
 
 const MAX_LEN = 5000;
@@ -107,6 +113,38 @@ export async function POST(request: Request) {
   oneOf("experience", handsOnExperiences);
   oneOf("interest", collaborationInterests);
 
+  const submittedAt = new Date().toISOString();
+  const page = typeof body.page === "string" ? body.page.slice(0, 200) : "";
+
+  // Straight into GoHighLevel when the API is set up (Dr. Joy, December 18: every form, newsletter included).
+  const api = ghlConfig();
+  if (api) {
+    const info = inquiryTypes[type];
+    const consent = (agreed: boolean, wording: string) => (agreed ? `Yes, agreed to “${wording}” (wording ${optInsVersion})` : "No");
+    try {
+      await sendToGoHighLevel(api, {
+        tags: [info.tag, ...(sponsor ? [optInTags.sponsor] : []), ...(sms ? [optInTags.sms] : [])],
+        source: `Website: ${info.title}`,
+        title: `${info.title} (drjoyrdh.com)`,
+        fields,
+        extra: [
+          ...(offersOptIns
+            ? ([
+                ["Sponsor communications", consent(sponsor, optIns.sponsor)],
+                ["Text messages", consent(sms, optIns.sms)],
+              ] as [string, string][])
+            : []),
+          ["Page", page || "Not recorded"],
+          ["Sent", easternTime(submittedAt)],
+        ],
+      });
+    } catch (error) {
+      console.error(`Form "${type}" was not sent to GoHighLevel.`, error instanceof Error ? error.message : error);
+      return Response.json({ error: "upstream_failed" }, { status: 502 });
+    }
+    return Response.json({ ok: true });
+  }
+
   // The newsletter opens only with its own webhook, once the email service and sending schedule are
   // approved (Dr. Joy's guide): the shared inquiry webhook never subscribes anyone.
   const webhook =
@@ -117,7 +155,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "not_configured" }, { status: 503 });
   }
 
-  const submittedAt = new Date().toISOString();
   const payload = {
     ...fields,
     // Opt-in answers exist only on forms that ask (the P3 interest list).
@@ -129,7 +166,7 @@ export async function POST(request: Request) {
     // The same tag as plain text, for GoHighLevel's "Add Contact Tag" step ({{inboundWebhookRequest.tag}}).
     tag: inquiryTypes[type].tag,
     inquiry_type: type,
-    source_page: typeof body.page === "string" ? body.page.slice(0, 200) : "",
+    source_page: page,
     submitted_at: submittedAt,
   };
 
@@ -148,4 +185,14 @@ export async function POST(request: Request) {
   }
 
   return Response.json({ ok: true });
+}
+
+/** "Dec 18, 2026, 1:05 PM ET": the time for the note, in Dr. Joy's time zone (Maryland). */
+function easternTime(iso: string) {
+  const when = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(iso));
+  return `${when} ET`;
 }

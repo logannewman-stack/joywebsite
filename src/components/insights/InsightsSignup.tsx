@@ -9,8 +9,8 @@ import { NEWSLETTER_NOT_OPEN, SUBSCRIBED_MESSAGE, useNewsletterSignup } from "@/
  * The From Dr. Joy signup in the newsletter band, open (Dr. Joy, December 7).
  * The address goes to GoHighLevel through /api/inquiry like the footer's
  * signup (useNewsletterSignup), and the form reports what actually happened:
- * subscribed once GoHighLevel accepted it, or, while its webhook
- * (GHL_WEBHOOK_URL_NEWSLETTER) is not set, that nothing was sent.
+ * subscribed once GoHighLevel accepted it, or, while GoHighLevel is not
+ * connected (the API, or GHL_WEBHOOK_URL_NEWSLETTER), that nothing was sent.
  */
 export function InsightsSignup() {
   const { status, sending, mailto, alertRef, doneRef, formRef, onSubmit } = useNewsletterSignup();
