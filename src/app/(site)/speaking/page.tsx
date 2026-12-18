@@ -11,7 +11,6 @@ import { Formats } from "@/components/speaking/Formats";
 import { CustomProgram } from "@/components/speaking/CustomProgram";
 import { Planner } from "@/components/speaking/Planner";
 import { AvailabilityDialog } from "@/components/speaking/AvailabilityDialog";
-import { ReelDialog } from "@/components/speaking/ReelDialog";
 import { PacketDialog } from "@/components/speaking/PacketDialog";
 import { SpeakingBehaviour } from "@/components/speaking/SpeakingBehaviour";
 import { ContinueTo } from "@/components/proposals/ContinueTo";
@@ -40,7 +39,6 @@ export default function SpeakingPage() {
       <Planner />
       <ContinueTo from="/speaking" />
       <AvailabilityDialog />
-      <ReelDialog />
       <PacketDialog />
       <SpeakingBehaviour />
     </main>

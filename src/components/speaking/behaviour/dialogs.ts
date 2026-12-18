@@ -49,9 +49,6 @@ function wire(scope: Scope, dialog: HTMLDialogElement) {
  * posts to /api/inquiry as a `speaker_packet` entry; once GoHighLevel has
  * accepted it, the form gives way to the packet's download link. Otherwise it
  * says nothing was sent and offers an email to Dr. Joy.
- *
- * The reel dialog opens from the play button, which is only on the page once
- * `speakerReel` is set in content.ts.
  */
 export function initDialogs(root: HTMLElement, scope: Scope) {
   const availability = root.querySelector<HTMLDialogElement>("#sp-availability");
@@ -138,23 +135,6 @@ export function initDialogs(root: HTMLElement, scope: Scope) {
   }
 
   initPacket(root, scope);
-
-  // The reel: the player starts as the dialog opens (the visitor pressed play) and stops when it closes.
-  const reel = root.querySelector<HTMLDialogElement>("#sp-reel");
-  if (reel) {
-    const open = wire(scope, reel);
-    const video = reel.querySelector("video");
-    scope.on(root.querySelector("[data-open-reel]"), "click", () => {
-      open();
-      video?.play().catch(() => {
-        // Refused (or no file yet): the player's own controls are there to start it.
-      });
-    });
-    if (video) {
-      scope.on(reel, "close", () => video.pause());
-      scope.add(() => video.pause());
-    }
-  }
 }
 
 /** The speaker packet form (PacketDialog). */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { site } from "@/content/site";
 import { HashHistory } from "@/components/site/HashHistory";
+import { OneVideoAtATime } from "@/components/site/OneVideoAtATime";
 import { Curtain } from "@/components/chrome/Curtain";
 import { CHROME_HEAD_SCRIPT } from "@/components/chrome/script";
 import { enabledProposals, PROPOSALS_HEAD_SCRIPT } from "@/content/proposals";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Curtain />
         {children}
         <HashHistory />
+        <OneVideoAtATime />
       </body>
     </html>
   );

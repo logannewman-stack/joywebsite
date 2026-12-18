@@ -957,9 +957,97 @@
   text-transform: uppercase;
 }
 
+/*
+ * The speaker reel plays inside this section (Dr. Joy, December 18). Pressing play
+ * swaps the heading for the player on the same photograph; the section opens to
+ * the video's height (behaviour/watch.ts) and never gets shorter than before.
+ */
+.pg-speaking .watch-player {
+  display: none;
+  width: min(1040px, 100%);
+}
+
+.pg-speaking .watch.is-playing {
+  height: auto;
+  min-height: 487px;
+  padding: clamp(20px, 4vw, 56px) 20px;
+}
+
+.pg-speaking .watch.is-playing .watch-content {
+  display: none;
+}
+
+.pg-speaking .watch.is-playing .watch-player {
+  display: block;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@starting-style {
+  .pg-speaking .watch.is-playing .watch-player {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* The photograph darkens a little more behind the moving picture. */
+.pg-speaking .watch::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.pg-speaking .watch.is-playing::after {
+  opacity: 1;
+}
+
+.pg-speaking .reel-video {
+  display: block;
+  width: 100%;
+  max-height: calc(var(--screen-d) - 120px);
+  aspect-ratio: 16 / 9;
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+.pg-speaking .reel-video:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Without scripts the player stands under the heading, and the play button (which needs them) is left out. */
+html:not(.js) .pg-speaking .watch--reel {
+  flex-direction: column;
+  height: auto;
+  padding: 0 20px 56px;
+}
+
+html:not(.js) .pg-speaking .watch--reel :is(.play-btn, .watch-caption) {
+  display: none;
+}
+
+html:not(.js) .pg-speaking .watch--reel .watch-player {
+  display: block;
+}
+
 @media (max-width: 720px) {
   .pg-speaking .watch {
     height: 380px;
+  }
+
+  .pg-speaking .watch.is-playing {
+    height: auto;
+    min-height: 380px;
   }
 }
 
@@ -2103,7 +2191,7 @@
   }
 }
 
-/* ---- Dialogs: Check Availability and the speaker reel ---- */
+/* ---- Dialogs: Check Availability and the speaker packet ---- */
 
 /*
  * While a dialog is open the page behind it does not scroll. The scrollbar's
@@ -2151,28 +2239,6 @@ html:has(.pg-speaking .modal[open]) {
   overscroll-behavior: contain;
   background: #fff;
   box-shadow: 0 20px 100px rgba(0, 0, 0, 0.47);
-}
-
-/* The speaker reel's player: a wider sheet, the video at its full width. */
-.pg-speaking .modal--video .modal-content {
-  width: min(1040px, 100%);
-  padding: 22px 24px 24px;
-}
-
-/* Its title is the small label above the video. */
-.pg-speaking .modal--video h2.dj-label {
-  margin: 0;
-  padding-right: 44px;
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-}
-
-.pg-speaking .reel-video {
-  width: 100%;
-  max-height: calc(var(--screen-d) - 150px);
-  margin-top: 16px;
-  aspect-ratio: 16 / 9;
-  background: #000;
 }
 
 .pg-speaking .close-modal {
@@ -2604,7 +2670,7 @@ html:not(.js) .pg-speaking .format-motion-rule {
     width: 100%;
   }
 
-  .pg-speaking :is(.outcome, .course-row, .feature-progress i, .kit-chevron) {
+  .pg-speaking :is(.outcome, .course-row, .feature-progress i, .kit-chevron, .watch-player, .watch::after) {
     transition: none;
   }
 
