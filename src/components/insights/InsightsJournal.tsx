@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categoryLine } from "@/lib/cms/categories";
-import { getLatestPosts } from "@/lib/cms/posts";
+import { getPosts } from "@/lib/cms/posts";
 
 /**
  * The small symbol on each card, by position. None is an arrow (Dr. Joy,
@@ -13,11 +13,12 @@ const two = (n: number) => String(n).padStart(2, "0");
 /**
  * "Perspectives", Dr. Joy's blog, on marble: the three newest posts, each card
  * leading to its post (src/lib/cms/posts.ts; she adds posts in the Studio).
- * When the blog has more than three posts, a "See all posts" link goes under
- * the cards (Dr. Joy: not needed for launch).
+ * Once the blog has more than three posts, "See all posts" under the cards
+ * leads to every post, with the categories to narrow them (/insights/all).
  */
 export async function InsightsJournal() {
-  const posts = await getLatestPosts(3);
+  const all = await getPosts();
+  const posts = all.slice(0, 3);
   return (
     <section className="is-section is-journal" id="journal">
       <div className="dj-wrap">
@@ -57,6 +58,13 @@ export async function InsightsJournal() {
             </li>
           ))}
         </ul>
+        {all.length > posts.length ? (
+          <p className="ins-all-posts reveal">
+            <Link className="dj-btn dj-btn--dark" href="/insights/all">
+              See all posts <span aria-hidden="true">↗</span>
+            </Link>
+          </p>
+        ) : null}
       </div>
     </section>
   );

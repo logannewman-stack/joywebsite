@@ -342,6 +342,12 @@
   border-color: var(--ink);
 }
 
+/* "See all posts", once the blog has more than three. */
+.pg-insights .ins-all-posts {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
 /* The text links get a finger-sized touch area without moving anything. */
 .pg-insights .ins-podcast-grid .dj-link {
   position: relative;
@@ -1405,6 +1411,154 @@ html:not(.js) .pg-insights .ins-play {
 .pg-post .post-loading {
   min-height: var(--screen);
   background: linear-gradient(#000 0 340px, transparent 340px);
+}
+
+/* ---- Perspectives, every post (/insights/all) ------------------------- */
+/* The Insights card styles apply (.pg-insights); this adds the black opening, as on a post,
+   the category filter, and numbers that run on from 01 whatever the filter shows. */
+.pg-posts .posts-head {
+  padding-block: var(--space-8) var(--space-7);
+  background: #000;
+  color: #fff;
+}
+
+.pg-posts .posts-head h1 {
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.pg-posts .posts-intro {
+  max-width: 620px;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: #d2d2d2;
+}
+
+.pg-posts .posts-byline {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--muted-on-dark);
+}
+
+.pg-posts .posts-filter {
+  min-width: 0;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+}
+
+.pg-posts .posts-filter legend {
+  float: left;
+  margin: 0 var(--space-5) 0 0;
+  padding: 12px 0;
+}
+
+.pg-posts .posts-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pg-posts .posts-option {
+  position: relative;
+}
+
+/* The radio itself is invisible but stays focusable; its label is the button. */
+.pg-posts .posts-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pg-posts .posts-option label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.93);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast),
+    border-color var(--dur-fast),
+    color var(--dur-fast);
+}
+
+.pg-posts .posts-count {
+  color: var(--ins-gold-ink);
+  letter-spacing: 0.04em;
+}
+
+.pg-posts .posts-option input:checked + label {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.pg-posts .posts-option input:checked + label .posts-count {
+  color: var(--gold-soft);
+}
+
+.pg-posts .posts-option input:focus-visible + label {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .pg-posts .posts-option input:not(:checked):hover + label {
+    border-color: #a9997f;
+  }
+}
+
+.pg-posts .posts-grid {
+  counter-reset: post;
+}
+
+/* Hidden cards don't count, so a filtered view still reads 01, 02, 03. */
+.pg-posts .posts-grid > .is-post {
+  counter-increment: post;
+}
+
+.pg-posts .posts-no::before {
+  content: counter(post, decimal-leading-zero);
+}
+
+/* As the h3 on an Insights card (here an h2, under the page's h1). */
+.pg-posts .is-post .posts-title {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-title);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.pg-posts .posts-back {
+  margin-top: var(--space-7);
+}
+
+@media (max-width: 720px) {
+  /* Still floated, so the legend sits inside the rules rather than in the top one. */
+  .pg-posts .posts-filter legend {
+    width: 100%;
+    margin: 0;
+    padding: 4px 0 var(--space-2);
+  }
+
+  .pg-posts .posts-options {
+    clear: both;
+  }
+
+  .pg-posts .is-post .posts-title {
+    margin-top: var(--space-5);
+  }
 }
 
 /* ---- Reduced motion: everything visible and still --------------------- */

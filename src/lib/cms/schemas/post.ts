@@ -25,7 +25,9 @@ export const postType = defineType({
       description:
         'The end of the post\'s address: drjoyrdh.com/insights/… Press "Generate" to make it from the title. Do not change it once the post is published, or old links to it will stop working.',
       options: { source: "title", maxLength: 80 },
-      validation: (rule) => rule.required(),
+      // drjoyrdh.com/insights/all is the page with every post.
+      validation: (rule) =>
+        rule.required().custom((slug) => (slug?.current === "all" ? 'Please choose another address: "all" is taken by the page with every post.' : true)),
     }),
     defineField({
       name: "subtitle",
