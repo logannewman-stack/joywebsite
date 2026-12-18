@@ -76,7 +76,16 @@ export type SpeakerReel = {
   duration: string;
 };
 
-export const speakerReel: SpeakerReel | null = null;
+/**
+ * A 2:04 highlight cut from the full session recording Dr. Joy sent
+ * ("Dr. Joy Speaker Reel.mp4", 78 minutes, December 17, 2026).
+ */
+export const speakerReel: SpeakerReel | null = {
+  src: "/media/speaking/speaker-reel.mp4",
+  poster: "/media/speaking/speaker-reel-poster.jpg",
+  captions: "/media/speaking/speaker-reel.en.vtt",
+  duration: "2:04",
+};
 
 /** A file a meeting planner can take straight from the page. */
 export type ResourceFile = {
